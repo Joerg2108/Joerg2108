@@ -8,3 +8,6 @@ next-env.d.ts
 
 # erzeugte Bildvarianten (npm run images)
 public/_img/
+
+# Upload-Paket für Apache-Hosting (npm run package:apache)
+upload/
