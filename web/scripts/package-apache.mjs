@@ -1,6 +1,9 @@
 // Erzeugt ein Upload-Paket für klassisches Webhosting (Apache, z. B. IONOS, Strato, All-Inkl):
-//   upload/fischer-art-website/   – Inhalt 1:1 per FTP in das Web-Verzeichnis der Domain kopieren
-//   upload/fischer-art-website.zip
+//   upload/paket/fischer-art-website/   – Inhalt 1:1 per SFTP in das Web-Verzeichnis der Domain kopieren
+//   upload/paket/hochladen-windows.bat, hochladen-mac.command, ANLEITUNG.txt – Hochladen per Doppelklick
+//   upload/fischer-art-website.zip       – alles zusammen
+// Server und Benutzer für die Hochlade-Skripte stehen in upload.config.json (nicht im Git, enthält kein Passwort):
+//   { "host": "…", "user": "…", "dir": "fischer-art-2026" }
 // Die Netlify-Regeln (public/_redirects, netlify.toml) werden dabei in eine .htaccess übersetzt:
 // Sprachweiterleitung, 301 für alte WordPress-Adressen, 404-Seiten, HTTPS, Caching, Sicherheits-Header.
 // Aufruf: npm run build && npm run package:apache
@@ -10,7 +13,9 @@ import { execFileSync } from "node:child_process"
 
 const OUT = path.resolve("out")
 const DEST_ROOT = path.resolve("upload")
-const DEST = path.join(DEST_ROOT, "fischer-art-website")
+const PAKET = path.join(DEST_ROOT, "paket")
+const DEST = path.join(PAKET, "fischer-art-website")
+const cfg = JSON.parse(await fs.readFile(path.resolve("upload.config.json"), "utf8").catch(() => "{}"))
 
 await fs.access(path.join(OUT, "de", "index.html")).catch(() => {
   throw new Error("out/ fehlt – zuerst `npm run build` ausführen.")
@@ -103,12 +108,81 @@ ErrorDocument 404 /de/nicht-gefunden/index.html
 `
 
 await fs.rm(DEST_ROOT, { recursive: true, force: true })
-await fs.mkdir(DEST_ROOT, { recursive: true })
+await fs.mkdir(PAKET, { recursive: true })
 await fs.cp(OUT, DEST, { recursive: true })
 // Netlify-eigene Dateien werden auf Apache nicht gebraucht
 await fs.rm(path.join(DEST, "_redirects"), { force: true })
 await fs.writeFile(path.join(DEST, ".htaccess"), htaccess)
 
-execFileSync("zip", ["-qr", "../fischer-art-website.zip", "."], { cwd: DEST })
+// --- Hochlade-Skripte (nutzen das in Windows 10/11 und macOS eingebaute sftp; Passwort wird nur im Fenster abgefragt) ---
+if (cfg.host && cfg.user) {
+  const target = `${cfg.user}@${cfg.host}`
+  // "-cd": Ist der SFTP-Zugang schon auf den Ordner beschränkt, schlägt der Wechsel harmlos fehl und es bleibt beim Startordner.
+  const batch = [cfg.dir ? `-cd ${cfg.dir}` : "", "put -r fischer-art-website/. .", "bye"].filter(Boolean)
+  const win = [
+    "@echo off",
+    "chcp 65001 >nul",
+    'cd /d "%~dp0"',
+    "echo.",
+    "echo  Fischer-Art: neue Website wird zu STRATO hochgeladen",
+    `echo  Ziel: ${cfg.host}${cfg.dir ? " / " + cfg.dir : ""}`,
+    "echo.",
+    "echo  Gleich wird nach dem SFTP-Passwort gefragt.",
+    "echo  Beim Tippen erscheinen keine Zeichen - das ist normal. Danach Enter druecken.",
+    "echo  Das Hochladen dauert je nach Leitung 5 bis 20 Minuten.",
+    "echo.",
+    `> "%TEMP%\\fa-upload.txt" (${batch.map((b) => `echo ${b}`).join("& ")})`,
+    `sftp -o StrictHostKeyChecking=accept-new ${target} < "%TEMP%\\fa-upload.txt"`,
+    "if errorlevel 1 (",
+    "  echo.",
+    "  echo  FEHLER beim Hochladen. Bitte ein Foto von diesem Fenster schicken.",
+    ") else (",
+    "  echo.",
+    "  echo  FERTIG. Die neue Website liegt jetzt auf dem Server.",
+    ")",
+    'del "%TEMP%\\fa-upload.txt" 2>nul',
+    "echo.",
+    "pause",
+  ].join("\r\n")
+  const mac = [
+    "#!/bin/bash",
+    'cd "$(dirname "$0")" || exit 1',
+    "echo",
+    'echo "  Fischer-Art: neue Website wird zu STRATO hochgeladen"',
+    `echo "  Ziel: ${cfg.host}${cfg.dir ? " / " + cfg.dir : ""}"`,
+    "echo",
+    'echo "  Gleich wird nach dem SFTP-Passwort gefragt. Beim Tippen erscheinen keine Zeichen - das ist normal."',
+    "echo",
+    `if printf '%s\\n' ${batch.map((b) => `'${b}'`).join(" ")} | sftp -o StrictHostKeyChecking=accept-new ${target}; then`,
+    '  echo; echo "  FERTIG. Die neue Website liegt jetzt auf dem Server."',
+    "else",
+    '  echo; echo "  FEHLER beim Hochladen. Bitte ein Foto von diesem Fenster schicken."',
+    "fi",
+    'read -r -p "  Enter zum Schliessen ..."',
+  ].join("\n")
+  const howto = [
+    "FISCHER-ART – NEUE WEBSITE HOCHLADEN",
+    "",
+    "1. Diese ZIP-Datei entpacken (Rechtsklick > Alle extrahieren).",
+    "2. Im entpackten Ordner doppelklicken:",
+    "     Windows:  hochladen-windows.bat",
+    "     Mac:      hochladen-mac.command  (beim ersten Mal: Rechtsklick > Oeffnen)",
+    "3. SFTP-Passwort von STRATO eintippen (es erscheinen keine Zeichen) und Enter druecken.",
+    "4. Warten, bis FERTIG erscheint.",
+    "",
+    `Ziel: ${cfg.host}${cfg.dir ? "  Ordner: " + cfg.dir : ""}  Benutzer: ${cfg.user}`,
+    "",
+    "Danach im STRATO-Kundenlogin unter Domains das Ziel von fischer-art.de und www.fischer-art.de",
+    `auf den Ordner /${cfg.dir || "…"} stellen. Zurueck zur alten Seite: Ziel wieder auf den alten Ordner stellen.`,
+    "",
+    "Ohne die Skripte geht es auch mit FileZilla: Protokoll SFTP, Server/Benutzer wie oben,",
+    "den INHALT des Ordners fischer-art-website (inkl. der versteckten Datei .htaccess) hochladen.",
+  ].join("\r\n")
+  await fs.writeFile(path.join(PAKET, "hochladen-windows.bat"), win + "\r\n")
+  await fs.writeFile(path.join(PAKET, "hochladen-mac.command"), mac + "\n", { mode: 0o755 })
+  await fs.writeFile(path.join(PAKET, "ANLEITUNG.txt"), howto + "\r\n")
+}
+
+execFileSync("zip", ["-qr", "../fischer-art-website.zip", "."], { cwd: PAKET })
 const { size } = await fs.stat(path.join(DEST_ROOT, "fischer-art-website.zip"))
-console.log(`Upload-Paket fertig: upload/fischer-art-website.zip (${(size / 1048576).toFixed(1)} MB), ${legacy.length} alte Adressen weitergeleitet`)
+console.log(`Upload-Paket fertig: upload/fischer-art-website.zip (${(size / 1048576).toFixed(1)} MB), ${legacy.length} alte Adressen weitergeleitet${cfg.host ? ", Hochlade-Skripte für " + cfg.host : ", OHNE Hochlade-Skripte (upload.config.json fehlt)"}`)

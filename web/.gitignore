@@ -11,3 +11,4 @@ public/_img/
 
 # Upload-Paket für Apache-Hosting (npm run package:apache)
 upload/
+upload.config.json
