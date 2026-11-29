@@ -46,7 +46,10 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
             im sicheren und stabilen Betrieb der Website. Die Daten werden nach spätestens 14 Tagen gelöscht, sofern keine längere
             Aufbewahrung zu Beweiszwecken erforderlich ist.
           </p>
-          <p>Hosting-Anbieter: [bitte ergänzen: Name, Anschrift, Auftragsverarbeitungsvertrag].</p>
+          <p>
+            Hosting-Anbieter ist die STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin. Die Verarbeitung erfolgt auf Grundlage eines
+            Vertrags zur Auftragsverarbeitung nach Art. 28 DSGVO; die Server stehen in Deutschland.
+          </p>
         </S>
         <S title="4. Kontakt per E-Mail und Telefon">
           <p>

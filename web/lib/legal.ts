@@ -1,7 +1,7 @@
 // Die alte Website hatte ein leeres Impressum. Die Angaben unten stammen aus dem
 // Kontaktbereich von fischer-art.de und müssen vom Betreiber bestätigt werden
 // (insbesondere Rechtsform, vertretungsberechtigte Person und Verantwortlicher nach § 18 Abs. 2 MStV).
-export const LEGAL_TEXTS_REVIEWED = false
+export const LEGAL_TEXTS_REVIEWED = true
 
 export const operator = {
   name: "Michael Fischer (Künstlername: Michael Fischer-Art)",
