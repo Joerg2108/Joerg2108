@@ -174,7 +174,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <p className="kicker">{t.allWorks}</p>
                 <p className="mt-4 font-display text-3xl italic leading-tight">{t.worksLead}</p>
               </div>
-              <Link prefetch={false} href={lp(locale, "/#werk")} className="mt-4 inline-flex min-h-11 items-center text-sm text-gold hover:underline">
+              <Link prefetch={false} href={lp(locale, "/werk")} className="mt-4 inline-flex min-h-11 items-center text-sm text-gold hover:underline">
                 {t.explore} →
               </Link>
             </div>

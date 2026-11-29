@@ -60,6 +60,7 @@ $date     = clean('termin', 10);
 $people   = clean('personen', 6);
 $budgetKey = clean('budget', 20);
 $message  = clean('nachricht', 5000);
+$work     = oneLine(clean('werk', 160));
 
 if ($name === '' || $message === '' || !isset($topics[$topicKey])
     || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -75,6 +76,7 @@ $body = implode("\n", [
     'Neue Anfrage über www.fischer-art.de',
     str_repeat('-', 40),
     'Anliegen:     ' . $topics[$topicKey],
+    'Werk:         ' . ($work !== '' ? $work : '–'),
     'Name:         ' . $name,
     'E-Mail:       ' . $email,
     'Telefon:      ' . ($phone !== '' ? $phone : '–'),
@@ -91,7 +93,7 @@ $body = implode("\n", [
     'Antworten Sie einfach auf diese E-Mail – die Antwort geht direkt an ' . $email . '.',
 ]);
 
-$subject = '=?UTF-8?B?' . base64_encode('Anfrage: ' . $topics[$topicKey] . ' – ' . $name) . '?=';
+$subject = '=?UTF-8?B?' . base64_encode('Anfrage: ' . $topics[$topicKey] . ($work !== '' ? ' – ' . $work : '') . ' – ' . $name) . '?=';
 $fromName = '=?UTF-8?B?' . base64_encode('Website Fischer-Art') . '?=';
 $headers = implode("\r\n", [
     'From: ' . $fromName . ' <' . SENDER . '>',

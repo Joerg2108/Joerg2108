@@ -46,3 +46,6 @@ export const events: SiteEvent[] = [
     image: "/images/home/hero.webp",
   },
 ]
+
+/** true, wenn der Termin eines Aktuelles-Beitrags vorbei ist (Stand: Build-Zeitpunkt). */
+export const isPast = (n: { until?: string }) => !!n.until && Date.parse(`${n.until}T23:59:59+01:00`) < Date.now()

@@ -227,6 +227,8 @@ export const publications = {
 
 export type NewsItem = {
   date: string
+  /** Letzter Veranstaltungstag (JJJJ-MM-TT). Danach gilt der Beitrag als „Rückblick“ und verschwindet aus dem Hero-Teaser. */
+  until?: string
   title: string
   text: string
   video?: string
@@ -238,6 +240,7 @@ export type NewsItem = {
 export const news: NewsItem[] = [
   {
     date: "2026-11-11",
+    until: "2026-11-18",
     title: "Kranzzauber – Workshops mit Fischer-Art",
     text: "Dein Bild. Deine Farben. Dein Kunstmoment. Am 11.11.2026 und 18.11.2026 im Pop-up Store in der Leipziger Innenstadt: Lass deiner Kreativität freien Lauf und gestalte mit Unterstützung von Michael Fischer-Art dein eigenes Bild. Für alle, die Kunst lieben und selbst kreativ werden möchten.",
     image: {
@@ -250,6 +253,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "2026-04-14",
+    until: "2026-04-18",
     title: "Frühlingssalon Atelier Borna 18.04.2026",
     text: "Frühlingssalon im Atelier Borna: 18.04.2026 von 10 – 20 Uhr. Schaut vorbei und genießt die Kunst!",
     video: "/media/fruehlingssalon-2026.mp4",

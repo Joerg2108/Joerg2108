@@ -48,6 +48,12 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
             Aufbewahrung zu Beweiszwecken erforderlich ist.
           </p>
           <p>
+            Sicherheitsmeldungen: Blockiert oder beanstandet Ihr Browser ein Skript oder einen Inhalt aufgrund unserer
+            Sicherheitsrichtlinie (Content Security Policy), sendet er automatisch eine technische Meldung an unseren Server. Gespeichert
+            werden nur Zeitpunkt, betroffene Seite, beanstandete Adresse und Art des Verstoßes, keine IP-Adresse. Die Meldungen dienen
+            der Fehlersuche (Art. 6 Abs. 1 lit. f DSGVO) und werden nach spätestens 3 Monaten gelöscht.
+          </p>
+          <p>
             Hosting-Anbieter ist die STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin. Die Verarbeitung erfolgt auf Grundlage eines
             Vertrags zur Auftragsverarbeitung nach Art. 28 DSGVO; die Server stehen in Deutschland.
           </p>
@@ -56,7 +62,7 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
         <S title="4. Anfrageformular, E-Mail und Telefon">
           <p>
             Über das Anfrageformular können Sie uns Ihren Namen, Ihre E-Mail-Adresse, Ihr Anliegen und Ihre Nachricht sowie freiwillig
-            Telefonnummer, Wunschtermin, Personenzahl und Budget übermitteln. Das Formular wird verschlüsselt (HTTPS) an unseren
+            Telefonnummer, Wunschtermin, Personenzahl, Budget und das angefragte Werk übermitteln. Das Formular wird verschlüsselt (HTTPS) an unseren
             Webserver bei STRATO gesendet und von dort als E-Mail an uns weitergeleitet. Die Angaben werden auf dem Webserver nicht
             gespeichert; zum Schutz vor Missbrauch wird lediglich für eine Stunde ein anonymer Zähler geführt, der aus einem
             verschlüsselten Wert (Hash) Ihrer IP-Adresse gebildet wird.

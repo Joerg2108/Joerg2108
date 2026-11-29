@@ -10,7 +10,9 @@
     "images": "node scripts/responsive-images.mjs",
     "prebuild": "node scripts/responsive-images.mjs",
     "predev": "node scripts/responsive-images.mjs",
-    "package:apache": "node scripts/package-apache.mjs"
+    "package:apache": "node scripts/package-apache.mjs",
+    "werkliste:export": "node scripts/werkliste.mjs export",
+    "werkliste:import": "node scripts/werkliste.mjs import"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^5.3.0",

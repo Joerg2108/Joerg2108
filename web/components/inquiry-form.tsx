@@ -12,15 +12,24 @@ import { budgets, inquiry, topics } from "@/lib/inquiry"
 const field =
   "mt-2 w-full min-h-12 rounded-[var(--nc-radius-s,0.75rem)] border border-line bg-white/[0.03] px-4 py-3 text-base text-text outline-none transition-colors duration-300 placeholder:text-dim focus:border-primary"
 const label = "kicker"
+/** Kurzformen in Links → interne Schlüssel */
+const topicAlias: Record<string, string> = { original: "kauf", werk: "kauf", fassade: "kunst-am-bau" }
 
 export function InquiryForm({ locale }: { locale: Locale }) {
   const t = inquiry[locale]
   const [ts, setTs] = useState("")
   const [error, setError] = useState(false)
+  const [topic, setTopic] = useState("")
+  const [work, setWork] = useState("")
 
   useEffect(() => {
     setTs(String(Math.floor(Date.now() / 1000)))
-    setError(new URLSearchParams(location.search).get("anfrage") === "fehler")
+    // Vorbelegung über Links wie /de/?anliegen=original&werk=Taxi#kontakt (z. B. von Werkseiten)
+    const q = new URLSearchParams(location.search)
+    setError(q.get("anfrage") === "fehler")
+    const a = topicAlias[q.get("anliegen") ?? ""] ?? q.get("anliegen") ?? ""
+    if ((topics as readonly string[]).includes(a)) setTopic(a)
+    setWork((q.get("werk") ?? "").slice(0, 160))
   }, [])
 
   const today = new Date().toISOString().slice(0, 10)
@@ -65,7 +74,7 @@ export function InquiryForm({ locale }: { locale: Locale }) {
           <span className={label}>
             {t.topic} <span aria-hidden="true">*</span>
           </span>
-          <select name="anliegen" required defaultValue="" className={`${field} appearance-none`}>
+          <select name="anliegen" required value={topic} onChange={(e) => setTopic(e.target.value)} className={`${field} appearance-none`}>
             <option value="" disabled>
               {t.topicPick}
             </option>
@@ -109,6 +118,13 @@ export function InquiryForm({ locale }: { locale: Locale }) {
           </select>
         </label>
       </div>
+
+      {work ? (
+        <label className="block">
+          <span className={label}>{t.work}</span>
+          <input name="werk" value={work} onChange={(e) => setWork(e.target.value)} maxLength={160} className={field} />
+        </label>
+      ) : null}
 
       <label className="block">
         <span className={label}>

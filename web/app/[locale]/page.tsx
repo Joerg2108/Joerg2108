@@ -7,6 +7,9 @@ import { getLocale, type LocaleParams } from "@/lib/locale-params"
 import { homeJsonLd, jsonLdProps, pageMeta } from "@/lib/seo"
 import { ButtonLink, Container, SectionTitle } from "@/components/page-hero"
 import { ContactSection } from "@/components/contact-section"
+import { preload } from "react-dom"
+import { isPast } from "@/lib/events"
+import { inquiryHref } from "@/lib/inquiry"
 import { CinemaVideo } from "@/components/cinema-video"
 import { HeroScene } from "@/components/hero-scene"
 import { HorizontalWorks } from "@/components/horizontal-works"
@@ -55,7 +58,10 @@ export default async function Home({ params }: LocaleParams) {
   const works = getWorks(locale)
   const t = ui[locale]
   const open = locale === "de" ? "„" : "“"
-  const latest = news[0]
+  // Größtes Bild beim Laden (LCP): Standbild des Hero-Films mit hoher Priorität vorladen
+  preload("/media/hero-poster.webp", { as: "image", fetchPriority: "high" })
+  // Hero-Teaser: nächster noch nicht vergangener Termin, sonst das Evergreen-Angebot „Atelierrundgang“
+  const latest = news.find((n) => n.until && !isPast(n))
   const units = statUnits[locale]
   const stats = [30000, 600, 100]
   // Titel, Kanal und Vorschaubild von YouTube (Vorschaubilder lokal gespeichert: kein Google-Kontakt vor dem Klick)
@@ -102,22 +108,20 @@ export default async function Home({ params }: LocaleParams) {
           </div>
         </Container>
 
-        {latest ? (
-          <Link
-            href={lp(locale, "/aktuelles")}
-            className="glass group absolute bottom-8 right-5 hidden max-w-xs animate-[nc-float_7s_ease-in-out_infinite] rounded-[var(--nc-radius-m)] p-5 sm:right-8 md:block"
-          >
-            <span className="kicker flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
-              {t.news}
+        <Link
+          href={latest ? lp(locale, "/aktuelles") : inquiryHref(locale, "atelier")}
+          className="glass group absolute bottom-8 right-5 hidden max-w-xs animate-[nc-float_7s_ease-in-out_infinite] rounded-[var(--nc-radius-m)] p-5 sm:right-8 md:block"
+        >
+          <span className="kicker flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
-            <span className="mt-3 block font-display text-lg italic leading-snug">{latest.title}</span>
-            <span className="mt-2 block text-xs text-muted transition-colors group-hover:text-text">{t.more}</span>
-          </Link>
-        ) : null}
+            {latest ? t.upcoming : t.byAppointment}
+          </span>
+          <span className="mt-3 block font-display text-lg italic leading-snug">{latest ? latest.title : t.evergreen}</span>
+          <span className="mt-2 block text-xs text-muted transition-colors group-hover:text-text">{latest ? t.more : t.request}</span>
+        </Link>
 
         <a href="#ueber" aria-label={t.scrollCue} className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex">
           <span className="kicker text-xs">{t.scrollCue}</span>

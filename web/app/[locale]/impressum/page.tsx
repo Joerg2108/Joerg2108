@@ -54,7 +54,7 @@ export default async function ImpressumPage({ params }: LocaleParams) {
             Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
           </p>
         </section>
-        <section>
+        <section id="urheberrecht" className="scroll-mt-28">
           <h2 className="font-display text-2xl font-extrabold">Urheberrecht</h2>
           <p className="mt-2">
             Alle auf dieser Website gezeigten Werke, Fotografien und Texte sind urheberrechtlich geschützt. Jede Verwertung außerhalb der

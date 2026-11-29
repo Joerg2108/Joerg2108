@@ -9,6 +9,25 @@ export interface WorkImage {
   caption: string
   /** Optional video (MP4); the image then serves as its poster. */
   video?: string
+  // Angaben zum einzelnen Werk – werden über docs/werkliste.csv gepflegt (npm run werkliste:import).
+  title?: string
+  technique?: string
+  year?: string
+  /** "verfuegbar" oder "verkauft"; leer = keine Angabe */
+  status?: "verfuegbar" | "verkauft"
+  /** z. B. "Preis auf Anfrage" oder "2.000 – 4.000 €" */
+  price?: string
+  /** Fertiger Alt-Text: „Titel – Technik, Jahr – Michael Fischer-Art“ (wird in getWorks gebildet) */
+  alt?: string
+}
+
+const ARTIST = "Michael Fischer-Art"
+
+/** Alt-Text nach dem Schema „Titel – Technik, Jahr – Michael Fischer-Art“; ohne Titel „Kategorie, Bild n – …“. */
+function altText(img: WorkImage, category: string, n: number, imageWord: string) {
+  const name = img.title || img.caption || `${category}, ${imageWord} ${n}`
+  const detail = [img.technique, img.year].filter(Boolean).join(", ")
+  return [name, detail, ARTIST].filter(Boolean).join(" – ")
 }
 
 export interface WorkCategory {
@@ -96,6 +115,7 @@ export const metaDe: Omit<WorkCategory, "images" | "cover">[] = [
 ]
 
 const byCategory = images as Record<string, WorkImage[]>
+const imageWord: Record<Locale, string> = { de: "Bild", en: "image", zh: "图" }
 
 const meta: Record<Locale, Omit<WorkCategory, "images" | "cover">[]> = { de: metaDe, en: metaEn, zh: metaZh }
 const captions: Record<Locale, Record<string, string>> = { de: {}, en: captionsEn, zh: captionsZh }
@@ -105,7 +125,11 @@ const coverIndex: Record<string, number> = { originale: 14, "kunst-am-bau": 6, e
 
 export function getWorks(locale: Locale): WorkCategory[] {
   return meta[locale].map((m) => {
-    const images = (byCategory[m.slug] ?? []).map((img) => ({ ...img, caption: captions[locale][img.caption] ?? img.caption }))
+    const images = (byCategory[m.slug] ?? []).map((img, i) => {
+      const caption = img.title || (captions[locale][img.caption] ?? img.caption)
+      const withCaption = { ...img, caption }
+      return { ...withCaption, alt: altText(withCaption, m.title, i + 1, imageWord[locale]) }
+    })
     return { ...m, images, cover: images[coverIndex[m.slug] ?? 0] ?? images[0] }
   })
 }

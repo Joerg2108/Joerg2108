@@ -101,7 +101,8 @@ ErrorDocument 404 /de/nicht-gefunden/index.html
 
   # Content-Security-Policy: Standard ist Report-Only (Verstöße nur in der Browser-Konsole, nichts wird blockiert).
   # Scharf schalten: npm run package:apache -- --csp-enforce
-  Header always set ${CSP_ENFORCE ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only"} "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
+  Header always set ${CSP_ENFORCE ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only"} "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'; report-uri /api/csp-report.php; report-to csp"
+  Header always set Reporting-Endpoints 'csp="https://www.fischer-art.de/api/csp-report.php"'
 
   # Dateien mit Versions-Kennung im Namen bzw. ?v= dürfen ein Jahr im Browser bleiben
   <If "%{REQUEST_URI} =~ m#^/(_next/static|_img|images|og)/#">
@@ -115,6 +116,10 @@ ErrorDocument 404 /de/nicht-gefunden/index.html
   </FilesMatch>
 </IfModule>
 
+# Brotli, falls der Server es anbietet (sonst greift gzip/Deflate unten)
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
 </IfModule>

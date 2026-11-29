@@ -120,7 +120,7 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
           <button type="button" onClick={() => decide(true)} className={`${btn} bg-text text-bg hover:bg-white`}>
             {labels.acceptAll}
           </button>
-          <button type="button" onClick={() => decide(false)} className={`${btn} border border-white/25 bg-white/10 text-text hover:bg-white/20`}>
+          <button type="button" onClick={() => decide(false)} className={`${btn} bg-text text-bg hover:bg-white`}>
             {labels.necessaryOnly}
           </button>
           {details ? (

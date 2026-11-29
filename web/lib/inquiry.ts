@@ -2,6 +2,11 @@
 // Die Werte der Auswahlfelder (value) sind sprachunabhängig – so kommen Anfragen immer gleich beschriftet an.
 import type { Locale } from "@/lib/i18n"
 
+/** Link zum Anfrageformular mit vorausgefülltem Anliegen (und Werk), z. B. /de/?anliegen=original&werk=Taxi#kontakt */
+export function inquiryHref(locale: Locale, anliegen: string, werk?: string) {
+  return `/${locale}/?anliegen=${encodeURIComponent(anliegen)}${werk ? `&werk=${encodeURIComponent(werk)}` : ""}#kontakt`
+}
+
 export const topics = ["auftrag", "kunst-am-bau", "event", "atelier", "malen", "sneaker", "kauf", "presse", "sonstiges"] as const
 export const budgets = ["bis-1000", "1000-5000", "5000-20000", "ueber-20000", "offen"] as const
 
@@ -22,6 +27,7 @@ type T = {
   budgetPick: string
   budgets: Record<(typeof budgets)[number], string>
   message: string
+  work: string
   consent: string
   privacy: string
   submit: string
@@ -68,6 +74,7 @@ export const inquiry: Record<Locale, T> = {
       offen: "noch offen",
     },
     message: "Ihre Nachricht",
+    work: "Werk",
     consent: "Mit dem Absenden verwenden wir Ihre Angaben, um Ihre Anfrage zu beantworten. Mehr dazu in der",
     privacy: "Datenschutzerklärung",
     submit: "Anfrage senden",
@@ -112,6 +119,7 @@ export const inquiry: Record<Locale, T> = {
       offen: "not decided yet",
     },
     message: "Your message",
+    work: "Artwork",
     consent: "When you send the form, we use your details to answer your enquiry. More in the",
     privacy: "privacy policy",
     submit: "Send enquiry",
@@ -156,6 +164,7 @@ export const inquiry: Record<Locale, T> = {
       offen: "尚未确定",
     },
     message: "您的留言",
+    work: "作品",
     consent: "提交表单后，我们将使用您的信息回复您的咨询。详见",
     privacy: "隐私政策",
     submit: "发送咨询",

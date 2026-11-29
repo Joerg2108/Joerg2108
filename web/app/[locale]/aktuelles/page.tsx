@@ -1,3 +1,4 @@
+import { isPast } from "@/lib/events"
 import type { Metadata } from "next"
 import { pageMeta } from "@/lib/seo"
 import { getContent } from "@/lib/content"
@@ -23,12 +24,15 @@ export default async function NewsPage({ params }: LocaleParams) {
         {news.map((n) => (
           <article key={n.title} data-reveal className="glass grid items-center gap-10 rounded-[var(--nc-radius-l)] p-6 sm:p-10 md:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <time dateTime={n.date} className="kicker text-primary">
-                {fmt.format(new Date(n.date))}
-              </time>
+              <p className="flex flex-wrap items-center gap-3">
+                {isPast(n) ? <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-muted">{t.retrospect}</span> : null}
+                <time dateTime={n.date} className="kicker text-primary">
+                  {fmt.format(new Date(n.date))}
+                </time>
+              </p>
               <h2 className="mt-4 font-display text-4xl italic leading-tight sm:text-5xl">{n.title}</h2>
               <p className="mt-6 text-lg leading-relaxed text-muted">{n.text}</p>
-              {n.link ? (
+              {n.link && !isPast(n) ? (
                 <p className="mt-8">
                   <ButtonLink href={n.link.href} external>
                     {n.link.label}

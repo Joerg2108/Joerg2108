@@ -51,6 +51,12 @@ export const seo: Record<Locale, Pages> = {
       description:
         "Neuigkeiten und Termine aus dem Atelier Fischer-Art in der Kunstfabrik Borna: Ausstellungen, Atelierfeste, Salons und Aktionen mit Michael Fischer-Art.",
     },
+    "/werk": {
+      title: "Werk – alle Arbeiten von Michael Fischer-Art",
+      description:
+        "Das Werk von Michael Fischer-Art im Überblick: Originale, Skulpturen, Porträts, New Art, Kunst am Bau, Events, Reisen, Friends und Charity.",
+      image: "/og/originale.jpg",
+    },
     "/werk/originale": {
       title: "Originale – Gemälde von Michael Fischer-Art",
       description:
@@ -139,6 +145,12 @@ export const seo: Record<Locale, Pages> = {
       description:
         "News and dates from Studio Fischer-Art at the Kunstfabrik Borna, Germany: exhibitions, studio parties, salons and live events with Michael Fischer-Art.",
     },
+    "/werk": {
+      title: "Works – all areas of Michael Fischer-Art's art",
+      description:
+        "Michael Fischer-Art's work at a glance: originals, sculptures, portraits, new art, art in architecture, events, travels, friends and charity.",
+      image: "/og/originale.jpg",
+    },
     "/werk/originale": {
       title: "Original Paintings by Michael Fischer-Art",
       description:
@@ -220,6 +232,11 @@ export const seo: Record<Locale, Pages> = {
       title: "Fischer-Art 工作室最新动态",
       description: "来自博尔纳艺术工厂 Fischer-Art 工作室的新闻与日程：展览、工作室活动、沙龙及与 Michael Fischer-Art 的现场活动。",
     },
+    "/werk": {
+      title: "作品——Michael Fischer-Art 全部创作",
+      description: "Michael Fischer-Art 作品一览：原作、雕塑、肖像、新艺术、建筑艺术、活动、旅行、朋友与慈善。",
+      image: "/og/originale.jpg",
+    },
     "/werk/originale": {
       title: "Michael Fischer-Art 原作绘画",
       description: "Michael Fischer-Art 的原作：签名的独一无二之作，色彩鲜明，充满人物与故事。可直接向工作室咨询作品。",
@@ -292,6 +309,12 @@ export function pageMeta(locale: Locale, path: string): Metadata {
  * (Google Maps: Rechtsklick auf den Eingang → Koordinaten kopieren), z. B. { latitude: 51.12345, longitude: 12.12345 }. */
 const ATELIER_GEO: { latitude: number; longitude: number } | null = null
 
+/** Nur Termine, die zum Build-Zeitpunkt noch nicht vorbei sind (vergangene gehören nicht ins JSON-LD). */
+function upcomingEvents() {
+  const now = Date.now()
+  return events.filter((e) => Date.parse(e.endDate ?? `${e.startDate}T23:59:59+01:00`) >= now)
+}
+
 const byAppointment: Record<Locale, string> = {
   de: "Atelierbesuche und Rundgänge nach Vereinbarung.",
   en: "Studio visits and tours by appointment.",
@@ -346,7 +369,7 @@ export function homeJsonLd(
         founder: { "@id": `${base}/#artist` },
         sameAs,
       },
-      ...events.map((e) => ({
+      ...upcomingEvents().map((e) => ({
         "@type": "Event",
         name: e.name[locale],
         description: e.description[locale],
@@ -428,6 +451,45 @@ const sneakerLd = {
     en: "Premium suede sneaker with a hand-drawn design by Michael Fischer-Art, Zeha Berlin × Michael Fischer-Art.",
     zh: "高级麂皮球鞋，Michael Fischer-Art 手绘设计，Zeha Berlin × Michael Fischer-Art 联名。",
   } as Record<Locale, string>,
+}
+
+/** Bilder einer Werkseite als ImageObject (Bildrechte) und – wenn Titel bekannt – als VisualArtwork. */
+export function galleryJsonLd(
+  base: string,
+  locale: Locale,
+  pageUrl: string,
+  category: string,
+  images: { src: string; width: number; height: number; alt?: string; title?: string; technique?: string; year?: string }[],
+) {
+  const artist = { "@id": `${base}/#artist` }
+  const licensePage = `${base}/${locale}/impressum/#urheberrecht`
+  const acquire = `${base}/${locale}/?anliegen=presse#kontakt`
+  const graph = images.map((img) => {
+    const image = {
+      "@type": "ImageObject",
+      contentUrl: `${base}${img.src}`,
+      width: img.width,
+      height: img.height,
+      caption: img.alt,
+      creator: artist,
+      creditText: "Michael Fischer-Art",
+      copyrightNotice: "© Michael Fischer-Art",
+      license: licensePage,
+      acquireLicensePage: acquire,
+    }
+    if (!img.title) return image
+    return {
+      "@type": "VisualArtwork",
+      name: img.title,
+      ...(img.technique ? { artMedium: img.technique } : {}),
+      ...(img.year ? { dateCreated: img.year } : {}),
+      artform: category,
+      creator: artist,
+      image,
+      url: pageUrl,
+    }
+  })
+  return { "@context": "https://schema.org", "@graph": graph }
 }
 
 /** Breadcrumb for sub pages (Home › Section › Page). */

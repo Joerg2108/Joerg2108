@@ -13,9 +13,26 @@ export interface GalleryImage {
   caption?: string
   /** MP4 shown in the lightbox; the image is its poster. */
   video?: string
+  title?: string
+  technique?: string
+  year?: string
+  status?: "verfuegbar" | "verkauft"
+  price?: string
+  alt?: string
 }
 
-export function Gallery({ images, title, t }: { images: GalleryImage[]; title: string; t: UI }) {
+export function Gallery({
+  images,
+  title,
+  t,
+  inquireBase,
+}: {
+  images: GalleryImage[]
+  title: string
+  t: UI
+  /** Formular-Link ohne Werk, z. B. "/de/?anliegen=original" – dann zeigt die Lightbox „Dieses Werk anfragen“. */
+  inquireBase?: string
+}) {
   const [index, setIndex] = useState<number | null>(null)
   const lastFocus = useRef<HTMLElement | null>(null)
   const dialog = useRef<HTMLDivElement>(null)
@@ -55,6 +72,7 @@ export function Gallery({ images, title, t }: { images: GalleryImage[]; title: s
             <Tilt max={6} className="rounded-[var(--nc-radius-m)]">
               <button
                 type="button"
+                aria-label={`${t.enlarge}: ${img.caption || img.alt || `${title} – ${t.imageN} ${i + 1}`}`}
                 onClick={(e) => {
                   lastFocus.current = e.currentTarget
                   setIndex(i)
@@ -63,7 +81,7 @@ export function Gallery({ images, title, t }: { images: GalleryImage[]; title: s
               >
                 <Image
                   src={img.src}
-                  alt={img.video ? "" : img.caption || `${title} – ${t.imageN} ${i + 1}`}
+                  alt={img.video ? "" : img.alt || img.caption || `${title} – ${t.imageN} ${i + 1}`}
                   width={img.width ?? 1200}
                   height={img.height ?? 800}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -109,7 +127,7 @@ export function Gallery({ images, title, t }: { images: GalleryImage[]; title: s
               {String(index! + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
               {current.caption ? <span className="ml-4 font-sans text-sm tracking-normal text-text">{current.caption}</span> : null}
             </p>
-            <button type="button" onClick={close} className="glass-soft rounded-full px-4 py-2 text-sm">
+            <button type="button" onClick={close} className="glass-soft min-h-11 rounded-full px-4 py-2 text-sm">
               {t.closeX}
             </button>
           </div>
@@ -130,7 +148,7 @@ export function Gallery({ images, title, t }: { images: GalleryImage[]; title: s
               <Image
                 key={current.src}
                 src={current.src}
-                alt={current.caption || title}
+                alt={current.alt || current.caption || title}
                 fill
                 sizes="100vw"
                 quality={90}
@@ -139,11 +157,32 @@ export function Gallery({ images, title, t }: { images: GalleryImage[]; title: s
               />
             )}
           </div>
+          {current.technique || current.year || current.status || current.price || (inquireBase && !current.video) ? (
+            <div className="mb-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm" onClick={(e) => e.stopPropagation()}>
+              {current.technique || current.year ? (
+                <span className="text-muted">{[current.technique, current.year].filter(Boolean).join(", ")}</span>
+              ) : null}
+              {current.status ? (
+                <span className={`rounded-full px-3 py-1 text-xs font-semibold ${current.status === "verkauft" ? "bg-white/10 text-muted" : "bg-primary/20 text-text"}`}>
+                  {current.status === "verkauft" ? t.sold : t.available}
+                </span>
+              ) : null}
+              {current.status !== "verkauft" && (current.price || current.status) ? <span className="text-text">{current.price || t.priceOnRequest}</span> : null}
+              {inquireBase && !current.video && current.status !== "verkauft" ? (
+                <a
+                  href={`${inquireBase}&werk=${encodeURIComponent(current.title || current.caption || `${title} – ${t.imageN} ${index! + 1}`)}#kontakt`}
+                  className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-text"
+                >
+                  {t.inquireWork} →
+                </a>
+              ) : null}
+            </div>
+          ) : null}
           <div className="flex justify-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => step(-1)} className="glass-soft rounded-full px-6 py-2.5 text-sm">
+            <button type="button" onClick={() => step(-1)} className="glass-soft min-h-11 rounded-full px-6 py-2.5 text-sm">
               {t.back}
             </button>
-            <button type="button" onClick={() => step(1)} className="rounded-full bg-text px-6 py-2.5 text-sm font-semibold text-bg">
+            <button type="button" onClick={() => step(1)} className="min-h-11 rounded-full bg-text px-6 py-2.5 text-sm font-semibold text-bg">
               {t.next}
             </button>
           </div>
