@@ -7,7 +7,7 @@ import { PageHero } from "@/components/page-hero"
 // Wird von Netlify für unbekannte Adressen ausgeliefert (siehe public/_redirects).
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await getLocale(params)
-  return { title: ui[locale].notFoundTitle, robots: { index: false } }
+  return { title: ui[locale].notFoundTitle, robots: { index: false }, alternates: null }
 }
 
 export default async function NotFoundPage({ params }: LocaleParams) {

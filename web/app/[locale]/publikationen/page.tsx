@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/crumbs-ld"
 import type { Metadata } from "next"
 import { pageMeta } from "@/lib/seo"
 import { getContent } from "@/lib/content"
@@ -17,7 +18,8 @@ export default async function PublicationsPage({ params }: LocaleParams) {
   const t = ui[locale]
   return (
     <>
-      <PageHero kicker={publications.kicker} title={t.books}>
+      <CrumbsLd locale={locale} path="/publikationen" />
+      <PageHero kicker={t.books} title={t.publications}>
         <p>{publications.text}</p>
       </PageHero>
       <Container className="pb-32">

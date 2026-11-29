@@ -1,5 +1,7 @@
+import { CrumbsLd } from "@/components/crumbs-ld"
 import type { Metadata } from "next"
 import { operator } from "@/lib/legal"
+import { getContent } from "@/lib/content"
 import { Container, PageHero } from "@/components/page-hero"
 import { LegalDraftNote } from "@/components/legal-draft-note"
 import { ui } from "@/lib/i18n"
@@ -21,8 +23,10 @@ function S({ title, children }: { title: string; children: React.ReactNode }) {
 
 export default async function DatenschutzPage({ params }: LocaleParams) {
   const locale = await getLocale(params)
+  const shopLive = getContent("de").site.shopLive
   return (
     <>
+      <CrumbsLd locale={locale} path="/datenschutz" />
       <PageHero kicker={locale === "de" ? undefined : ui[locale].privacy} title="Datenschutzerklärung" />
       <Container className="max-w-3xl space-y-8 pb-32 leading-relaxed text-muted [&_h2]:text-text [&_h2]:font-display [&_h2]:italic [&_a]:text-gold">
         <LegalDraftNote t={ui[locale]} />
@@ -154,6 +158,7 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
           </p>
         </S>
         </section>
+        {shopLive ? (
         <S title="9. Online-Shop">
           <p>
             Unser Online-Shop unter{" "}
@@ -164,7 +169,8 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
             Bestellungen im Shop gelten die Datenschutzerklärung und die Bedingungen, die dort veröffentlicht sind.
           </p>
         </S>
-        <S title="10. Ihre Rechte">
+        ) : null}
+        <S title={`${shopLive ? 10 : 9}. Ihre Rechte`}>
           <p>
             Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung
             (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21).

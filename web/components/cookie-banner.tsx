@@ -78,17 +78,25 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
         aria-labelledby="cookie-titel"
         aria-describedby="cookie-text"
         onKeyDown={(e) => e.key === "Escape" && readConsent() && setOpen(false)}
-        className="pointer-events-auto w-full max-h-[85svh] max-w-3xl overflow-y-auto rounded-[var(--nc-radius-m)] border border-line bg-[rgb(12_12_19/0.97)] p-4 text-sm shadow sm:rounded-[var(--nc-radius-l)]-[var(--nc-shadow-float)] outline-none backdrop-blur-2xl sm:p-7 focus:outline-none"
+        className="pointer-events-auto w-full max-h-[85svh] max-w-3xl overflow-y-auto rounded-[var(--nc-radius-m)] border border-line bg-[rgb(12_12_19/0.97)] p-3.5 text-sm shadow sm:rounded-[var(--nc-radius-l)]-[var(--nc-shadow-float)] outline-none backdrop-blur-2xl sm:p-7 focus:outline-none focus-visible:outline-none"
       >
-        <h2 id="cookie-titel" className="font-display text-lg italic text-text sm:text-2xl">
+        <h2 id="cookie-titel" className="font-display text-base italic text-text sm:text-2xl">
           {labels.title}
         </h2>
-        <p id="cookie-text" className="mt-2 leading-relaxed text-muted sm:mt-3 sm:text-base">
+        <p id="cookie-text" className="mt-1 leading-snug text-muted sm:mt-3 sm:leading-relaxed sm:text-base">
           <span className="sm:hidden">{labels.textShort}</span>
           <span className="hidden sm:inline">{labels.text}</span>{" "}
           <Link href={privacyHref} className="text-gold underline underline-offset-4 hover:text-text">
             {labels.privacy}
           </Link>
+          {!details ? (
+            <>
+              <span className="sm:hidden"> · </span>
+              <button type="button" onClick={() => setDetails(true)} className="text-gold underline underline-offset-4 hover:text-text sm:hidden">
+                {labels.settings}
+              </button>
+            </>
+          ) : null}
         </p>
 
         {details ? (
@@ -116,7 +124,7 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
           </fieldset>
         ) : null}
 
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
           <button type="button" onClick={() => decide(true)} className={`${btn} bg-text text-bg hover:bg-white`}>
             {labels.acceptAll}
           </button>
@@ -128,7 +136,7 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
               {labels.save}
             </button>
           ) : (
-            <button type="button" onClick={() => setDetails(true)} className={`${btn} col-span-2 text-muted underline underline-offset-4 hover:text-text sm:col-span-1`}>
+            <button type="button" onClick={() => setDetails(true)} className={`${btn} hidden text-muted underline underline-offset-4 hover:text-text sm:inline-flex sm:items-center`}>
               {labels.settings}
             </button>
           )}

@@ -2,7 +2,7 @@ import { execSync } from "node:child_process"
 import type { MetadataRoute } from "next"
 import { getContent } from "@/lib/content"
 import { locales } from "@/lib/i18n"
-import { workSlugs } from "@/lib/works"
+import { getWorks, workSlugs } from "@/lib/works"
 
 export const dynamic = "force-static"
 
@@ -17,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   } catch {
     lastModified = new Date()
   }
+  // Bild-Sitemap: alle Werkbilder der jeweiligen Seite (ohne Videos)
+  const images: Record<string, string[]> = {}
+  for (const w of getWorks("de")) {
+    const key = w.slug === "kunst-am-bau" ? "/kunst-am-bau" : `/werk/${w.slug}`
+    images[key] = w.images.filter((i) => !i.video).map((i) => `${base}${i.src}`)
+  }
   const at = (l: string, p: string) => `${base}/${l}${p === "/" ? "/" : `${p}/`}`
   return paths.flatMap((p) =>
     locales.map((l) => ({
@@ -24,7 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: p === "/aktuelles" ? ("weekly" as const) : ("monthly" as const),
       priority: p === "/" ? 1 : p.startsWith("/werk") ? 0.8 : 0.6,
-      alternates: { languages: { de: at("de", p), en: at("en", p), "zh-Hans": at("zh", p) } },
+      alternates: { languages: { de: at("de", p), en: at("en", p), "zh-Hans": at("zh", p), "x-default": at("de", p) } },
+      ...(images[p]?.length ? { images: images[p] } : {}),
     })),
   )
 }

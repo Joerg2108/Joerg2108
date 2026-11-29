@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/crumbs-ld"
 import type { Metadata } from "next"
 import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
@@ -18,6 +19,7 @@ export default async function PersonPage({ params }: LocaleParams) {
   const t = ui[locale]
   return (
     <>
+      <CrumbsLd locale={locale} path="/person" />
       <PageHero kicker={person.kicker} title={person.title}>
         <p>{person.role}</p>
       </PageHero>

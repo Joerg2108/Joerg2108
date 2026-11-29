@@ -1,5 +1,6 @@
+import { CrumbsLd } from "@/components/crumbs-ld"
 import type { Metadata } from "next"
-import { pageMeta } from "@/lib/seo"
+import { galleryJsonLd, jsonLdProps, pageMeta } from "@/lib/seo"
 import { getContent } from "@/lib/content"
 import { getWork } from "@/lib/works"
 import { localeNames, ui, type Locale } from "@/lib/i18n"
@@ -27,6 +28,12 @@ export default async function KunstAmBauPage({ params }: LocaleParams) {
   const u = units[locale]
   return (
     <>
+      <CrumbsLd locale={locale} path="/kunst-am-bau" />
+      <script
+        {...jsonLdProps(
+          galleryJsonLd(getContent(locale).site.url, locale, `${getContent(locale).site.url}/${locale}/kunst-am-bau/`, t.kunstAmBau, (work?.images ?? []).filter((i) => !i.video)),
+        )}
+      />
       <PageHero kicker={kunstAmBau.kicker} title={t.kunstAmBau} film={{ base: "/media/fassaden" }}>
         <p className="mb-5 font-display text-2xl italic leading-snug text-text">{kunstAmBau.lead}</p>
         {work?.text.map((p) => (

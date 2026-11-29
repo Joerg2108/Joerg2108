@@ -35,7 +35,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
       } catch {
         return // no WebGL: the CSS fallback behind the canvas stays visible
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 1.75))
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1 : 1.25))
       renderer.toneMapping = THREE.ACESFilmicToneMapping
       renderer.toneMappingExposure = 0.82
       renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -201,9 +201,14 @@ export function HeroScene({ className = "" }: { className?: string }) {
       const loop = () => {
         cancelAnimationFrame(raf)
         if (still || !visible || document.hidden || disposed) return
-        const step = () => {
+        // max. 30 Bilder/s: die Bewegung ist langsam, das halbiert GPU-Last und Akkuverbrauch
+        let last = 0
+        const step = (now: number) => {
           if (!visible || document.hidden || disposed) return
-          frame()
+          if (now - last >= 32) {
+            last = now
+            frame()
+          }
           raf = requestAnimationFrame(step)
         }
         raf = requestAnimationFrame(step)
@@ -230,23 +235,17 @@ export function HeroScene({ className = "" }: { className?: string }) {
       }
     }
 
-    // wait for the browser to be idle so the 3D never delays the first paint (LCP)
-    // on phones / weak devices the 3D only loads after the first interaction (saves ~600 KB JS + GPU time)
+    // wait for the browser to be idle so the 3D never delays the first paint (LCP).
+    // Phones, weak devices, "reduce motion" and Save-Data get no 3D at all (saves ~600 KB JS, GPU time and battery);
+    // the hero film poster stays visible instead.
     const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } }
     if (nav.connection?.saveData) return
-    const lazy = window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4
-    let id = 0
-    const evts = ["pointerdown", "touchstart", "scroll", "keydown"] as const
-    const kick = () => {
-      evts.forEach((e) => window.removeEventListener(e, kick))
-      id = w.requestIdleCallback ? w.requestIdleCallback(() => void start(), { timeout: 1200 }) : window.setTimeout(() => void start(), 300)
-    }
-    if (lazy) evts.forEach((e) => window.addEventListener(e, kick, { once: true, passive: true }))
-    else kick()
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4) return
+    const id = w.requestIdleCallback ? w.requestIdleCallback(() => void start(), { timeout: 1200 }) : window.setTimeout(() => void start(), 300)
     return () => {
       disposed = true
-      evts.forEach((e) => window.removeEventListener(e, kick))
       if (!w.requestIdleCallback) window.clearTimeout(id)
       cleanup()
     }

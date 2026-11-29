@@ -8,6 +8,8 @@ export const site = {
   tagline: "Visionär",
   url: "https://www.fischer-art.de",
   shopUrl: "https://www.fischer-art-shop.de/shop/",
+  /** Shop verlinken? Erst auf true setzen, wenn fischer-art-shop.de fertig ist (Impressum/Kontakt korrekt, AGB, Widerrufsbelehrung). */
+  shopLive: false,
   instagram: "https://www.instagram.com/fischerart/",
   facebook: "https://www.facebook.com/fischerart/",
   tiktok: "https://www.tiktok.com/@michael_fischer_art",
@@ -261,8 +263,8 @@ export const news: NewsItem[] = [
 ]
 
 export const shop = {
-  intro: "Originale, Kunstdrucke, Publikationen und Merchandising-Produkte gibt es im Online-Shop von Fischer-Art.",
-  order: "Die Kalender oben sind frühere Editionen und werden hier nicht mehr verkauft. Aktuelle Kalender, Originale, Drucke und Editionen bestellen Sie direkt im Online-Shop – dort gelten die Bedingungen des Shops.",
+  intro: "Originale, Kunstdrucke, Publikationen und Editionen erhalten Sie auf Anfrage direkt aus dem Atelier.",
+  order: "Die Kalender oben sind frühere Editionen und werden nicht mehr verkauft. Aktuelle Kalender, Originale, Drucke und Editionen fragen Sie bitte direkt im Atelier an – über das Anfrageformular, per E-Mail oder WhatsApp.",
   items: [
     {
       title: "Kalender 2023 Nepal (Hochformat)",
@@ -311,7 +313,7 @@ export const faq = [
   },
   {
     q: "Wie bestelle ich einen Kalender?",
-    a: "Aktuelle Kalender und Editionen gibt es im Online-Shop von Fischer-Art unter www.fischer-art-shop.de. Die auf dieser Website gezeigten Kalender 2021 und 2023 sind frühere Editionen.",
+    a: "Aktuelle Kalender und Editionen fragen Sie bitte direkt im Atelier an – am einfachsten über das Anfrageformular unten. Die auf dieser Website gezeigten Kalender 2021 und 2023 sind frühere Editionen.",
   },
   {
     q: "Wo befindet sich das Atelier?",

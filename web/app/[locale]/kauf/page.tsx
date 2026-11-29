@@ -1,9 +1,11 @@
+import { CrumbsLd } from "@/components/crumbs-ld"
 import type { Metadata } from "next"
 import { operator } from "@/lib/legal"
 import { sale } from "@/lib/sale"
 import { Container, PageHero } from "@/components/page-hero"
 import { LegalDraftNote } from "@/components/legal-draft-note"
 import { ui } from "@/lib/i18n"
+import { getContent } from "@/lib/content"
 import { alternates, getLocale, type LocaleParams } from "@/lib/locale-params"
 
 // Verbraucherinformationen für Kaufverträge per E-Mail/WhatsApp (Fernabsatz, § 312c BGB, Art. 246a EGBGB),
@@ -29,14 +31,15 @@ export default async function KaufPage({ params }: LocaleParams) {
   const address = `${operator.name}, ${operator.business}, ${operator.street}, ${operator.city}`
   return (
     <>
+      <CrumbsLd locale={locale} path="/kauf" />
       <PageHero kicker={locale === "de" ? undefined : ui[locale].saleTerms} title="Kauf & Widerruf" />
       <Container className="max-w-3xl space-y-8 pb-32 leading-relaxed text-muted [&_h2]:text-text [&_h2]:font-display [&_h2]:italic [&_a]:text-gold">
         <LegalDraftNote t={ui[locale]} />
         <div lang="de" className="space-y-8">
           <p>
             Hier finden Sie die Verbraucherinformationen, die Widerrufsbelehrung und das Muster-Widerrufsformular für Käufe bei
-            Fischer-Art per E-Mail, WhatsApp oder Telefon (z. B. Sneaker oder Originale). Für Bestellungen im Online-Shop unter
-            fischer-art-shop.de gelten die dort angegebenen Bedingungen.
+            Fischer-Art per E-Mail, WhatsApp, Telefon oder über das Anfrageformular (z. B. Sneaker oder Originale).
+            {getContent("de").site.shopLive ? " Für Bestellungen im Online-Shop unter fischer-art-shop.de gelten die dort angegebenen Bedingungen." : null}
           </p>
 
           <S title="1. Verkäufer">

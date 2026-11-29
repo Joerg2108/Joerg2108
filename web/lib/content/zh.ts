@@ -274,8 +274,8 @@ export const news: typeof DE.news = [
 ]
 
 export const shop: typeof DE.shop = {
-  intro: "原作、艺术印刷品、出版物和周边商品均可在 Fischer-Art 网上商店购买。",
-  order: "上方日历为往期版本，本网站不再出售。最新日历、原作、版画和限量版请直接在网上商店订购，适用商店自身的条款。",
+  intro: "原作、艺术印刷品、出版物和限量版可直接向工作室咨询购买。",
+  order: "上方日历为往期版本，已不再出售。最新日历、原作、版画和限量版请直接向工作室咨询——通过咨询表单、电子邮件或 WhatsApp。",
   items: [
     {
       ...de.shop.items[0],
@@ -323,7 +323,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "如何订购日历？",
-    a: "最新日历和限量版可在 Fischer-Art 网上商店 www.fischer-art-shop.de 购买。本网站展示的 2021 和 2023 年日历为往期版本。",
+    a: "最新日历和限量版请直接向工作室咨询，最简便的方式是下方的咨询表单。本网站展示的 2021 和 2023 年日历为往期版本。",
   },
   {
     q: "工作室在哪里？",

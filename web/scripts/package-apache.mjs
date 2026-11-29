@@ -76,6 +76,9 @@ ${legacy.map(([from, to]) => `  RewriteRule ^${esc(from)}(?:/.*)?$ ${to} [R=301,
 
   # Kunst am Bau hat eine eigene Seite
   RewriteRule ^(de|en|zh)/werk/kunst-am-bau(?:/.*)?$ /$1/kunst-am-bau/ [R=301,L]
+  # /de/index.html usw. direkt aufgerufen → Ordner-URL (THE_REQUEST verhindert eine Schleife mit DirectoryIndex)
+  RewriteCond %{THE_REQUEST} \\s/+(\\S*/)?index\\.html[\\s?] [NC]
+  RewriteRule ^(.*/)?index\\.html$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 </IfModule>
 

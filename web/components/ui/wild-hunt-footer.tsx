@@ -365,7 +365,7 @@ const WHF_CSS = `
 .whf-col h2 { margin: 0 0 .25em; font: inherit; opacity: .55; }
 .whf-col ul { list-style: none; margin: 0; padding: 0; }
 .whf-col a { display: inline-flex; align-items: center; min-height: 24px; }
-@media (pointer: coarse) { .whf-col a, .whf-up { min-height: 36px; } }
+@media (pointer: coarse) { .whf-col a, .whf-up { min-height: 44px; } }
 .whf-col a, .whf-up {
   color: inherit; text-decoration: none; opacity: .9; background: none; border: 0; padding: 0; cursor: pointer;
   font: inherit; letter-spacing: inherit; text-transform: inherit;
@@ -597,9 +597,10 @@ export default function WildHuntFooter({
       for (const p of paths) p.setAttribute("d", d)
 
       // Grain and speckle, drawn once.
-      gcv.width = Math.round(w * dpr)
-      gcv.height = Math.round(h * dpr)
-      gctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // Grain doesn't need retina resolution: 1x keeps the canvas ~4x smaller in memory.
+      gcv.width = Math.round(w)
+      gcv.height = Math.round(h)
+      gctx.setTransform(1, 0, 0, 1, 0, 0)
       gctx.clearRect(0, 0, w, h)
       if (o.grain > 0) {
         const tile = document.createElement("canvas")

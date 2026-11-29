@@ -8,7 +8,7 @@ import { ButtonLink, Container, PageHero } from "@/components/page-hero"
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await getLocale(params)
-  return { title: inquiry[locale].thanksTitle, robots: { index: false } }
+  return { title: inquiry[locale].thanksTitle, robots: { index: false }, alternates: null }
 }
 
 export default async function DankePage({ params }: LocaleParams) {

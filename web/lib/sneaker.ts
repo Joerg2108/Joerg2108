@@ -42,7 +42,7 @@ export const sneaker: Record<
     flyerAlt:
       "Flyer „Michael Fischer-Art – Kunst trifft Sneaker“: weißer High-Top-Sneaker mit handgezeichneten bunten Figuren, limitierte Edition, 599 € inkl. 19 % MwSt.",
     flyerOpen: "Flyer groß ansehen",
-    videos: ["Film: Die Sneaker im Detail", "Film: Die Sneaker getragen", "Clip: Live bei Breuninger Leipzig, 25.–26.09.2026"],
+    videos: ["Film: Die Sneaker im Detail", "Film: Die Sneaker getragen", "Rückblick: live bei Breuninger Leipzig, 25.–26.09.2026"],
   },
   en: {
     kicker: "Zeha Berlin × Michael Fischer-Art · Limited edition",
@@ -64,7 +64,7 @@ export const sneaker: Record<
     flyerAlt:
       "Flyer “Michael Fischer-Art – art meets sneaker”: white high-top sneaker with hand-drawn colourful figures, limited edition, €599 incl. 19% VAT.",
     flyerOpen: "View flyer full size",
-    videos: ["Film: the sneakers in detail", "Film: the sneakers worn", "Clip: live at Breuninger Leipzig, 25–26 Sept 2026"],
+    videos: ["Film: the sneakers in detail", "Film: the sneakers worn", "Look back: live at Breuninger Leipzig, 25–26 Sept 2026"],
   },
   zh: {
     kicker: "Zeha Berlin × Michael Fischer-Art · 限量版",
@@ -85,6 +85,6 @@ export const sneaker: Record<
     whatsappText: "您好，我对 Michael Fischer-Art 限量版球鞋感兴趣。",
     flyerAlt: "传单“Michael Fischer-Art——艺术遇见球鞋”：白色高帮球鞋，手绘彩色图案，限量版，599 欧元（含 19% 增值税）。",
     flyerOpen: "查看大图",
-    videos: ["影片：球鞋细节", "影片：上脚效果", "短片：莱比锡 Breuninger 现场活动，2026 年 9 月 25–26 日"],
+    videos: ["影片：球鞋细节", "影片：上脚效果", "回顾：莱比锡 Breuninger 现场活动，2026 年 9 月 25–26 日"],
   },
 }

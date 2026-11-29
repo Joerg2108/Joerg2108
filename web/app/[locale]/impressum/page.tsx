@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/crumbs-ld"
 import type { Metadata } from "next"
 import { operator } from "@/lib/legal"
 import { Container, PageHero } from "@/components/page-hero"
@@ -14,6 +15,7 @@ export default async function ImpressumPage({ params }: LocaleParams) {
   const locale = await getLocale(params)
   return (
     <>
+      <CrumbsLd locale={locale} path="/impressum" />
       <PageHero kicker={locale === "de" ? undefined : ui[locale].imprint} title="Impressum" />
       <Container className="max-w-3xl space-y-8 pb-32 leading-relaxed text-muted [&_h2]:text-text [&_h2]:font-display [&_h2]:italic [&_a]:text-gold">
         <LegalDraftNote t={ui[locale]} />

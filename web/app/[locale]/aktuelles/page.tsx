@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/crumbs-ld"
 import { isPast } from "@/lib/events"
 import type { Metadata } from "next"
 import { pageMeta } from "@/lib/seo"
@@ -19,6 +20,7 @@ export default async function NewsPage({ params }: LocaleParams) {
   const fmt = new Intl.DateTimeFormat(localeNames[locale].dateLocale, { day: "numeric", month: "long", year: "numeric" })
   return (
     <>
+      <CrumbsLd locale={locale} path="/aktuelles" />
       <PageHero kicker={t.newsKicker} title={t.news} />
       <Container className="space-y-12 pb-32">
         {news.map((n) => (

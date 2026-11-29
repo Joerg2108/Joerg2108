@@ -80,8 +80,10 @@ export default async function Home({ params }: LocaleParams) {
         <CinemaVideo film={{ base: "/media/hero" }} className="-z-20 opacity-40" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_45%,rgb(139_123_255/0.18),transparent_60%)]" />
         <HeroScene className="-z-10" />
+        {/* ruhige, abgedunkelte Fläche hinter dem Text – Tagline und Unterzeile bleiben auf jedem Bildausschnitt lesbar */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-bg/90 via-bg/55 to-transparent md:via-bg/35" />
         <Container className="relative">
-          <p className="nc-intro kicker mb-8 flex items-center gap-3">
+          <p className="nc-intro kicker mb-8 flex items-center gap-3 text-text/85 [text-shadow:0_1px_12px_rgb(0_0_0/0.7)]">
             <span className="h-px w-10 bg-[image:var(--nc-gradient-metal)]" />
             {site.tagline} · Leipzig · Borna
           </p>
@@ -306,9 +308,13 @@ export default async function Home({ params }: LocaleParams) {
         <Container>
           <SectionTitle kicker={t.shop} title={t.shopTitle} id="shop-titel" lead={shop.intro} />
           <div data-reveal className="-mt-4 mb-14">
-            <ButtonLink href={site.shopUrl} external>
-              {t.toShop}
-            </ButtonLink>
+            {site.shopLive ? (
+              <ButtonLink href={site.shopUrl} external>
+                {t.toShop}
+              </ButtonLink>
+            ) : (
+              <ButtonLink href={inquiryHref(locale, "kauf")}>{t.request}</ButtonLink>
+            )}
           </div>
           <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {shop.items.map((item, i) => (
@@ -330,9 +336,13 @@ export default async function Home({ params }: LocaleParams) {
           </ul>
           <div data-reveal className="mt-10 flex flex-col gap-5 rounded-[var(--nc-radius-l)] border border-line p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <p className="max-w-2xl text-base leading-relaxed text-muted">{shop.order}</p>
-            <ButtonLink href={site.shopUrl} external>
-              {t.toShop}
-            </ButtonLink>
+            {site.shopLive ? (
+              <ButtonLink href={site.shopUrl} external>
+                {t.toShop}
+              </ButtonLink>
+            ) : (
+              <ButtonLink href={inquiryHref(locale, "kauf")}>{t.request}</ButtonLink>
+            )}
           </div>
         </Container>
       </section>

@@ -37,3 +37,9 @@ schema.org/VisualArtwork für die Suchmaschinen.
 Browser melden Verstöße an `/api/csp-report.php`. Die Meldungen liegen auf dem Server in `api/csp-log/reports.log`
 (per SFTP herunterladen; im Web gesperrt, ohne IP-Adressen). Datei nach spätestens 3 Monaten löschen.
 Sind nach 1–2 Wochen keine echten Verstöße drin: `npm run package:apache -- --csp-enforce`.
+
+## Online-Shop wieder verlinken
+
+In `web/lib/content/de.ts` steht `shopLive: false`. Erst auf `true` setzen, wenn fischer-art-shop.de fertig ist
+(korrekte Kontaktdaten statt Platzhalter, Impressum, AGB, Widerrufsbelehrung, Datenschutz). Dann erscheinen Footer-Link,
+Shop-Buttons, der Hinweis auf der Kauf-Seite und Abschnitt 9 der Datenschutzerklärung automatisch wieder.

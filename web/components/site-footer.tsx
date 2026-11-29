@@ -47,7 +47,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             { label: "Instagram", href: site.instagram },
             { label: "Facebook", href: site.facebook },
             { label: "TikTok", href: site.tiktok },
-            { label: t.shop, href: site.shopUrl },
+            ...(site.shopLive ? [{ label: t.shop, href: site.shopUrl }] : []),
           ],
         },
         {

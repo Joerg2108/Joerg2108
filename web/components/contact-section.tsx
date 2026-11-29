@@ -37,7 +37,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
             <div>
               <dt className="kicker">{t.email}</dt>
               <dd className="mt-2">
-                <a href={`mailto:${contact.email}`} className="bg-[image:linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 hover:bg-[length:100%_1px]">
+                <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center bg-[image:linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 hover:bg-[length:100%_1px]">
                   {contact.email}
                 </a>
               </dd>
@@ -45,7 +45,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
             <div>
               <dt className="kicker">{t.phone}</dt>
               <dd className="mt-2">
-                <a href={contact.phoneHref} className="hover:text-gold">
+                <a href={contact.phoneHref} className="inline-flex min-h-11 items-center hover:text-gold">
                   {contact.phone}
                 </a>
               </dd>

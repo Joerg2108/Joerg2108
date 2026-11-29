@@ -238,8 +238,8 @@ export const news: typeof DE.news = [
 ]
 
 export const shop: typeof DE.shop = {
-  intro: "Originals, art prints, publications and merchandise are available in the Fischer-Art online shop.",
-  order: "The calendars above are past editions and are no longer sold here. Current calendars, originals, prints and editions can be ordered directly in the online shop – the shop's own terms apply there.",
+  intro: "Originals, art prints, publications and editions are available on request directly from the studio.",
+  order: "The calendars above are past editions and are no longer sold. For current calendars, originals, prints and editions, please contact the studio directly – via the enquiry form, email or WhatsApp.",
   items: [
     {
       ...de.shop.items[0],
@@ -287,7 +287,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "How do I order a calendar?",
-    a: "Current calendars and editions are available in the Fischer-Art online shop at www.fischer-art-shop.de. The 2021 and 2023 calendars shown on this website are past editions.",
+    a: "For current calendars and editions, please contact the studio directly – the enquiry form below is the easiest way. The 2021 and 2023 calendars shown on this website are past editions.",
   },
   {
     q: "Where is the studio?",
