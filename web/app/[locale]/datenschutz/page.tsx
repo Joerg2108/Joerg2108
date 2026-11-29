@@ -35,8 +35,8 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
         </S>
         <S title="2. Grundsätze">
           <p>
-            Diese Website setzt keine Cookies, verwendet keine Analyse- oder Trackingdienste und bindet Inhalte von Drittanbietern
-            nur nach Ihrer ausdrücklichen Zustimmung ein (YouTube-Videos und Google Maps, siehe Abschnitte 6 und 7). Schriftarten werden vom eigenen Server geladen, es findet keine Verbindung zu Google Fonts statt.
+            Diese Website setzt selbst keine Cookies, verwendet keine Analyse- oder Trackingdienste und bindet Inhalte von
+            Drittanbietern nur nach Ihrer ausdrücklichen Einwilligung ein (YouTube-Videos und Google Maps, siehe Abschnitte 6 bis 8). Schriftarten werden vom eigenen Server geladen, es findet keine Verbindung zu Google Fonts statt.
           </p>
         </S>
         <S title="3. Server-Logfiles">
@@ -85,8 +85,9 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
             dabei Cookies bzw. lokalen Speicher nutzen.
           </p>
           <p>
-            Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Einwilligung gilt
-            nur für das angeklickte Video und den aktuellen Seitenaufruf; sie endet, wenn Sie die Seite verlassen oder neu laden. Weitere
+            Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG): entweder durch den Klick auf ein
+            einzelnes Video – dann gilt sie nur dafür und für den aktuellen Seitenaufruf – oder über die Datenschutz-Einstellungen
+            („Externe Medien“, siehe Abschnitt 8). Weitere
             Informationen: <a className="underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
           </p>
         </S>
@@ -101,14 +102,33 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
             Privacy Framework zertifiziert). Google kann dabei Cookies bzw. lokalen Speicher nutzen.
           </p>
           <p>
-            Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie gilt nur für
-            den aktuellen Seitenaufruf. Der Link „Route in Google Maps“ öffnet Google Maps in einem neuen Fenster; erst dann werden
+            Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), entweder durch den Klick auf
+            „Karte laden“ für den aktuellen Seitenaufruf oder über die Datenschutz-Einstellungen („Externe Medien“, siehe Abschnitt 8). Der Link „Route in Google Maps“ öffnet Google Maps in einem neuen Fenster; erst dann werden
             Daten an Google übertragen. Weitere Informationen:{" "}
             <a className="underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
           </p>
         </S>
         </section>
-        <S title="8. Ihre Rechte">
+        <section id="einwilligungen" className="scroll-mt-28">
+        <S title="8. Datenschutz-Einstellungen (Cookie-Banner)">
+          <p>
+            Beim ersten Besuch fragen wir in einem Hinweisfenster, ob externe Medien (YouTube-Videos und Google Maps) direkt angezeigt
+            werden dürfen. Ihre Auswahl („Alle akzeptieren“, „Nur notwendige“ oder eine eigene Auswahl) speichern wir mit Datum im
+            lokalen Speicher Ihres Browsers (localStorage, Eintrag „fa-consent“), damit das Fenster nicht bei jedem Aufruf erscheint.
+            Dieser Eintrag wird nicht an uns übertragen und enthält keine Kennung Ihrer Person. Die Speicherung ist technisch erforderlich,
+            um Ihre Entscheidung zu beachten (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. c DSGVO i. V. m. Art. 7 Abs. 1 DSGVO).
+          </p>
+          <p>
+            Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder ändern: über den Link
+            „Cookie-Einstellungen“ im Seitenfuß oder{" "}
+            <a className="underline" href="#cookie-einstellungen">
+              hier
+            </a>
+            . Alternativ können Sie den lokalen Speicher in Ihrem Browser löschen.
+          </p>
+        </S>
+        </section>
+        <S title="9. Ihre Rechte">
           <p>
             Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung
             (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Außerdem können Sie sich bei einer

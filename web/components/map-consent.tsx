@@ -5,6 +5,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
+import { useConsent } from "@/lib/consent"
 
 export function MapConsent({
   embedUrl,
@@ -21,7 +22,9 @@ export function MapConsent({
   privacyHref: string
   labels: { load: string; consent: string; open: string; privacy: string; kicker: string }
 }) {
-  const [on, setOn] = useState(false)
+  const [clicked, setClicked] = useState(false)
+  const consent = useConsent()
+  const on = clicked || consent?.media === true
   return (
     <figure className="group relative">
       <div className="relative overflow-hidden rounded-[var(--nc-radius-l)] border border-line bg-surface shadow-[var(--nc-shadow-float)] min-h-[26rem] sm:aspect-[21/9] sm:min-h-0">
@@ -37,7 +40,7 @@ export function MapConsent({
         ) : (
           <button
             type="button"
-            onClick={() => setOn(true)}
+            onClick={() => setClicked(true)}
             className="absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-5 p-6 text-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-gold"
           >
             {/* stilisierte Karte – reines CSS/SVG, kein externer Inhalt */}

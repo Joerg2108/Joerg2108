@@ -6,6 +6,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
+import { useConsent } from "@/lib/consent"
 
 export type YouTubeFilm = { id: string; title: string; poster: string; channel?: string }
 
@@ -18,14 +19,16 @@ export function YouTubeConsent({
   labels: { play: string; consent: string; privacy: string; onYoutube: string }
   privacyHref: string
 }) {
-  const [on, setOn] = useState(false)
+  const [clicked, setClicked] = useState(false)
+  const consent = useConsent()
+  const on = clicked || consent?.media === true
   const watch = `https://www.youtube.com/watch?v=${film.id}`
   return (
     <figure className="group">
       <div className="relative aspect-video overflow-hidden rounded-[1.5rem] border border-line bg-surface shadow-[var(--nc-shadow-float)]">
         {on ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${film.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            src={`https://www.youtube-nocookie.com/embed/${film.id}?autoplay=${clicked ? 1 : 0}&rel=0&modestbranding=1&playsinline=1`}
             title={film.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -35,7 +38,7 @@ export function YouTubeConsent({
         ) : (
           <button
             type="button"
-            onClick={() => setOn(true)}
+            onClick={() => setClicked(true)}
             className="absolute inset-0 flex h-full w-full items-center justify-center text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-gold"
           >
             <Image

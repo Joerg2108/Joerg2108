@@ -3,6 +3,7 @@
 import WildHuntFooter from "@/components/ui/wild-hunt-footer"
 import imageLoader from "@/lib/image-loader"
 import { waLink } from "@/lib/whatsapp"
+import { SETTINGS_HASH } from "@/lib/consent"
 import { getContent } from "@/lib/content"
 import { lp, ui, type Locale } from "@/lib/i18n"
 
@@ -59,6 +60,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             { label: t.whatsapp, href: waLink(site.whatsapp, t.whatsappText) },
             { label: t.imprint, href: lp(locale, "/impressum") },
             { label: t.privacy, href: lp(locale, "/datenschutz") },
+            { label: t.cookieSettings, href: SETTINGS_HASH },
           ],
         },
       ]}

@@ -4,6 +4,7 @@ import "../globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { CookieBanner } from "@/components/cookie-banner"
 import { waLink } from "@/lib/whatsapp"
 import { RevealObserver, SmoothScroll } from "@/components/motion"
 import { getContent } from "@/lib/content"
@@ -66,6 +67,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {children}
         </main>
         <SiteFooter locale={locale} />
+        <CookieBanner labels={ui[locale].cookie} privacyHref={`/${locale}/datenschutz/`} />
         <WhatsAppButton href={waLink(getContent(locale).site.whatsapp, ui[locale].whatsappText)} label={ui[locale].whatsappLabel} />
       </body>
     </html>
