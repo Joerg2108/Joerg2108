@@ -239,31 +239,31 @@ export const news: typeof DE.news = [
 
 export const shop: typeof DE.shop = {
   intro: "Originals, art prints, publications and merchandise are available in the Fischer-Art online shop.",
-  order: "To buy a calendar, please send us an email with your name and address.",
+  order: "The calendars above are past editions and are no longer sold here. Current calendars, originals, prints and editions can be ordered directly in the online shop – the shop's own terms apply there.",
   items: [
     {
       ...de.shop.items[0],
       title: "Calendar 2023 Nepal (portrait format)",
       text: "At least one good deed every year – in preparation for various charity projects, Michael Fischer-Art is also closely involved in rebuilding a children's hospital in Kathmandu, the capital of Nepal. His visit inspired the motif of the Nepal calendar.",
-      price: "€9.90 plus €8 shipping",
+      price: "Past edition",
     },
     {
       ...de.shop.items[1],
       title: "Calendar 2023 Hope (landscape format)",
       text: "“Hope dies last” – this is how Fischer-Art describes his monthly calendar, which once again confronted him and those around him with all kinds of challenges. The artist not only works through socially relevant themes but also tries to lighten them with everyday situations. Economic crisis and sport are staged together, giving an insight into the artist's world of thought.",
-      price: "€9.90 plus €8 shipping",
+      price: "Past edition",
     },
     {
       ...de.shop.items[2],
-      title: "Calendar 2021",
+      title: "Calendar 2021 – Second edition",
       text: "The second edition of Michael Fischer-Art's exclusive calendar accompanies you through 2021 with 12 striking pictures. All the high-quality artworks are matched to the seasons and holidays.",
-      price: "€9.90 plus €8 shipping",
+      price: "Past edition",
     },
     {
       ...de.shop.items[3],
-      title: "Calendar 2021",
+      title: "Calendar 2021 – Wanderlust",
       text: "2020 kept most of us within our own four walls. During this time Michael Fischer-Art, like many others, was gripped by wanderlust. He turned his longing for the bustling life of foreign cultures and distant countries into 12 unique, high-quality pictures.",
-      price: "€9.90 plus €8 shipping",
+      price: "Past edition",
     },
   ],
 }
@@ -287,7 +287,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "How do I order a calendar?",
-    a: "Send us an email with your name and address. A calendar costs €9.90 plus €8 shipping.",
+    a: "Current calendars and editions are available in the Fischer-Art online shop at www.fischer-art-shop.de. The 2021 and 2023 calendars shown on this website are past editions.",
   },
   {
     q: "Where is the studio?",

@@ -9,6 +9,8 @@ import { useEffect, useState } from "react"
 export type Consent = { v: 1; media: boolean; ts: string }
 
 const KEY = "fa-consent"
+/** Nach dieser Zeit wird erneut gefragt (siehe Datenschutzerklärung, Abschnitt 8). */
+const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000
 const EVENT = "fa-consent-change"
 export const OPEN_EVENT = "fa-consent-open"
 /** Link-Ziel, das überall die Einstellungen öffnet (z. B. im Footer). */
@@ -19,7 +21,13 @@ export function readConsent(): Consent | null {
     const raw = localStorage.getItem(KEY)
     if (!raw) return null
     const c = JSON.parse(raw) as Consent
-    return c && c.v === 1 && typeof c.media === "boolean" ? c : null
+    if (!c || c.v !== 1 || typeof c.media !== "boolean") return null
+    const age = Date.now() - Date.parse(c.ts)
+    if (!(age >= 0 && age < MAX_AGE_MS)) {
+      localStorage.removeItem(KEY)
+      return null
+    }
+    return c
   } catch {
     return null
   }

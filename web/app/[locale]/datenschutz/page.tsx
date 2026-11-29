@@ -64,9 +64,14 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
           <p>
             Wir verarbeiten Ihre Angaben, um Ihre Anfrage zu beantworten und ggf. ein Angebot zu erstellen. Rechtsgrundlage ist Art. 6
             Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an der
-            Beantwortung von Anfragen). Gleiches gilt, wenn Sie uns per E-Mail, WhatsApp oder Telefon kontaktieren. Die Daten werden
-            gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungsfristen (z. B. für Angebote und Rechnungen
-            nach Handels- und Steuerrecht) entgegenstehen.
+            Beantwortung von Anfragen). Gleiches gilt, wenn Sie uns per E-Mail, WhatsApp oder Telefon kontaktieren. Eine gesonderte
+            Einwilligung ist dafür nicht erforderlich.
+          </p>
+          <p>
+            Speicherdauer: Die weitergeleitete E-Mail liegt in unserem Postfach bei STRATO (Server in Deutschland). Entsteht aus Ihrer
+            Anfrage kein Auftrag, löschen wir sie spätestens 12 Monate nach dem letzten Kontakt. Kommt ein Vertrag zustande, bewahren
+            wir die dazugehörige Korrespondenz, Angebote und Rechnungen so lange auf, wie es das Handels- und Steuerrecht vorschreibt
+            (je nach Unterlage 6, 8 oder 10 Jahre, § 257 HGB, § 147 AO), und löschen sie danach.
           </p>
         </S>
         </section>
@@ -128,6 +133,10 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
             lokalen Speicher Ihres Browsers (localStorage, Eintrag „fa-consent“), damit das Fenster nicht bei jedem Aufruf erscheint.
             Dieser Eintrag wird nicht an uns übertragen und enthält keine Kennung Ihrer Person. Die Speicherung ist technisch erforderlich,
             um Ihre Entscheidung zu beachten (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. c DSGVO i. V. m. Art. 7 Abs. 1 DSGVO).
+          </p>
+          <p>
+            Speicherdauer: Der Eintrag bleibt höchstens 12 Monate gespeichert. Danach wird er automatisch entfernt und wir fragen
+            erneut. Löschen Sie vorher den Speicher Ihres Browsers, fragen wir beim nächsten Besuch wieder.
           </p>
           <p>
             Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder ändern: über den Link

@@ -258,31 +258,31 @@ export const news: NewsItem[] = [
 
 export const shop = {
   intro: "Originale, Kunstdrucke, Publikationen und Merchandising-Produkte gibt es im Online-Shop von Fischer-Art.",
-  order: "Wenn Sie einen Kalender erwerben wollen, senden Sie uns eine E-Mail mit Ihrem Namen und Ihrer Adresse.",
+  order: "Die Kalender oben sind frühere Editionen und werden hier nicht mehr verkauft. Aktuelle Kalender, Originale, Drucke und Editionen bestellen Sie direkt im Online-Shop – dort gelten die Bedingungen des Shops.",
   items: [
     {
       title: "Kalender 2023 Nepal (Hochformat)",
       image: "/images/shop/kalender-2023-nepal.webp",
       text: "Jedes Jahr mindestens eine gute Tat – in Vorbereitung auf diverse Charity-Projekte beschäftigt sich der Künstler Michael Fischer-Art auch intensiv mit dem Wiederaufbau eines Kinderkrankenhauses in Nepals Hauptstadt Kathmandu. Von seinem Besuch inspiriert, entstand das Motiv zum Kalender Nepal.",
-      price: "9,90 € zzgl. 8 € Versandkosten",
+      price: "Frühere Edition",
     },
     {
       title: "Kalender 2023 Hoffnung (Querformat)",
       image: "/images/shop/kalender-2023-hoffnung.webp",
       text: "„Die Hoffnung stirbt zuletzt“, so beschreibt Fischer-Art seinen Monatskalender, der ihn und sein Umfeld einmal mehr vor diverse Herausforderungen gestellt hat. Dabei verarbeitet der Künstler nicht nur gesellschaftlich relevante Themen, sondern versucht diese auch mit alltäglichen Situationen aufzulockern. So werden die Wirtschaftskrise und sportliche Aktivitäten kombiniert in Szene gesetzt und geben einen Einblick in die gedankliche Welt des Künstlers.",
-      price: "9,90 € zzgl. 8 € Versandkosten",
+      price: "Frühere Edition",
     },
     {
-      title: "Kalender 2021",
+      title: "Kalender 2021 – Zweite Edition",
       image: "/images/shop/kalender-2021-a.webp",
       text: "Die zweite Edition des exklusiven Kalenders von Michael Fischer-Art begleitet Sie mit 12 eindrucksvollen Bildern durch das gesamte Jahr 2021. Alle hochwertigen Kunstwerke sind auf Saison, Jahreszeiten und Feste abgestimmt.",
-      price: "9,90 € zzgl. 8 € Versandkosten",
+      price: "Frühere Edition",
     },
     {
-      title: "Kalender 2021",
+      title: "Kalender 2021 – Fernweh",
       image: "/images/shop/kalender-2021-b.webp",
       text: "Das Jahr 2020 hielt uns vor allem in unseren eigenen vier Wänden. Während dieser Zeit packte Michael Fischer-Art, wie viele andere auch, das Fernweh. Die Sehnsucht nach dem bewegten Leben in fremden Kulturen und fernen Ländern verarbeitet er in 12 einzigartigen, hochwertigen Bildern.",
-      price: "9,90 € zzgl. 8 € Versandkosten",
+      price: "Frühere Edition",
     },
   ],
 }
@@ -307,7 +307,7 @@ export const faq = [
   },
   {
     q: "Wie bestelle ich einen Kalender?",
-    a: "Senden Sie uns eine E-Mail mit Ihrem Namen und Ihrer Adresse. Ein Kalender kostet 9,90 € zzgl. 8 € Versandkosten.",
+    a: "Aktuelle Kalender und Editionen gibt es im Online-Shop von Fischer-Art unter www.fischer-art-shop.de. Die auf dieser Website gezeigten Kalender 2021 und 2023 sind frühere Editionen.",
   },
   {
     q: "Wo befindet sich das Atelier?",

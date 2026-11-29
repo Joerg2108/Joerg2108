@@ -313,29 +313,19 @@ export default async function Home({ params }: LocaleParams) {
                     <div className="flex flex-1 flex-col p-6">
                       <h3 className="font-display text-2xl italic leading-tight">{item.title}</h3>
                       <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-muted">{item.text}</p>
-                      <p className="text-metal mt-5 font-display text-2xl">{item.price}</p>
-                      <a
-                        href={`mailto:${contact.email}?subject=${encodeURIComponent(`${t.orderSubject}: ${item.title}`)}&body=${encodeURIComponent(t.orderBody)}`}
-                        className="mt-5 inline-flex items-center justify-center rounded-full border border-line px-5 py-2.5 text-sm transition-all duration-500 hover:border-primary hover:bg-primary hover:text-white"
-                      >
-                        {t.orderByMail}
-                      </a>
+                      <p className="kicker mt-5">{item.price}</p>
                     </div>
                   </article>
                 </Tilt>
               </li>
             ))}
           </ul>
-          <p data-reveal className="mt-8 text-sm text-dim">
-            {shop.order}{" "}
-            <a href={site.shopUrl} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4 hover:text-text">
-              {t.toShop} ↗
-            </a>
-            {" · "}
-            <Link href={lp(locale, "/kauf")} className="text-gold underline underline-offset-4 hover:text-text">
-              {t.saleTerms}
-            </Link>
-          </p>
+          <div data-reveal className="mt-10 flex flex-col gap-5 rounded-[var(--nc-radius-l)] border border-line p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <p className="max-w-2xl text-base leading-relaxed text-muted">{shop.order}</p>
+            <ButtonLink href={site.shopUrl} external>
+              {t.toShop}
+            </ButtonLink>
+          </div>
         </Container>
       </section>
 

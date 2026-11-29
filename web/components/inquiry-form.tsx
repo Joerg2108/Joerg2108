@@ -117,16 +117,13 @@ export function InquiryForm({ locale }: { locale: Locale }) {
         <textarea name="nachricht" required rows={5} maxLength={5000} className={`${field} resize-y`} />
       </label>
 
-      <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted">
-        <input type="checkbox" name="einwilligung" value="ja" required className="mt-0.5 h-6 w-6 shrink-0 accent-[#ff5b3a]" />
-        <span>
-          {t.consent}{" "}
-          <Link href={`${lp(locale, "/datenschutz")}#kontaktformular`} className="text-gold underline underline-offset-4 hover:text-text">
-            {t.privacy}
-          </Link>
-          . <span aria-hidden="true">*</span>
-        </span>
-      </label>
+      <p className="text-sm leading-relaxed text-muted">
+        {t.consent}{" "}
+        <Link href={`${lp(locale, "/datenschutz")}#kontaktformular`} className="text-gold underline underline-offset-4 hover:text-text">
+          {t.privacy}
+        </Link>
+        .
+      </p>
 
       <button
         type="submit"

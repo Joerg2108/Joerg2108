@@ -60,9 +60,8 @@ $date     = clean('termin', 10);
 $people   = clean('personen', 6);
 $budgetKey = clean('budget', 20);
 $message  = clean('nachricht', 5000);
-$consent  = ($_POST['einwilligung'] ?? '') === 'ja';
 
-if ($name === '' || $message === '' || !$consent || !isset($topics[$topicKey])
+if ($name === '' || $message === '' || !isset($topics[$topicKey])
     || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     back($lang, false);
 }
@@ -88,7 +87,7 @@ $body = implode("\n", [
     $message,
     '',
     str_repeat('-', 40),
-    'Einwilligung zur Verarbeitung erteilt am ' . date('d.m.Y H:i') . ' Uhr.',
+    'Gesendet am ' . date('d.m.Y H:i') . ' Uhr.',
     'Antworten Sie einfach auf diese E-Mail – die Antwort geht direkt an ' . $email . '.',
 ]);
 
