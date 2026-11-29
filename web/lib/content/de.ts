@@ -7,7 +7,7 @@ export const site = {
   claim: "Maler, Bildhauer, Illustrator, Zeichner",
   tagline: "Visionär",
   url: "https://www.fischer-art.de",
-  shopUrl: "http://fischer-art-shop.de",
+  shopUrl: "https://www.fischer-art-shop.de/shop/",
   instagram: "https://www.instagram.com/fischerart/",
   facebook: "https://www.facebook.com/fischerart/",
   tiktok: "https://www.tiktok.com/@michael_fischer_art",
@@ -257,7 +257,7 @@ export const news: NewsItem[] = [
 ]
 
 export const shop = {
-  intro: "Künftig werden hier Originale, Kunstdrucke, Publikationen und Merchandising-Produkte erhältlich sein.",
+  intro: "Originale, Kunstdrucke, Publikationen und Merchandising-Produkte gibt es im Online-Shop von Fischer-Art.",
   order: "Wenn Sie einen Kalender erwerben wollen, senden Sie uns eine E-Mail mit Ihrem Namen und Ihrer Adresse.",
   items: [
     {

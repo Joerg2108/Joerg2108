@@ -54,8 +54,7 @@ Auf Netlify kommen Brotli/Gzip dazu (lokal rund 800 KB unkomprimiert), live soll
 
 ### 🔴 Muss vor dem Launch
 
-1. **Shop-Link klären.** `http://fischer-art-shop.de` war nicht auflösbar, und die alte Seite sagt „künftig“.
-   → Gibt es den Shop? Wenn ja, auf `https://` umstellen (`lib/content/*.ts` → `shopUrl`); wenn nein, den Link ausblenden.
+1. ~~Shop-Link klären~~ ✅ erledigt: `https://www.fischer-art-shop.de/shop/` (Shop-Bereich, Footer).
 2. **Instagram/Facebook-Links im Browser anklicken.** Sie sind korrekt eingetragen, konnten hier aber nicht abgerufen werden.
 3. **Rechtstexte prüfen lassen.** In Impressum und Datenschutz steht noch der Entwurfshinweis (`lib/legal.ts` → `LEGAL_TEXTS_REVIEWED = false`).
    - Netlify als Hoster in die Datenschutzerklärung aufnehmen (Server in den USA → Art. 44 ff. DSGVO, EU-US Data Privacy Framework)

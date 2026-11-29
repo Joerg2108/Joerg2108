@@ -297,6 +297,11 @@ export default async function Home({ params }: LocaleParams) {
       <section id="shop" aria-labelledby="shop-titel" className="relative py-28 sm:py-40">
         <Container>
           <SectionTitle kicker={t.shop} title={t.shopTitle} id="shop-titel" lead={shop.intro} />
+          <div data-reveal className="-mt-4 mb-14">
+            <ButtonLink href={site.shopUrl} external>
+              {t.toShop}
+            </ButtonLink>
+          </div>
           <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {shop.items.map((item, i) => (
               <li key={item.image} data-reveal style={{ ["--i" as string]: i }}>

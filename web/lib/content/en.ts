@@ -238,7 +238,7 @@ export const news: typeof DE.news = [
 ]
 
 export const shop: typeof DE.shop = {
-  intro: "Originals, art prints, publications and merchandise will soon be available here.",
+  intro: "Originals, art prints, publications and merchandise are available in the Fischer-Art online shop.",
   order: "To buy a calendar, please send us an email with your name and address.",
   items: [
     {

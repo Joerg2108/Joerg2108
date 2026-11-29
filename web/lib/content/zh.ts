@@ -274,7 +274,7 @@ export const news: typeof DE.news = [
 ]
 
 export const shop: typeof DE.shop = {
-  intro: "原作、艺术印刷品、出版物和周边商品即将在此发售。",
+  intro: "原作、艺术印刷品、出版物和周边商品均可在 Fischer-Art 网上商店购买。",
   order: "如需购买日历，请将您的姓名和地址通过电子邮件发送给我们。",
   items: [
     {
