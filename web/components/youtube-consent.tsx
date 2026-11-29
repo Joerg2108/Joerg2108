@@ -65,13 +65,13 @@ export function YouTubeConsent({
       <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="min-w-0">
           <span className="block font-display text-xl italic leading-tight text-text">{film.title}</span>
-          {film.channel && <span className="mt-1 block font-mono text-[0.68rem] uppercase tracking-widest text-muted">YouTube · {film.channel}</span>}
+          {film.channel && <span className="mt-1 block font-mono text-xs uppercase tracking-widest text-muted">YouTube · {film.channel}</span>}
         </span>
         <span className="flex shrink-0 gap-4 text-sm">
-          <Link href={privacyHref} className="text-muted underline underline-offset-4 hover:text-text">
+          <Link href={privacyHref} className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-text">
             {labels.privacy}
           </Link>
-          <a href={watch} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4 hover:text-text">
+          <a href={watch} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-text">
             {labels.onYoutube}
           </a>
         </span>

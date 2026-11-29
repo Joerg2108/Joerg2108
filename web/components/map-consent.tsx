@@ -79,10 +79,10 @@ export function MapConsent({
         )}
       </div>
       <figcaption className="mt-4 flex flex-wrap justify-end gap-4 text-sm">
-        <Link href={privacyHref} className="text-muted underline underline-offset-4 hover:text-text">
+        <Link href={privacyHref} className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-text">
           {labels.privacy}
         </Link>
-        <a href={openUrl} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4 hover:text-text">
+        <a href={openUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-text">
           {labels.open} ↗
         </a>
       </figcaption>

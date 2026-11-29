@@ -47,7 +47,7 @@ export function SneakerSection({ locale }: { locale: Locale }) {
               {s.features.map(([name, text]) => (
                 <div key={name} className="border-t border-line pt-5">
                   <dt className="font-display text-xl italic text-text">{name}</dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-muted">{text}</dd>
+                  <dd className="mt-2 text-base leading-relaxed text-muted">{text}</dd>
                 </div>
               ))}
             </dl>
@@ -57,7 +57,7 @@ export function SneakerSection({ locale }: { locale: Locale }) {
                 <span className="kicker mt-3 block">{s.priceNote}</span>
                 <span className="mt-2 block text-xs leading-relaxed text-muted">
                   {ui[locale].saleNote} ·{" "}
-                  <a href={lp(locale, "/kauf")} className="text-gold underline underline-offset-4 hover:text-text">
+                  <a href={lp(locale, "/kauf")} className="inline-block py-2 text-gold underline underline-offset-4 hover:text-text">
                     {ui[locale].saleTerms}
                   </a>
                 </span>

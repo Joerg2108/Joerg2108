@@ -89,6 +89,14 @@ ErrorDocument 404 /de/nicht-gefunden/index.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always unset X-Powered-By
+
+  # Content-Security-Policy zunächst nur im Report-Only-Modus: Verstöße erscheinen in der Browser-Konsole,
+  # blockiert wird nichts. Wenn einige Wochen keine Meldungen kommen: "-Report-Only" entfernen.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
 
   # Dateien mit Versions-Kennung im Namen bzw. ?v= dürfen ein Jahr im Browser bleiben
   <If "%{REQUEST_URI} =~ m#^/(_next/static|_img|images|og)/#">

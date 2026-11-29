@@ -10,6 +10,7 @@ import { OPEN_EVENT, SETTINGS_HASH, readConsent, saveConsent } from "@/lib/conse
 export type CookieLabels = {
   title: string
   text: string
+  textShort: string
   acceptAll: string
   necessaryOnly: string
   settings: string
@@ -66,9 +67,9 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
     setDetails(false)
   }
 
-  const btn = "rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+  const btn = "min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center p-3 sm:p-5">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center p-2 sm:p-5">
       <div
         ref={box}
         tabIndex={-1}
@@ -77,13 +78,14 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
         aria-labelledby="cookie-titel"
         aria-describedby="cookie-text"
         onKeyDown={(e) => e.key === "Escape" && readConsent() && setOpen(false)}
-        className="pointer-events-auto w-full max-w-3xl rounded-[var(--nc-radius-l)] border border-line bg-[rgb(12_12_19/0.97)] p-5 text-sm shadow-[var(--nc-shadow-float)] outline-none backdrop-blur-2xl sm:p-7"
+        className="pointer-events-auto w-full max-h-[85svh] max-w-3xl overflow-y-auto rounded-[var(--nc-radius-m)] border border-line bg-[rgb(12_12_19/0.97)] p-4 text-sm shadow sm:rounded-[var(--nc-radius-l)]-[var(--nc-shadow-float)] outline-none backdrop-blur-2xl sm:p-7 focus:outline-none"
       >
-        <h2 id="cookie-titel" className="font-display text-2xl italic text-text">
+        <h2 id="cookie-titel" className="font-display text-lg italic text-text sm:text-2xl">
           {labels.title}
         </h2>
-        <p id="cookie-text" className="mt-3 leading-relaxed text-muted">
-          {labels.text}{" "}
+        <p id="cookie-text" className="mt-2 leading-relaxed text-muted sm:mt-3 sm:text-base">
+          <span className="sm:hidden">{labels.textShort}</span>
+          <span className="hidden sm:inline">{labels.text}</span>{" "}
           <Link href={privacyHref} className="text-gold underline underline-offset-4 hover:text-text">
             {labels.privacy}
           </Link>
@@ -114,7 +116,7 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
           </fieldset>
         ) : null}
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
           <button type="button" onClick={() => decide(true)} className={`${btn} bg-text text-bg hover:bg-white`}>
             {labels.acceptAll}
           </button>
@@ -122,11 +124,11 @@ export function CookieBanner({ labels, privacyHref }: { labels: CookieLabels; pr
             {labels.necessaryOnly}
           </button>
           {details ? (
-            <button type="button" onClick={() => decide(media)} className={`${btn} border border-white/25 bg-white/10 text-text hover:bg-white/20`}>
+            <button type="button" onClick={() => decide(media)} className={`${btn} col-span-2 border border-white/25 bg-white/10 text-text hover:bg-white/20`}>
               {labels.save}
             </button>
           ) : (
-            <button type="button" onClick={() => setDetails(true)} className={`${btn} text-muted underline underline-offset-4 hover:text-text`}>
+            <button type="button" onClick={() => setDetails(true)} className={`${btn} col-span-2 text-muted underline underline-offset-4 hover:text-text sm:col-span-1`}>
               {labels.settings}
             </button>
           )}

@@ -70,7 +70,7 @@ export default async function Home({ params }: LocaleParams) {
     <>
       <script {...jsonLdProps(homeJsonLd(locale, getContent(locale)))} />
       {/* ───── Hero: Film + 3D + Typografie ───── */}
-      <section aria-labelledby="hero-title" className="relative isolate flex min-h-svh items-end overflow-hidden pb-16 pt-32 sm:items-center sm:pb-0">
+      <section className="relative isolate flex min-h-svh items-end overflow-hidden pb-16 pt-32 sm:items-center sm:pb-0">
         <CinemaVideo film={{ base: "/media/hero" }} className="-z-20 opacity-40" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_45%,rgb(139_123_255/0.18),transparent_60%)]" />
         <HeroScene className="-z-10" />
@@ -80,7 +80,7 @@ export default async function Home({ params }: LocaleParams) {
             {site.tagline} · Leipzig · Borna
           </p>
           <h1 id="hero-title" className="font-display font-medium leading-[0.86] tracking-[-0.03em]">
-            <SplitWords text="Michael" className="nc-intro block text-[clamp(3.6rem,12vw,11rem)]" />
+            <SplitWords text="Michael" className="nc-intro block text-[clamp(3.6rem,12vw,11rem)]" />{" "}
             <SplitWords text="Fischer-Art" delay={160} className="nc-intro text-aurora block text-[clamp(3.6rem,12vw,11rem)] italic" />
           </h1>
           <p style={{ ["--i" as string]: 4 }} className="nc-intro mt-8 max-w-md text-lg text-muted sm:text-xl">
@@ -116,7 +116,7 @@ export default async function Home({ params }: LocaleParams) {
         ) : null}
 
         <a href="#ueber" aria-label={t.scrollCue} className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex">
-          <span className="kicker text-[0.6rem]">{t.scrollCue}</span>
+          <span className="kicker text-xs">{t.scrollCue}</span>
           <span className="relative h-12 w-px overflow-hidden bg-line">
             <span className="absolute inset-x-0 top-0 h-1/2 animate-[nc-scrollcue_2.2s_var(--nc-ease-in-out)_infinite] bg-text" />
           </span>
@@ -156,9 +156,9 @@ export default async function Home({ params }: LocaleParams) {
               <li key={f.title} data-reveal style={{ ["--i" as string]: i % 2 }} className={i % 2 ? "sm:translate-y-16" : ""}>
                 <Tilt max={6} className="h-full rounded-[var(--nc-radius-l)]">
                   <article className="glass h-full rounded-[var(--nc-radius-l)] p-7">
-                    <p className="font-mono text-[0.7rem] tracking-widest text-dim">{String(i + 1).padStart(2, "0")}</p>
+                    <p className="font-mono text-xs tracking-widest text-dim">{String(i + 1).padStart(2, "0")}</p>
                     <h3 className="mt-10 font-display text-3xl italic">{f.title}</h3>
-                    <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">{f.text}</p>
+                    <p className="mt-4 text-base leading-relaxed text-muted">{f.text}</p>
                   </article>
                 </Tilt>
               </li>
@@ -222,11 +222,11 @@ export default async function Home({ params }: LocaleParams) {
                   <Tilt max={5} className="h-full rounded-[var(--nc-radius-l)]">
                     <article className="glass flex h-full flex-col rounded-[var(--nc-radius-l)] p-7">
                       <span className="flex items-center justify-between">
-                        <span className="font-mono text-[0.7rem] tracking-widest text-dim">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-mono text-xs tracking-widest text-dim">{String(i + 1).padStart(2, "0")}</span>
                         <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: dots[i], boxShadow: `0 0 18px ${dots[i]}` }} />
                       </span>
                       <h3 className="mt-8 font-display text-3xl italic">{s.title}</h3>
-                      <p className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
+                      <p className="mt-4 flex-1 text-base leading-relaxed text-muted">{s.text}</p>
                       <a href={`mailto:${contact.email}?subject=${encodeURIComponent(s.title)}`} className="mt-6 inline-flex items-center gap-2 text-sm text-gold transition-all duration-300 hover:gap-3">
                         {t.requestLabel} <span aria-hidden="true">→</span>
                       </a>

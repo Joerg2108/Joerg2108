@@ -13,7 +13,7 @@ function LanguageSwitch({ locale, className = "" }: { locale: Locale; className?
   const pathname = usePathname() || `/${locale}/`
   const rest = pathname.replace(/^\/(de|en|zh)(?=\/|$)/, "") || "/"
   return (
-    <ul aria-label={ui[locale].language} className={`flex items-center rounded-full p-0.5 font-mono text-[0.68rem] tracking-widest ${className}`}>
+    <ul aria-label={ui[locale].language} className={`flex items-center rounded-full p-0.5 font-mono text-xs tracking-widest ${className}`}>
       {locales.map((l) => (
         <li key={l}>
           <Link
@@ -22,7 +22,7 @@ function LanguageSwitch({ locale, className = "" }: { locale: Locale; className?
             lang={localeNames[l].htmlLang}
             aria-current={l === locale ? "true" : undefined}
             title={localeNames[l].long}
-            className={`block rounded-full px-2.5 py-1.5 transition-colors duration-300 ${l === locale ? "bg-white/12 text-text" : "text-muted hover:text-text"}`}
+            className={`flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 transition-colors lg:min-h-0 lg:min-w-0 lg:px-2.5 lg:py-1.5 duration-300 ${l === locale ? "bg-white/12 text-text" : "text-muted hover:text-text"}`}
           >
             {localeNames[l].short}
           </Link>
@@ -95,7 +95,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             scrolled || panel ? "border border-line bg-[rgb(10_10_16/0.72)] shadow-[var(--nc-shadow-float)] backdrop-blur-xl" : "border border-transparent"
           }`}
         >
-          <Link href={lp(locale, "/")} className="group flex items-baseline gap-2">
+          <Link href={lp(locale, "/")} className="group flex min-h-11 items-center gap-2">
             <span className="font-display text-[1.45rem] font-semibold italic leading-none tracking-tight text-text">Fischer</span>
             <span className="sr-only">-</span>
             <span className="text-metal font-display text-[1.45rem] font-semibold italic leading-none">Art</span>
@@ -191,7 +191,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     <span className="absolute inset-0 bg-gradient-to-t from-bg/90 to-transparent" />
                     <span className="relative flex w-full items-baseline justify-between">
                       <span className="text-sm font-semibold">{w.title}</span>
-                      <span className="font-mono text-[0.6rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
                     </span>
                   </Link>
                 </li>
@@ -219,7 +219,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               {artistLinks.map((h, i) => (
                 <li key={h}>
                   <Link href={lp(locale, h)} className="group flex items-baseline gap-4 border-b border-line py-3 text-lg transition-colors hover:text-gold">
-                    <span className="font-mono text-[0.65rem] text-dim">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
                     <span className="transition-transform duration-500 group-hover:translate-x-1">{label(h)}</span>
                   </Link>
                 </li>
@@ -241,8 +241,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <ul className="space-y-1">
             {[...nav.filter((n) => n.href !== "/#kontakt"), { href: "/#kontakt", label: t.contact }].map((item, i) => (
               <li key={item.href} style={{ transitionDelay: mobile ? `${80 + i * 45}ms` : "0ms" }} className={`transition-all duration-700 ease-[var(--nc-ease-out)] ${mobile ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
-                <Link href={lp(locale, item.href)} onClick={() => setMobile(false)} className="flex items-baseline gap-4 py-1.5 font-display text-[2.1rem] italic leading-tight">
-                  <span className="font-mono text-[0.65rem] not-italic text-dim">{String(i + 1).padStart(2, "0")}</span>
+                <Link href={lp(locale, item.href)} onClick={() => setMobile(false)} className="flex min-h-12 items-baseline gap-4 py-2 font-display text-[2.1rem] italic leading-tight">
+                  <span className="font-mono text-xs not-italic text-dim">{String(i + 1).padStart(2, "0")}</span>
                   {item.label}
                 </Link>
               </li>

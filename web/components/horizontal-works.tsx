@@ -64,7 +64,7 @@ export function HorizontalWorks({ cards }: { cards: WorkCard[] }) {
                   </div>
                 ) : null}
                 <span className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
-                <span className="absolute inset-x-0 top-0 flex items-center justify-between p-6 font-mono text-[0.7rem] tracking-widest text-muted">
+                <span className="absolute inset-x-0 top-0 flex items-center justify-between p-6 font-mono text-xs tracking-widest text-muted">
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <span className="glass-soft rounded-full px-3 py-1">{c.count}</span>
                 </span>

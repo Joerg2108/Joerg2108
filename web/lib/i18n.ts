@@ -105,6 +105,7 @@ export const ui = {
     cookie: {
       title: "Datenschutz-Einstellungen",
       text: "Diese Website setzt selbst keine Cookies und kein Tracking. Videos von YouTube und die Karte von Google Maps laden wir nur mit Ihrer Einwilligung – dabei können Daten an Google übertragen werden. Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ im Footer ändern.",
+      textShort: "Keine Cookies, kein Tracking. YouTube-Videos und Google Maps laden wir nur mit Ihrer Einwilligung (Datenübertragung an Google).",
       acceptAll: "Alle akzeptieren",
       necessaryOnly: "Nur notwendige",
       settings: "Einstellungen",
@@ -237,6 +238,7 @@ export const ui = {
     cookie: {
       title: "Privacy settings",
       text: "This website itself sets no cookies and uses no tracking. YouTube videos and the Google Maps map are only loaded with your consent – data may then be transferred to Google. You can change your choice at any time via “Cookie settings” in the footer.",
+      textShort: "No cookies, no tracking. YouTube videos and Google Maps only load with your consent (data is sent to Google).",
       acceptAll: "Accept all",
       necessaryOnly: "Necessary only",
       settings: "Settings",
@@ -369,6 +371,7 @@ export const ui = {
     cookie: {
       title: "隐私设置",
       text: "本网站本身不设置 Cookie，也不进行跟踪。YouTube 视频和 Google 地图仅在您同意后加载——届时数据可能会传输给 Google。您可随时通过页脚的“Cookie 设置”更改选择。",
+      textShort: "无 Cookie，无跟踪。YouTube 视频和 Google 地图仅在您同意后加载（数据将传输给 Google）。",
       acceptAll: "全部接受",
       necessaryOnly: "仅必要",
       settings: "设置",

@@ -27,6 +27,7 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
       <Container className="max-w-3xl space-y-8 pb-32 leading-relaxed text-muted [&_h2]:text-text [&_h2]:font-display [&_h2]:italic [&_a]:text-gold">
         <LegalDraftNote t={ui[locale]} />
         <div lang="de" className="space-y-8">
+        <p className="kicker">Stand: November 2026</p>
         <S title="1. Verantwortlicher">
           <p>
             {operator.name}, {operator.street}, {operator.city}, E-Mail:{" "}
@@ -51,14 +52,24 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
             Vertrags zur Auftragsverarbeitung nach Art. 28 DSGVO; die Server stehen in Deutschland.
           </p>
         </S>
-        <S title="4. Kontakt per E-Mail und Telefon">
+        <section id="kontaktformular" className="scroll-mt-28">
+        <S title="4. Anfrageformular, E-Mail und Telefon">
           <p>
-            Das Kontaktformular überträgt keine Daten an diese Website. Es öffnet lediglich Ihr eigenes E-Mail-Programm. Wenn Sie uns per
-            E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO bei
-            Vertragsanbahnung, sonst lit. f DSGVO). Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen
-            Aufbewahrungsfristen entgegenstehen.
+            Über das Anfrageformular können Sie uns Ihren Namen, Ihre E-Mail-Adresse, Ihr Anliegen und Ihre Nachricht sowie freiwillig
+            Telefonnummer, Wunschtermin, Personenzahl und Budget übermitteln. Das Formular wird verschlüsselt (HTTPS) an unseren
+            Webserver bei STRATO gesendet und von dort als E-Mail an uns weitergeleitet. Die Angaben werden auf dem Webserver nicht
+            gespeichert; zum Schutz vor Missbrauch wird lediglich für eine Stunde ein anonymer Zähler geführt, der aus einem
+            verschlüsselten Wert (Hash) Ihrer IP-Adresse gebildet wird.
+          </p>
+          <p>
+            Wir verarbeiten Ihre Angaben, um Ihre Anfrage zu beantworten und ggf. ein Angebot zu erstellen. Rechtsgrundlage ist Art. 6
+            Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an der
+            Beantwortung von Anfragen). Gleiches gilt, wenn Sie uns per E-Mail, WhatsApp oder Telefon kontaktieren. Die Daten werden
+            gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungsfristen (z. B. für Angebote und Rechnungen
+            nach Handels- und Steuerrecht) entgegenstehen.
           </p>
         </S>
+        </section>
         <S title="5. Links zu sozialen Netzwerken und WhatsApp">
           <p>
             Wir verlinken auf unsere Profile bei Instagram und Facebook (Meta Platforms Ireland Ltd.) sowie bei TikTok (TikTok
@@ -128,11 +139,36 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
           </p>
         </S>
         </section>
-        <S title="9. Ihre Rechte">
+        <S title="9. Online-Shop">
+          <p>
+            Unser Online-Shop unter{" "}
+            <a className="underline" href="https://www.fischer-art-shop.de/shop/" target="_blank" rel="noopener noreferrer">
+              www.fischer-art-shop.de
+            </a>{" "}
+            ist eine eigene Website. Wir verlinken ihn nur; beim Aufruf dieser Seite werden keine Daten an den Shop übertragen. Für
+            Bestellungen im Shop gelten die Datenschutzerklärung und die Bedingungen, die dort veröffentlicht sind.
+          </p>
+        </S>
+        <S title="10. Ihre Rechte">
           <p>
             Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung
-            (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Außerdem können Sie sich bei einer
-            Datenschutz-Aufsichtsbehörde beschweren, z. B. bei der Sächsischen Datenschutz- und Transparenzbeauftragten.
+            (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21).
+            Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Wenden Sie sich
+            dazu einfach an die oben genannten Kontaktdaten.
+          </p>
+          <p>
+            Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Zuständig für uns
+            ist:
+          </p>
+          <p>
+            Die Sächsische Datenschutz- und Transparenzbeauftragte
+            <br />
+            Devrientstraße 5, 01067 Dresden
+            <br />
+            Website:{" "}
+            <a className="underline" href="https://www.datenschutz.sachsen.de" target="_blank" rel="noopener noreferrer">
+              www.datenschutz.sachsen.de
+            </a>
           </p>
         </S>
         </div>

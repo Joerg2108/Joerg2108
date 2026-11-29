@@ -348,7 +348,7 @@ const WHF_CSS = `
 .whf-swash .whf-cut { stroke: var(--whf-bg); stroke-width: 5.5; }
 .whf-swash .whf-pen { stroke: var(--whf-ink); stroke-width: 1.35; }
 .whf-root.is-in .whf-swash path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.25s var(--whf-ease) .95s; }
-.whf-vert, .whf-foot { font-size: 10px; line-height: 1.55; letter-spacing: .16em; text-transform: uppercase; }
+.whf-vert, .whf-foot { font-size: 12px; line-height: 1.55; letter-spacing: .16em; text-transform: uppercase; }
 .whf-vert {
   position: absolute; top: 44%; height: 32%; z-index: 6; margin: 0; max-width: 8em; display: flex; gap: .7em;
   writing-mode: vertical-rl; overflow: hidden; opacity: .9;
@@ -365,6 +365,7 @@ const WHF_CSS = `
 .whf-col h2 { margin: 0 0 .25em; font: inherit; opacity: .55; }
 .whf-col ul { list-style: none; margin: 0; padding: 0; }
 .whf-col a { display: inline-flex; align-items: center; min-height: 24px; }
+@media (pointer: coarse) { .whf-col a, .whf-up { min-height: 36px; } }
 .whf-col a, .whf-up {
   color: inherit; text-decoration: none; opacity: .9; background: none; border: 0; padding: 0; cursor: pointer;
   font: inherit; letter-spacing: inherit; text-transform: inherit;
@@ -379,7 +380,7 @@ const WHF_CSS = `
 .whf-legal {
   grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 20px; align-items: end;
   margin-top: 18px; padding-top: 11px; border-top: 1px dotted color-mix(in srgb, var(--whf-ink) 38%, transparent);
-  font-size: 9.5px; letter-spacing: .12em; text-transform: none; line-height: 1.55;
+  font-size: 12px; letter-spacing: .06em; text-transform: none; line-height: 1.55;
 }
 .whf-legal p { margin: 0; opacity: .72; }
 .whf-sig { display: flex; align-items: center; gap: 12px; }
@@ -538,9 +539,17 @@ export default function WildHuntFooter({
       cols = Math.max(1, composed.cols)
       cells = composed.cells
       blocks = { 8: whfBlocks(cells, 8), 4: whfBlocks(cells, 4), 2: whfBlocks(cells, 2) }
-      const frac = Math.min(0.8, Math.max(0.3, narrow ? Math.min(o.imageHeight, 0.5) : o.imageHeight))
-      bandH = Math.round(h * frac)
+      const frac = Math.min(0.8, Math.max(0.3, narrow ? Math.min(o.imageHeight, 0.34) : o.imageHeight))
       const footH = footRef.current ? footRef.current.offsetHeight : 0
+      // Narrow screens: the link columns stack high – grow the footer so they never run into the word.
+      if (narrow) {
+        const need = Math.round(footH + h * frac + Math.max(100, w * 0.24))
+        if (need > h + 2) {
+          root.style.height = need + "px"
+          h = need
+        }
+      }
+      bandH = Math.round(h * frac)
       // The plain picture is red from here down; the cut-out may hang lower, over the word's ticks.
       const redY = bandH * (Math.min(0.7, Math.max(0.1, o.dissolve)) + WHF_SPAN)
       const zoneTop = Math.round(Math.min(bandH + 8, Math.max(redY + 8, bandH - h * 0.07)))
