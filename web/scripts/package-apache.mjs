@@ -10,6 +10,10 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { execFileSync } from "node:child_process"
+// Schalter: --csp-enforce (CSP blockiert statt nur zu melden), --hsts-subdomains (HSTS auch für alle Subdomains –
+// erst setzen, wenn wirklich jede Subdomain von fischer-art.de per HTTPS erreichbar ist, z. B. auch webmail.)
+const CSP_ENFORCE = process.argv.includes("--csp-enforce")
+const HSTS_SUB = process.argv.includes("--hsts-subdomains")
 
 const OUT = path.resolve("out")
 const DEST_ROOT = path.resolve("upload")
@@ -88,15 +92,16 @@ ErrorDocument 404 /de/nicht-gefunden/index.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Strict-Transport-Security "max-age=31536000${HSTS_SUB ? "; includeSubDomains" : ""}"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set X-Permitted-Cross-Domain-Policies "none"
   Header always unset X-Powered-By
+  # "ServerTokens Prod" lässt sich nur in der Server-Konfiguration setzen, nicht per .htaccess – das regelt STRATO.
 
-  # Content-Security-Policy zunächst nur im Report-Only-Modus: Verstöße erscheinen in der Browser-Konsole,
-  # blockiert wird nichts. Wenn einige Wochen keine Meldungen kommen: "-Report-Only" entfernen.
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
+  # Content-Security-Policy: Standard ist Report-Only (Verstöße nur in der Browser-Konsole, nichts wird blockiert).
+  # Scharf schalten: npm run package:apache -- --csp-enforce
+  Header always set ${CSP_ENFORCE ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only"} "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
 
   # Dateien mit Versions-Kennung im Namen bzw. ?v= dürfen ein Jahr im Browser bleiben
   <If "%{REQUEST_URI} =~ m#^/(_next/static|_img|images|og)/#">

@@ -82,10 +82,14 @@ export default async function Home({ params }: LocaleParams) {
           <h1 id="hero-title" className="font-display font-medium leading-[0.86] tracking-[-0.03em]">
             <SplitWords text="Michael" className="nc-intro block text-[clamp(3.6rem,12vw,11rem)]" />{" "}
             <SplitWords text="Fischer-Art" delay={160} className="nc-intro text-aurora block text-[clamp(3.6rem,12vw,11rem)] italic" />
+            <span className="sr-only"> – </span>
+            <span
+              style={{ ["--i" as string]: 4 }}
+              className="nc-intro mt-8 block max-w-md font-sans text-lg font-normal not-italic leading-normal tracking-normal text-muted sm:text-xl"
+            >
+              {t.heroRole}
+            </span>
           </h1>
-          <p style={{ ["--i" as string]: 4 }} className="nc-intro mt-8 max-w-md text-lg text-muted sm:text-xl">
-            {site.claim}
-          </p>
           <div style={{ ["--i" as string]: 5 }} className="nc-intro mt-10 flex flex-wrap gap-3">
             <Magnetic>
               <ButtonLink href="#werk">{t.discover}</ButtonLink>
@@ -227,7 +231,7 @@ export default async function Home({ params }: LocaleParams) {
                       </span>
                       <h3 className="mt-8 font-display text-3xl italic">{s.title}</h3>
                       <p className="mt-4 flex-1 text-base leading-relaxed text-muted">{s.text}</p>
-                      <a href={`mailto:${contact.email}?subject=${encodeURIComponent(s.title)}`} className="mt-6 inline-flex items-center gap-2 text-sm text-gold transition-all duration-300 hover:gap-3">
+                      <a href={`mailto:${contact.email}?subject=${encodeURIComponent(s.title)}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-gold transition-all duration-300 hover:gap-3">
                         {t.requestLabel} <span aria-hidden="true">→</span>
                       </a>
                     </article>

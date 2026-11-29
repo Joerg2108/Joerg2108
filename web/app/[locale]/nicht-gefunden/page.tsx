@@ -17,7 +17,7 @@ export default async function NotFoundPage({ params }: LocaleParams) {
     <PageHero kicker={t.notFoundKicker} title={t.notFoundTitle}>
       <p>
         {t.notFoundText}{" "}
-        <Link href={lp(locale, "/")} className="text-gold underline underline-offset-4">
+        <Link href={lp(locale, "/")} className="inline-flex min-h-11 items-center text-gold underline underline-offset-4">
           {t.home}
         </Link>
         .

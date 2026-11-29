@@ -16,7 +16,7 @@ function LanguageSwitch({ locale, className = "" }: { locale: Locale; className?
     <ul aria-label={ui[locale].language} className={`flex items-center rounded-full p-0.5 font-mono text-xs tracking-widest ${className}`}>
       {locales.map((l) => (
         <li key={l}>
-          <Link
+          <Link prefetch={false}
             href={lp(l, rest)}
             hrefLang={localeNames[l].htmlLang}
             lang={localeNames[l].htmlLang}
@@ -174,14 +174,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <p className="kicker">{t.allWorks}</p>
                 <p className="mt-4 font-display text-3xl italic leading-tight">{t.worksLead}</p>
               </div>
-              <Link href={lp(locale, "/#werk")} className="mt-6 text-sm text-gold hover:underline">
+              <Link prefetch={false} href={lp(locale, "/#werk")} className="mt-4 inline-flex min-h-11 items-center text-sm text-gold hover:underline">
                 {t.explore} →
               </Link>
             </div>
             <ul className="grid grid-cols-3 gap-3">
               {works.map((w, i) => (
                 <li key={w.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={lp(locale, w.slug === "kunst-am-bau" ? "/kunst-am-bau" : `/werk/${w.slug}`)}
                     className="group relative flex h-24 items-end overflow-hidden rounded-[var(--nc-radius-m)] border border-line p-3"
                   >
@@ -218,7 +218,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <ul className="flex flex-col justify-center">
               {artistLinks.map((h, i) => (
                 <li key={h}>
-                  <Link href={lp(locale, h)} className="group flex items-baseline gap-4 border-b border-line py-3 text-lg transition-colors hover:text-gold">
+                  <Link prefetch={false} href={lp(locale, h)} className="group flex items-baseline gap-4 border-b border-line py-3 text-lg transition-colors hover:text-gold">
                     <span className="font-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
                     <span className="transition-transform duration-500 group-hover:translate-x-1">{label(h)}</span>
                   </Link>
@@ -241,7 +241,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <ul className="space-y-1">
             {[...nav.filter((n) => n.href !== "/#kontakt"), { href: "/#kontakt", label: t.contact }].map((item, i) => (
               <li key={item.href} style={{ transitionDelay: mobile ? `${80 + i * 45}ms` : "0ms" }} className={`transition-all duration-700 ease-[var(--nc-ease-out)] ${mobile ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
-                <Link href={lp(locale, item.href)} onClick={() => setMobile(false)} className="flex min-h-12 items-baseline gap-4 py-2 font-display text-[2.1rem] italic leading-tight">
+                <Link prefetch={false} href={lp(locale, item.href)} onClick={() => setMobile(false)} className="flex min-h-12 items-baseline gap-4 py-2 font-display text-[2.1rem] italic leading-tight">
                   <span className="font-mono text-xs not-italic text-dim">{String(i + 1).padStart(2, "0")}</span>
                   {item.label}
                 </Link>

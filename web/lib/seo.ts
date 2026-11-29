@@ -5,6 +5,8 @@
 import type { Metadata } from "next"
 import { localeNames, locales, type Locale } from "@/lib/i18n"
 import { alternates } from "@/lib/locale-params"
+import { events } from "@/lib/events"
+import { sneakerPrice } from "@/lib/sneaker"
 
 type Entry = { title: string; description: string; image?: string }
 type Pages = Record<string, Entry>
@@ -286,7 +288,17 @@ export function pageMeta(locale: Locale, path: string): Metadata {
   }
 }
 
-/** Schema.org data for the home page: the artist, his studio (local business) and the website. */
+/** Koordinaten des Ateliers für schema.org/GeoCoordinates. Erst eintragen, wenn sie genau bekannt sind
+ * (Google Maps: Rechtsklick auf den Eingang → Koordinaten kopieren), z. B. { latitude: 51.12345, longitude: 12.12345 }. */
+const ATELIER_GEO: { latitude: number; longitude: number } | null = null
+
+const byAppointment: Record<Locale, string> = {
+  de: "Atelierbesuche und Rundgänge nach Vereinbarung.",
+  en: "Studio visits and tours by appointment.",
+  zh: "参观工作室需预约。",
+}
+
+/** Schema.org data for the home page: artist, studio, website, events and the sneaker offer. */
 export function homeJsonLd(
   locale: Locale,
   c: {
@@ -329,8 +341,69 @@ export function homeJsonLd(
         telephone: c.contact.phoneHref.replace(/^tel:/, ""),
         address,
         hasMap: c.site.maps,
+        ...(ATELIER_GEO ? { geo: { "@type": "GeoCoordinates", ...ATELIER_GEO } } : {}),
+        description: byAppointment[locale],
         founder: { "@id": `${base}/#artist` },
         sameAs,
+      },
+      ...events.map((e) => ({
+        "@type": "Event",
+        name: e.name[locale],
+        description: e.description[locale],
+        startDate: e.startDate,
+        ...(e.endDate ? { endDate: e.endDate } : {}),
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: {
+          "@type": "Place",
+          name: e.place.name,
+          address: {
+            "@type": "PostalAddress",
+            ...(e.place.street ? { streetAddress: e.place.street } : {}),
+            ...(e.place.postalCode ? { postalCode: e.place.postalCode } : {}),
+            addressLocality: e.place.locality,
+            addressCountry: "DE",
+          },
+        },
+        image: `${base}${e.image}`,
+        ...(e.url ? { url: e.url } : {}),
+        organizer: { "@id": `${base}/#artist` },
+        performer: { "@id": `${base}/#artist` },
+      })),
+      {
+        "@type": "Product",
+        "@id": `${base}/#sneaker`,
+        name: sneakerLd.name[locale],
+        description: sneakerLd.description[locale],
+        image: `${base}/images/sneaker/sneaker-flyer.webp`,
+        brand: { "@type": "Brand", name: "Zeha Berlin × Michael Fischer-Art" },
+        offers: {
+          "@type": "Offer",
+          url: `${base}/${locale}/#sneaker`,
+          price: sneakerPrice.amount.toFixed(2),
+          priceCurrency: sneakerPrice.currency,
+          availability: "https://schema.org/LimitedAvailability",
+          itemCondition: "https://schema.org/NewCondition",
+          seller: { "@id": `${base}/#atelier` },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "EUR" },
+            shippingDestination: { "@type": "DefinedRegion", addressCountry: "DE" },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+              transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 5, unitCode: "DAY" },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "DE",
+            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+            merchantReturnDays: 14,
+            returnMethod: "https://schema.org/ReturnByMail",
+            returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+          },
+        },
       },
       {
         "@type": "WebSite",
@@ -342,6 +415,19 @@ export function homeJsonLd(
       },
     ],
   }
+}
+
+const sneakerLd = {
+  name: {
+    de: "Michael Fischer-Art Sneaker – limitierte Edition",
+    en: "Michael Fischer-Art sneaker – limited edition",
+    zh: "Michael Fischer-Art 球鞋——限量版",
+  } as Record<Locale, string>,
+  description: {
+    de: "Sneaker aus Premium-Wildleder mit handgezeichnetem Design von Michael Fischer-Art, Zeha Berlin × Michael Fischer-Art.",
+    en: "Premium suede sneaker with a hand-drawn design by Michael Fischer-Art, Zeha Berlin × Michael Fischer-Art.",
+    zh: "高级麂皮球鞋，Michael Fischer-Art 手绘设计，Zeha Berlin × Michael Fischer-Art 联名。",
+  } as Record<Locale, string>,
 }
 
 /** Breadcrumb for sub pages (Home › Section › Page). */

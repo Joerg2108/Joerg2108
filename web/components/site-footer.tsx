@@ -1,5 +1,3 @@
-"use client"
-
 import WildHuntFooter from "@/components/ui/wild-hunt-footer"
 import imageLoader from "@/lib/image-loader"
 import { waLink } from "@/lib/whatsapp"

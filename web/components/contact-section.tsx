@@ -1,5 +1,3 @@
-"use client"
-
 import { getContent } from "@/lib/content"
 import { lp, ui, type Locale } from "@/lib/i18n"
 import { Container } from "@/components/page-hero"
@@ -33,6 +31,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
                 {contact.street}
                 <br />
                 {contact.city}
+                <span className="mt-2 block text-sm text-muted">{t.byAppointment}</span>
               </dd>
             </div>
             <div>

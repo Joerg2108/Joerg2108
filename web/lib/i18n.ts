@@ -100,6 +100,8 @@ export const ui = {
     imprint: "Impressum",
     privacy: "Datenschutz",
     saleTerms: "Kauf & Widerruf",
+    heroRole: "Maler & Bildhauer aus Leipzig",
+    byAppointment: "Atelierbesuch nach Vereinbarung",
     saleNote: "Versandkostenfrei in Deutschland · Lieferung in 3–5 Werktagen · 14 Tage Widerrufsrecht",
     cookieSettings: "Cookie-Einstellungen",
     cookie: {
@@ -233,6 +235,8 @@ export const ui = {
     imprint: "Legal notice",
     privacy: "Privacy",
     saleTerms: "Purchase & cancellation",
+    heroRole: "Painter & sculptor from Leipzig",
+    byAppointment: "Studio visits by appointment",
     saleNote: "Free shipping within Germany · delivery in 3–5 working days · 14-day right of withdrawal",
     cookieSettings: "Cookie settings",
     cookie: {
@@ -366,6 +370,8 @@ export const ui = {
     imprint: "法律声明",
     privacy: "隐私",
     saleTerms: "购买与撤销",
+    heroRole: "来自莱比锡的画家与雕塑家",
+    byAppointment: "参观工作室需预约",
     saleNote: "德国境内免运费 · 3–5 个工作日送达 · 14 天撤销权",
     cookieSettings: "Cookie 设置",
     cookie: {
