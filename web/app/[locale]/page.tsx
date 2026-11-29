@@ -331,6 +331,10 @@ export default async function Home({ params }: LocaleParams) {
             <a href={site.shopUrl} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4 hover:text-text">
               {t.toShop} ↗
             </a>
+            {" · "}
+            <Link href={lp(locale, "/kauf")} className="text-gold underline underline-offset-4 hover:text-text">
+              {t.saleTerms}
+            </Link>
           </p>
         </Container>
       </section>

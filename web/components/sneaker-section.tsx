@@ -2,9 +2,9 @@
 // Videos laden erst beim Abspielen (preload="none"), davor steht ein lokales Standbild.
 import Image from "next/image"
 import { getContent } from "@/lib/content"
-import type { Locale } from "@/lib/i18n"
 import { sneaker } from "@/lib/sneaker"
 import { waLink } from "@/lib/whatsapp"
+import { lp, ui, type Locale } from "@/lib/i18n"
 import { ButtonLink, Container, SectionTitle } from "@/components/page-hero"
 
 const IMG = "/images/sneaker"
@@ -55,6 +55,12 @@ export function SneakerSection({ locale }: { locale: Locale }) {
               <p>
                 <span className="text-aurora block font-display text-6xl font-medium leading-none sm:text-7xl">{s.price}</span>
                 <span className="kicker mt-3 block">{s.priceNote}</span>
+                <span className="mt-2 block text-xs leading-relaxed text-muted">
+                  {ui[locale].saleNote} ·{" "}
+                  <a href={lp(locale, "/kauf")} className="text-gold underline underline-offset-4 hover:text-text">
+                    {ui[locale].saleTerms}
+                  </a>
+                </span>
               </p>
               <p className="max-w-[16rem] font-display text-xl italic leading-snug text-muted">{s.claim}</p>
             </div>

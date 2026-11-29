@@ -99,6 +99,8 @@ export const ui = {
     home: "Startseite",
     imprint: "Impressum",
     privacy: "Datenschutz",
+    saleTerms: "Kauf & Widerruf",
+    saleNote: "Versandkostenfrei in Deutschland · Lieferung in 3–5 Werktagen · 14 Tage Widerrufsrecht",
     cookieSettings: "Cookie-Einstellungen",
     cookie: {
       title: "Datenschutz-Einstellungen",
@@ -229,6 +231,8 @@ export const ui = {
     home: "home page",
     imprint: "Legal notice",
     privacy: "Privacy",
+    saleTerms: "Purchase & cancellation",
+    saleNote: "Free shipping within Germany · delivery in 3–5 working days · 14-day right of withdrawal",
     cookieSettings: "Cookie settings",
     cookie: {
       title: "Privacy settings",
@@ -359,6 +363,8 @@ export const ui = {
     home: "首页",
     imprint: "法律声明",
     privacy: "隐私",
+    saleTerms: "购买与撤销",
+    saleNote: "德国境内免运费 · 3–5 个工作日送达 · 14 天撤销权",
     cookieSettings: "Cookie 设置",
     cookie: {
       title: "隐私设置",
