@@ -38,6 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       languages: { de: "/de/", en: "/en/", "zh-Hans": "/zh/", "x-default": "/de/" },
     },
     twitter: { card: "summary_large_image" },
+    // Nutzungsvorbehalt für Text und Data Mining / KI-Training (W3C TDMRep, § 44b Abs. 3 UrhG)
+    other: { "tdm-reservation": "1" },
     openGraph: {
       type: "website",
       locale: localeNames[locale].ogLocale,

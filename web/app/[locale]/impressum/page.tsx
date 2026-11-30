@@ -63,6 +63,36 @@ export default async function ImpressumPage({ params }: LocaleParams) {
             Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung von Michael Fischer-Art.
           </p>
         </section>
+        <section id="ki" className="scroll-mt-28">
+          <h2 className="font-display text-2xl font-extrabold">Nutzungsvorbehalt für KI-Training (Text und Data Mining)</h2>
+          <p className="mt-2">
+            Die Vervielfältigung der Inhalte dieser Website (Werke, Fotos, Texte) zum Zweck des Text und Data Mining, insbesondere zum
+            Trainieren von Systemen der künstlichen Intelligenz, ist nicht gestattet. Dies ist ein Nutzungsvorbehalt nach § 44b Abs. 3
+            UrhG bzw. Art. 4 Abs. 3 der Richtlinie (EU) 2019/790. Er ist zusätzlich maschinenlesbar erklärt: in der Datei robots.txt,
+            über das TDM-Reservation-Protokoll (Datei /.well-known/tdmrep.json, HTTP-Header und Meta-Angabe „tdm-reservation“).
+            Anbieter von KI-Modellen sind nach Art. 53 Abs. 1 lit. c der Verordnung (EU) 2024/1689 (KI-Verordnung) verpflichtet,
+            solche Vorbehalte zu beachten. Lizenzen für eine Nutzung können beim Atelier angefragt werden.
+          </p>
+          <h2 className="mt-8 font-display text-2xl font-extrabold">Einsatz von künstlicher Intelligenz auf dieser Website</h2>
+          <p className="mt-2">
+            Transparenzhinweis im Sinne der KI-Verordnung (EU) 2024/1689:
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>
+              Alle gezeigten Kunstwerke – Gemälde, Skulpturen, Porträts, Fassaden – sind von Michael Fischer-Art von Hand geschaffen.
+              Es werden keine mit KI erzeugten Kunstwerke gezeigt.
+            </li>
+            <li>
+              Die Website wurde mit Unterstützung von KI-Werkzeugen programmiert. Texte wurden teilweise mit KI-Unterstützung
+              formuliert und redaktionell vom Atelier geprüft; die Verantwortung für alle Inhalte liegt beim Atelier.
+            </li>
+            <li>Die englische und die chinesische Fassung wurden mit KI-Unterstützung übersetzt. Maßgeblich ist die deutsche Fassung.</li>
+            <li>
+              Auf der Website selbst arbeitet kein KI-System: kein Chatbot, keine automatisierte Entscheidung, keine Auswertung von
+              Besuchern oder Anfragen durch KI.
+            </li>
+          </ul>
+        </section>
         <section>
           <h2 className="font-display text-2xl font-extrabold">Haftung für Links</h2>
           <p className="mt-2">

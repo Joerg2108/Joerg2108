@@ -59,6 +59,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             { label: t.imprint, href: lp(locale, "/impressum") },
             { label: t.privacy, href: lp(locale, "/datenschutz") },
             { label: t.saleTerms, href: lp(locale, "/kauf") },
+            { label: t.aiNotice, href: `${lp(locale, "/impressum")}#ki` },
             { label: t.cookieSettings, href: SETTINGS_HASH },
           ],
         },

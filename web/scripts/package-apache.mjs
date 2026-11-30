@@ -100,6 +100,8 @@ ErrorDocument 404 /de/nicht-gefunden/index.html
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set X-Permitted-Cross-Domain-Policies "none"
   Header always unset X-Powered-By
+  # Nutzungsvorbehalt für Text und Data Mining / KI-Training (W3C TDMRep, § 44b Abs. 3 UrhG)
+  Header always set tdm-reservation "1"
   # "ServerTokens Prod" lässt sich nur in der Server-Konfiguration setzen, nicht per .htaccess – das regelt STRATO.
 
   # Content-Security-Policy: Standard ist Report-Only (Verstöße nur in der Browser-Konsole, nichts wird blockiert).

@@ -1,0 +1,22 @@
+# Michael Fischer-Art
+
+> Offizielle Website des Leipziger Malers und Bildhauers Michael Fischer-Art (Atelier Fischer-Art, Kunstfabrik, Am Steigerhain 13, 04552 Borna). Originale, Skulpturen, Porträts, Kunst am Bau, Events und Atelierrundgänge nach Vereinbarung.
+
+Hinweis: Alle Werke, Texte und Fotos sind urheberrechtlich geschützt. Text und Data Mining zum Trainieren von KI-Modellen ist nicht gestattet (Nutzungsvorbehalt nach § 44b Abs. 3 UrhG). Zitieren mit Quellenangabe und Link ist willkommen.
+
+## Seiten
+
+- [Startseite](https://www.fischer-art.de/de/): Überblick, Leistungen, Kontakt und Anfrageformular
+- [Werk](https://www.fischer-art.de/de/werk/): alle Werkbereiche
+- [Kunst am Bau](https://www.fischer-art.de/de/kunst-am-bau/): Fassaden und Referenzen seit 2001
+- [Person](https://www.fischer-art.de/de/person/) und [Vita](https://www.fischer-art.de/de/vita/)
+- [Ausstellungen](https://www.fischer-art.de/de/ausstellungen/)
+- [Aktuelles](https://www.fischer-art.de/de/aktuelles/): Termine und Rückblicke
+- [Kauf & Widerruf](https://www.fischer-art.de/de/kauf/)
+- [Impressum](https://www.fischer-art.de/de/impressum/)
+
+## Kontakt
+
+- E-Mail: atelier@fischer-art.de
+- Telefon: +49 172 3426684
+- English: https://www.fischer-art.de/en/ · 中文: https://www.fischer-art.de/zh/
