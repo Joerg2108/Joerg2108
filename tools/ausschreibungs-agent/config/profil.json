@@ -1,0 +1,40 @@
+{
+  "kuenstler": "Michael Fischer Art",
+  "minScore": 4,
+  "maxAgeDays": 45,
+  "gruppen": {
+    "kunst_am_bau": {
+      "label": "Kunst am Bau / öffentlicher Raum",
+      "gewicht": 3,
+      "begriffe": ["kunst am bau", "kunst im öffentlichen raum", "kunst im stadtraum", "kunst und bau", "künstlerwettbewerb", "kunstwettbewerb", "künstlerische gestaltung", "künstlerische ausgestaltung", "künstlerische leistung", "kunstwerk", "kunstprojekt", "kunstkonzept", "realisierungswettbewerb kunst", "interessenbekundung künstler"]
+    },
+    "fassade": {
+      "label": "Fassaden- & Wandbilder außen",
+      "gewicht": 3,
+      "begriffe": ["fassadenmalerei", "fassadengestaltung", "fassadenkunst", "fassadenbild", "wandbild", "wandmalerei", "wandgemälde", "mural", "giebelwand", "brandwand", "hausfassade", "häuserbemalung", "street art", "streetart", "graffiti", "großflächige bemalung", "künstlerische fassade"]
+    },
+    "innen": {
+      "label": "Innenraum-Bemalung & Raumgestaltung",
+      "gewicht": 2,
+      "begriffe": ["künstlerische wandgestaltung", "künstlerische raumgestaltung", "raumgestaltung", "wandgestaltung", "deckenmalerei", "deckengestaltung", "innenraumgestaltung", "innenraumbemalung", "treppenhausgestaltung", "farbgestaltung künstler", "motivgestaltung", "bemalung"]
+    },
+    "stahl": {
+      "label": "Stahl-/Metallskulpturen",
+      "gewicht": 3,
+      "begriffe": ["stahlskulptur", "stahlplastik", "metallskulptur", "metallplastik", "edelstahlskulptur", "cortenstahl", "corten-stahl", "skulptur", "plastik im", "großplastik", "stahlobjekt", "metallobjekt", "stahlstele", "kunstobjekt", "bildhauer"]
+    },
+    "service": {
+      "label": "Errichtung, Pflege & Wartung",
+      "gewicht": 1,
+      "nurMitKern": true,
+      "begriffe": ["errichtung", "aufstellung", "montage", "fundament", "pflege", "wartung", "instandhaltung", "instandsetzung", "restaurierung", "konservierung", "unterhaltung"]
+    }
+  },
+  "negativ": {
+    "gewicht": -3,
+    "begriffe": ["gerüstbau", "wärmedämm", "wdvs", "brandschutz", "gebäudereinigung", "unterhaltsreinigung", "hausmeister", "winterdienst", "verkehrszeichen", "leitplanke", "spielgerät", "maler- und lackierarbeiten", "tapezierarbeiten", "bodenbelag", "elektroinstallation", "heizung", "sanitär", "dachdecker", "glasfassade reinigung"]
+  },
+  "cpvPraefixe": ["92312", "45442", "45451", "37", "45262"],
+  "cpvBonus": 2,
+  "regionen": { "bevorzugt": [], "hinweis": "Optional: z. B. [\"sachsen\", \"thüringen\"] – Treffer in diesen Regionen bekommen +1" }
+}

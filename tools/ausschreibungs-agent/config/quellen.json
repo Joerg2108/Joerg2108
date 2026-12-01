@@ -1,0 +1,62 @@
+{
+  "hinweis": "Alle Quellen sind per 'enabled' schaltbar. Mit 'npm run check' siehst du, welche bei dir wirklich Daten liefern. HTML-Quellen holen Links+Titel der Seite und filtern per Profil – für bessere Treffer lieber eine Such-/Kategorie-URL der Seite eintragen.",
+  "quellen": [
+    {
+      "id": "ted",
+      "typ": "ted",
+      "name": "TED – EU-Ausschreibungen (Deutschland)",
+      "enabled": true,
+      "land": "DEU",
+      "abfragen": [
+        "buyer-country=DEU AND classification-cpv IN (92312000 92312100 92312200 92312210 45442100 45442110 45451000) AND publication-date>={{VON}}",
+        "buyer-country=DEU AND notice-title ~ \"Kunst am Bau\" AND publication-date>={{VON}}",
+        "buyer-country=DEU AND notice-title ~ \"Wandbild\" AND publication-date>={{VON}}",
+        "buyer-country=DEU AND notice-title ~ \"Skulptur\" AND publication-date>={{VON}}"
+      ]
+    },
+    {
+      "id": "bund-rss",
+      "typ": "rss",
+      "name": "service.bund.de – Ausschreibungen (RSS)",
+      "enabled": false,
+      "urls": [],
+      "hinweis": "Auf service.bund.de eine Suche (z. B. 'Kunst am Bau') anlegen, RSS-Link kopieren und hier in 'urls' eintragen, dann enabled=true."
+    },
+    {
+      "id": "competitionline",
+      "typ": "html",
+      "name": "competitionline – Wettbewerbe",
+      "enabled": true,
+      "urls": ["https://www.competitionline.com/de/wettbewerbe"]
+    },
+    {
+      "id": "wettbewerbe-aktuell",
+      "typ": "html",
+      "name": "Wettbewerbe aktuell",
+      "enabled": true,
+      "urls": ["https://www.wettbewerbe-aktuell.de/"]
+    },
+    {
+      "id": "bund-kunst-am-bau",
+      "typ": "html",
+      "name": "Bund – Kunst am Bau",
+      "enabled": true,
+      "urls": ["https://www.bbr.bund.de/BBR/DE/Bauprojekte/KunstamBau/kunstambau_node.html"]
+    },
+    {
+      "id": "evergabe-online",
+      "typ": "html",
+      "name": "e-Vergabe (Bund)",
+      "enabled": false,
+      "urls": [],
+      "hinweis": "Portale mit Login/JavaScript lassen sich nicht zuverlässig auslesen – besser deren E-Mail-Benachrichtigung auf Suchbegriffe einrichten (siehe README, Abschnitt 'Eigene Quellen')."
+    },
+    {
+      "id": "kommunale-feeds",
+      "typ": "rss",
+      "name": "Eigene Feeds (Städte, Länder, Wohnungsbau, Kulturstiftungen)",
+      "enabled": false,
+      "urls": []
+    }
+  ]
+}

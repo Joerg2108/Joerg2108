@@ -1,0 +1,14 @@
+{
+  "name": "ausschreibungs-agent",
+  "version": "1.0.0",
+  "description": "Findet Ausschreibungen & Anfragen für Michael Fischer Art: Kunst am Bau, Fassaden-/Innenbemalung, Stahlskulpturen inkl. Errichtung, Pflege und Wartung",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node src/index.js --check",
+    "dry": "node src/index.js --dry",
+    "test": "node --test test/*.test.js"
+  }
+}
