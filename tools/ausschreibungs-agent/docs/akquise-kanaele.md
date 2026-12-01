@@ -68,6 +68,27 @@ Der Auftrag „Fachmarktzentrum-Figuren" zeigt das Muster: **Auftraggeber sind B
 
 ---
 
+## Österreich & Schweiz (Stand 01.12.2026, live geprüft)
+
+Der Agent liest jetzt DACH. **TED** deckt Deutschland + Österreich ab, die Schweiz steht dort nicht drin (kein EU-Mitglied).
+
+| Land | Plattform | Hinweis |
+|---|---|---|
+| AT | [KÖR Wien – Projekteinreichung](https://www.koer.wien/einreichen/) | **Laufende Einreichung**, nächste Termine **15.01.2027**, 15.05., 15.09. Förderung bis 150.000 €. Antragsteller mit Sitz in **EWR/EFTA** zugelassen, also auch Deutschland. Bei Projekten bis 10.000 € entscheidet der Beirat direkt einstufig. Eigene Figuren-Idee für einen Wiener Ort einreichen ist möglich. **Bedingungen vor Einreichung selbst prüfen.** |
+| AT | [IG Bildende Kunst](https://igbildendekunst.at/alles-weitere/ausschreibungen/) | Details nur für Mitglieder. |
+| AT/CH | [kuenstler-am-bau.de](https://kuenstler-am-bau.de/ausschreibungen) · [wettbewerbe-kab.de](https://wettbewerbe-kab.de/) · [kunstausschreibungen.com](https://kunstausschreibungen.com/) | Decken DACH ab, schon im Agenten. |
+| CH | [BBL – Kunst am Bau des Bundes](https://www.bbl.admin.ch/de/kunst-am-bau) | Juryberichte und Verfahren des Bundes. |
+| CH | [Visarte Schweiz](https://visarte.ch/de/ausschreibungen/) | Meist Ateliers/Stipendien, selten Aufträge. |
+| CH | [simap.ch](https://www.simap.ch/de) | Offizielle Beschaffungsplattform (Bund/Kantone/Gemeinden). Lässt sich nicht automatisch lesen (JavaScript). **Dort ein Suchabo** auf „Kunst am Bau“, „künstlerische Gestaltung“, „Skulptur“ anlegen. |
+| CH | [kunstbulletin.ch](https://www.kunstbulletin.ch/de/adverts) | Bot-Schutz. Manuell ansehen. |
+
+**Vor jeder Auslands-Bewerbung klären:**
+- **Teilnahmeberechtigung:** Schweizer Verfahren verlangen oft Wohn- oder Geschäftssitz in der Schweiz. Der Agent markiert so etwas mit ⚠️, kann es aber nur erkennen, wenn es im Listentext steht. Immer die Ausschreibung selbst lesen.
+- **Steuer und Zoll:** Lieferung einer 600-kg-Skulptur in die Schweiz bedeutet Ausfuhr, Einfuhr-MwSt. und Zollanmeldung. In Österreich gelten andere Sätze und Regeln als in Deutschland. Das gehört vor der Preiskalkulation zum Steuerberater.
+- **Währung/Sprache:** Schweiz CHF; Unterlagen teils französisch/italienisch.
+
+---
+
 ## Rechtliches kurz
 
 - Bei öffentlichen Vergaben gelten Fristen und Formvorschriften streng (anonyme Einreichung, Eignungsnachweise). Fehler führen zum Ausschluss.

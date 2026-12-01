@@ -24,7 +24,12 @@
         "bildhauerwettbewerb",
         "bildhauersymposium",
         "open call skulptur",
-        "kunstankauf"
+        "kunstankauf",
+        "studienauftrag",
+        "kunst und bau",
+        "projekteinreichung kunst",
+        "kunst im öffentlichen raum wien",
+        "künstlerische ausgestaltung"
       ]
     },
     "fassade": {
@@ -169,5 +174,10 @@
   "regionen": {
     "bevorzugt": [],
     "hinweis": "Optional: z. B. [\"sachsen\", \"thüringen\"] – Treffer in diesen Regionen bekommen +1"
-  }
+  },
+  "laender": [
+    "DE",
+    "AT",
+    "CH"
+  ]
 }

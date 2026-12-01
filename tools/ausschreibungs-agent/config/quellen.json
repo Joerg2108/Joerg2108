@@ -4,15 +4,20 @@
     {
       "id": "ted",
       "typ": "ted",
-      "name": "TED – EU-Ausschreibungen (Deutschland)",
+      "name": "TED – EU-Ausschreibungen (Deutschland + Österreich)",
       "enabled": true,
-      "land": "DEU",
+      "land": "DE/AT",
       "abfragen": [
-        "buyer-country=DEU AND classification-cpv IN (92312000 92312100 92312200 92312210 45442100 45442110 45451000) AND publication-date>={{VON}}",
-        "buyer-country=DEU AND notice-title ~ \"Kunst am Bau\" AND publication-date>={{VON}}",
-        "buyer-country=DEU AND notice-title ~ \"Wandbild\" AND publication-date>={{VON}}",
-        "buyer-country=DEU AND notice-title ~ \"Skulptur\" AND publication-date>={{VON}}"
-      ]
+        "{{LAENDER}} AND classification-cpv IN (92312000 92312100 92312200 92312210 45442100 45442110 45451000) AND publication-date>={{VON}}",
+        "{{LAENDER}} AND notice-title ~ \"Kunst am Bau\" AND publication-date>={{VON}}",
+        "{{LAENDER}} AND notice-title ~ \"Wandbild\" AND publication-date>={{VON}}",
+        "{{LAENDER}} AND notice-title ~ \"Skulptur\" AND publication-date>={{VON}}"
+      ],
+      "laender": [
+        "DEU",
+        "AUT"
+      ],
+      "hinweis": "Die Schweiz ist nicht in der EU und steht nicht in TED – dafür simap.ch, Visarte, BBL und kuenstler-am-bau.de."
     },
     {
       "id": "wettbewerbe-kab",
@@ -22,7 +27,8 @@
       "urls": [
         "https://wettbewerbe-kab.de/"
       ],
-      "hinweis": "Filter 'Sachsen' per URL nicht nötig, Profil sortiert. Zeigt auch Budget & Verfahrensart."
+      "hinweis": "Filter 'Sachsen' per URL nicht nötig, Profil sortiert. Zeigt auch Budget & Verfahrensart.",
+      "land": "DE/AT/CH"
     },
     {
       "id": "kunstausschreibungen",
@@ -32,7 +38,8 @@
       "urls": [
         "https://kunstausschreibungen.com/kategorien/auftraege/",
         "https://kunstausschreibungen.com/"
-      ]
+      ],
+      "land": "DE/AT/CH"
     },
     {
       "id": "kuenstler-am-bau",
@@ -41,7 +48,8 @@
       "enabled": true,
       "urls": [
         "https://kuenstler-am-bau.de/ausschreibungen"
-      ]
+      ],
+      "land": "DE/AT/CH"
     },
     {
       "id": "bbk-bund",
@@ -50,7 +58,8 @@
       "enabled": true,
       "urls": [
         "https://www.bbk-bundesverband.de/ausschreibungen/aktuelle-ausschreibungen"
-      ]
+      ],
+      "land": "DE"
     },
     {
       "id": "artenda-kioer",
@@ -59,7 +68,8 @@
       "enabled": true,
       "urls": [
         "https://artenda.net/ausgewaehlte-laender/kunst-im-oeffentlichen-raum/Deutschland"
-      ]
+      ],
+      "land": "DE"
     },
     {
       "id": "dresden-kioer",
@@ -68,7 +78,8 @@
       "enabled": true,
       "urls": [
         "https://www.dresden.de/de/kultur/kunst-und-kultur/bildendekunst/kunst-im-oeffentlichen-raum/aktuelle-ausschreibungen.php"
-      ]
+      ],
+      "land": "DE"
     },
     {
       "id": "leipzig-kioer",
@@ -77,7 +88,8 @@
       "enabled": true,
       "urls": [
         "https://www.leipzig.de/kultur-und-freizeit/kultur/kunst-im-oeffentlichen-raum/wettbewerbe-kunst-im-oeffentlichen-raum"
-      ]
+      ],
+      "land": "DE"
     },
     {
       "id": "lbk-sachsen",
@@ -86,7 +98,8 @@
       "enabled": true,
       "urls": [
         "https://www.lbk-sachsen.de/ausschreibung"
-      ]
+      ],
+      "land": "DE"
     },
     {
       "id": "vergabe-sachsen",
@@ -95,7 +108,8 @@
       "enabled": true,
       "urls": [
         "https://www.evergabe.sachsen.de/"
-      ]
+      ],
+      "land": "DE"
     },
     {
       "id": "sachsen-vergabe-sib",
@@ -104,7 +118,8 @@
       "enabled": true,
       "urls": [
         "https://www.sachsen-vergabe.de/NetServer/"
-      ]
+      ],
+      "land": "DE"
     },
     {
       "id": "kunstimkreisverkehr",
@@ -168,6 +183,71 @@
       "name": "Eigene Feeds (Städte, Länder, Wohnungsbau, Kulturstiftungen)",
       "enabled": false,
       "urls": []
+    },
+    {
+      "id": "koer-wien",
+      "typ": "html",
+      "name": "✓ KÖR Wien – Kunst im öffentlichen Raum, Projekteinreichung",
+      "enabled": true,
+      "land": "AT",
+      "urls": [
+        "https://www.koer.wien/einreichen/"
+      ],
+      "hinweis": "Laufende Einreichung (Termine 15.1./15.5./15.9.). Antragsteller mit Sitz in EWR/EFTA zugelassen, also auch Deutschland. Förderung bis 150.000 €. Konditionen vor Einreichung selbst prüfen."
+    },
+    {
+      "id": "visarte-ch",
+      "typ": "html",
+      "name": "✓ Visarte Schweiz – Ausschreibungen",
+      "enabled": true,
+      "land": "CH",
+      "urls": [
+        "https://visarte.ch/de/ausschreibungen/"
+      ],
+      "hinweis": "Meist Ateliers/Stipendien, selten Aufträge; Teilnahme oft an Schweizer Wohnsitz gebunden."
+    },
+    {
+      "id": "bbl-kunst-am-bau",
+      "typ": "html",
+      "name": "✓ Bundesamt für Bauten und Logistik (CH) – Kunst am Bau",
+      "enabled": true,
+      "land": "CH",
+      "urls": [
+        "https://www.bbl.admin.ch/de/kunst-am-bau"
+      ]
+    },
+    {
+      "id": "simap-ch",
+      "typ": "html",
+      "name": "simap.ch – Beschaffungsplattform Schweiz",
+      "enabled": false,
+      "land": "CH",
+      "urls": [
+        "https://www.simap.ch/de"
+      ],
+      "hinweis": "Neue Plattform arbeitet mit JavaScript, ein einfacher Abruf liefert kaum Daten. Besser: dort ein Suchabo mit Stichworten 'Kunst am Bau', 'künstlerische Gestaltung', 'Skulptur' anlegen (E-Mail-Benachrichtigung)."
+    },
+    {
+      "id": "kunstbulletin-ch",
+      "typ": "html",
+      "name": "kunstbulletin.ch – Ausschreibungen",
+      "enabled": false,
+      "land": "CH",
+      "urls": [
+        "https://www.kunstbulletin.ch/de/adverts"
+      ],
+      "hinweis": "Bot-Check blockt automatisches Lesen. Manuell regelmäßig ansehen."
+    },
+    {
+      "id": "ig-bildende-kunst-at",
+      "typ": "html",
+      "name": "IG Bildende Kunst Österreich – Ausschreibungen",
+      "enabled": false,
+      "land": "AT",
+      "urls": [
+        "https://igbildendekunst.at/alles-weitere/ausschreibungen/"
+      ],
+      "hinweis": "Ausführliche Infos nur für Mitglieder; ggf. Mitglied werden."
     }
   ]
 }

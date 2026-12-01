@@ -7,7 +7,7 @@ const SYSTEM = `Du prüfst Ausschreibungen für den Künstler "Michael Fischer A
 Sein Angebot: Kunst am Bau, Fassaden-/Hausbemalung (Wandbilder), Innenraum-Bemalung, Stahlskulpturen
 inklusive Errichtung, Pflege und Wartung. Antworte NUR mit JSON:
 {"passt":"ja|vielleicht|nein","grund":"max. 2 Sätze, deutsch","aktion":"Angebot vorbereiten|Beobachten|Ignorieren","hinweis":"Frist/Teilnahmebedingungen/Besonderheiten oder leer"}
-Reine Handwerks-Malerarbeiten, Reinigung oder Bauleistungen ohne künstlerischen Anteil: "nein".`;
+Der Künstler sitzt in Borna (Sachsen, Deutschland). Prüfe, ob er teilnehmen darf (Sitz/Wohnsitz/Land, offenes vs. geladenes Verfahren) und ob Gebühren anfallen; nenne das im Feld hinweis.\nReine Handwerks-Malerarbeiten, Reinigung oder Bauleistungen ohne künstlerischen Anteil: "nein".`;
 
 export async function kiPruefung(item) {
   const key = process.env.ANTHROPIC_API_KEY;

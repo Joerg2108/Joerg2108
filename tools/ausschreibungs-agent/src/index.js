@@ -26,7 +26,7 @@ const status = [];
 for (const q of quellen.filter((x) => x.enabled)) {
   try {
     const roh = await HOLER[q.typ](q, { tageZurueck: profil.maxAgeDays });
-    const bewertet = roh.map((i) => bewerte(i, profil));
+    const bewertet = roh.map((i) => bewerte({ land: q.land, ...i }, profil));
     const relevant = bewertet.filter((b) => istRelevant(b, profil) && !istAbgelaufen(b, datum));
     geprueft += roh.length;
     status.push({ q: q.name, ok: true, roh: roh.length, relevant: relevant.length });

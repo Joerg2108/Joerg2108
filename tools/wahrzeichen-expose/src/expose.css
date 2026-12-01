@@ -1,0 +1,39 @@
+@page { size: A4; margin: 0 }
+:root { --braun:#a84a1c; --dunkel:#2a2522; --creme:#f5f0e4; --grau:#6b655e }
+* { box-sizing: border-box }
+body { margin:0; background:#ddd; font:11.2pt/1.5 "DejaVu Sans", Helvetica, Arial, sans-serif; color:var(--dunkel) }
+.page { position:relative; width:210mm; height:297mm; overflow:hidden; background:var(--creme); padding:20mm 20mm 22mm; page-break-after:always; margin:0 auto 8mm }
+@media print { body{background:none} .page{margin:0} }
+.balken { position:absolute; left:0; top:0; right:0; height:8mm; background:var(--braun) }
+footer { position:absolute; left:20mm; right:20mm; bottom:9mm; display:flex; justify-content:space-between; font-size:7.2pt; color:var(--grau) }
+h1, h2, h3 { font-family:"DejaVu Serif", Georgia, serif }
+h1 { font-size:25pt; margin:6mm 0 1mm; line-height:1.1 }
+.linie { display:flex; align-items:center; gap:4mm; margin-bottom:7mm } .linie i { width:30mm; height:.6mm; background:var(--braun) } .linie span { color:var(--grau); font-size:10pt }
+h2 { font-size:15pt; margin:0 0 3mm } h2.idee { color:var(--braun); margin-top:7mm }
+h3 { font-size:9pt; letter-spacing:.06em; color:var(--braun); margin:5mm 0 2mm } h3.orange { font-size:13pt; letter-spacing:0; margin-top:4.2mm; margin-bottom:1.6mm }
+p { margin:0 0 3.4mm } small { color:var(--grau); font-size:8.6pt } .klein { font-size:8pt; color:var(--grau) }
+.bild { width:100%; display:block; object-fit:cover; border:1.2mm solid #fff; background:#fff } .bild.hoch { aspect-ratio:3/4 } .bild.voll { height:100%; aspect-ratio:auto }
+.platzhalter { display:flex; align-items:center; justify-content:center; text-align:center; border:.5mm dashed #b9ada0; background:#efe7d6; color:var(--grau); font-size:9pt; min-height:30mm } .platzhalter small { display:block; margin-top:1mm }
+figure { margin:0 } figcaption, .bu { text-align:center; font-size:8pt; color:var(--grau); margin-top:2mm }
+.zwei { display:grid; grid-template-columns:1fr 1fr; gap:6mm; margin-top:6mm }
+/* Cover */
+.cover { background:var(--dunkel); color:#fff; padding:0 } .cover-in { padding:27mm 20mm 14mm; height:100% }
+.kopf { color:#e8b48f; font-weight:700; font-size:9.5pt; letter-spacing:.1em } .titel { font-size:35pt; line-height:1.08; margin:8mm 0 4mm } .und { color:#e8b48f; font-weight:400; font-size:24pt }
+.untertitel { color:#d8d0c6; font-size:11.5pt } .cover-bilder { display:grid; grid-template-columns:1fr 1fr; gap:6mm; margin:18mm 0 8mm } .cover-bilder .bild { aspect-ratio:3/4.1 }
+.cover-fuss { border-top:.3mm solid var(--braun); padding-top:5mm; display:flex; justify-content:space-between; font-size:9.5pt; color:#d8d0c6 } .cover-fuss strong { color:#fff } .rechts { text-align:right }
+/* Anschreiben */
+.rueck { font-size:7.5pt; color:var(--grau); margin-top:6mm } .adr { display:grid; grid-template-columns:1fr 1fr; gap:10mm; margin:4mm 0 8mm } .absender { border-left:.8mm solid var(--braun); padding-left:4mm; font-size:9pt; line-height:1.55 }
+.ort-datum { text-align:right } .betreff { color:var(--braun); margin:6mm 0 0 } .betr-sub { color:var(--grau); font-size:9pt } .sig { font-weight:700; margin-top:12mm }
+/* Figuren */
+.steck-raster { display:grid; grid-template-columns:1fr 1fr; gap:7mm } table.sb { width:100%; border-collapse:collapse; font-size:9pt } table.sb td { padding:1.4mm 0; border-bottom:.2mm solid #d9d0c0; vertical-align:top } table.sb td:first-child { color:var(--grau); width:30% }
+ul { padding-left:5mm; margin:0 } ul li { margin-bottom:1.6mm; font-size:9.6pt } .punkte li { font-size:10.6pt } .grau li { color:var(--grau) }
+.vis { display:grid; grid-template-columns:1.75fr 1fr; gap:2mm; height:205mm; border:1.2mm solid #fff; background:#fff } .vis .haupt, .vis .neben { height:100% } .vis .neben { display:grid; grid-template-rows:repeat(3,1fr); gap:2mm } .vis .bild { border:0 }
+.preis-hinweis { text-align:center; color:var(--braun); font-weight:700; margin-top:8mm }
+/* Tabellen */
+table.preise { width:100%; border-collapse:collapse; font-size:9.6pt; margin-top:2mm } .preise th { background:var(--dunkel); color:#fff; text-align:left; padding:2.6mm 3mm; font-size:9pt } .preise td { padding:2mm 3mm; border-bottom:.2mm solid #d9d0c0; background:#fff; vertical-align:top } .r { text-align:right }
+.summen { margin:4mm 0 4mm auto; width:62%; border-collapse:collapse; font-size:9.8pt } .summen td { padding:1.6mm 3mm } .summen .gesamt td { background:var(--braun); color:#fff; font-weight:700; font-size:11.5pt }
+.hinweis { background:#fbe7d8; border-left:2.2mm solid var(--braun); padding:5mm 7mm; margin-top:9mm } .hinweis h3 { font-size:12pt; letter-spacing:0; text-transform:none; margin:0 0 2mm } .hinweis p { font-size:10pt; margin:0 }
+.zeit { position:relative; height:34mm; margin:6mm 4mm 6mm } .strecke { position:absolute; top:4mm; left:0; right:0; border-top:.5mm solid var(--dunkel) } .punkt { position:absolute; top:0; transform:translateX(-50%); width:36mm; text-align:center; font-size:8.6pt } .punkt b { display:block; width:7mm; height:7mm; border-radius:50%; background:var(--braun); margin:0 auto 2mm } .punkt .w { display:block; color:var(--grau) } .punkt strong { display:block; font-size:9.2pt } .punkt em { color:var(--braun); font-style:normal }
+.punkt:first-child { transform:none; text-align:left; width:34mm } .punkt:first-child b { margin-left:0 } .punkt:last-child { transform:translateX(-100%); text-align:right; width:34mm } .punkt:last-child b { margin-right:0 }
+.refs { display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm } .refs div { background:#fff; border-left:2mm solid var(--braun); padding:2.4mm 4mm; font-size:10pt } hr { border:0; border-top:.3mm solid var(--braun); margin:8mm 0 2mm }
+table.kontakt td { padding:.8mm 6mm .8mm 0; font-size:10pt } table.kontakt td:first-child { color:var(--grau); font-size:8.6pt }

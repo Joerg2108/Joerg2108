@@ -1,0 +1,21 @@
+{
+  "name": "Michael Fischer-Art",
+  "zeile1": "Kunstfabrik",
+  "strasse": "Am Steigerhain 13",
+  "ort": "04552 Borna",
+  "telefon": "+49 172 3426684",
+  "email": "atelier@fischer-art.de",
+  "ustid": "DE 184 568 599",
+  "rueckzeile": "Michael Fischer-Art · Kunstfabrik · Am Steigerhain 13 · 04552 Borna",
+  "referenzen": [
+    ["Bauer und Bäuerin", "Sächsisches Landwirtschaftsmuseum"],
+    ["Brunnen", "Frankfurt (Oder)"],
+    ["Steinbrecherfigur", "Marktplatz Brandis"],
+    ["Stele", "Innenhof der HTWK Leipzig, Wächterstraße"],
+    ["Vogelskulptur", "Borna, Witznitzer Maschinenhaus"],
+    ["Der Makler", "Skulpturengalerie Groß Grönau"],
+    ["Bücherbaum", "LKG Leipzig"],
+    ["Fliegende Clara", "NYX Hotel Leipzig, Brühl"],
+    ["Buswartehäuser", "Borna und Brandis"]
+  ]
+}

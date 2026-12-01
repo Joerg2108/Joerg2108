@@ -1,5 +1,13 @@
 import { lower, enthaelt, findeFrist } from './text.js';
 
+// Hinweise, die vor der Bewerbung geprüft werden müssen (v. a. bei CH/AT-Verfahren).
+const WARNUNGEN = [
+  [/(wohnsitz|sitz|niederlassung|wohnhaft)[^.]{0,40}(in der )?schweiz|schweizer (staatsangeh|bürger)|im kanton [a-zäöü]+ (wohnhaft|ansässig)/, 'Teilnahme evtl. nur mit Sitz/Wohnsitz in der Schweiz'],
+  [/(wohnsitz|sitz|niederlassung)[^.]{0,40}österreich/, 'Teilnahme evtl. nur mit Sitz in Österreich'],
+  [/(teilnahmegebühr|bearbeitungsgebühr|anmeldegebühr|einreichgebühr)/, 'Gebühr für die Teilnahme'],
+  [/(nicht offen|nichtoffen|auf einladung|geladener wettbewerb|einladungswettbewerb)/, 'Verfahren evtl. nur auf Einladung'],
+];
+
 /**
  * Bewertet einen Fund gegen das Profil.
  * Treffer im Titel zählen doppelt. Die Gruppe "service" (Errichtung/Pflege/Wartung)
@@ -47,8 +55,11 @@ export function bewerte(item, profil) {
   const regionen = profil.regionen?.bevorzugt || [];
   if (regionen.some((r) => volltext.includes(r.toLowerCase()))) score += 1;
 
+  const warnungen = WARNUNGEN.filter(([re]) => re.test(volltext)).map(([, t]) => t);
+
   return {
     ...item,
+    warnungen,
     score: Math.round(score * 10) / 10,
     treffer,
     frist: item.frist || findeFrist(`${item.titel} ${item.beschreibung || ''}`),

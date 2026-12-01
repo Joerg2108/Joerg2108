@@ -29,11 +29,12 @@ export function parseTed(json, quelle) {
 
 export async function holeTed(quelle, { tageZurueck = 45 } = {}) {
   const von = new Date(Date.now() - tageZurueck * 864e5).toISOString().slice(0, 10).replaceAll('-', '');
+  const laender = `buyer-country IN (${(quelle.laender || ['DEU']).join(' ')})`;
   const out = [];
   for (const q of quelle.abfragen) {
     const json = await holeJson(API, {
       method: 'POST',
-      body: JSON.stringify({ query: q.replaceAll('{{VON}}', von), fields: FELDER, page: 1, limit: 100 }),
+      body: JSON.stringify({ query: q.replaceAll('{{VON}}', von).replaceAll('{{LAENDER}}', laender), fields: FELDER, page: 1, limit: 100 }),
     });
     out.push(...parseTed(json, quelle));
   }

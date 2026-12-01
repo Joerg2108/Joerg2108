@@ -1,0 +1,7 @@
+out/
+node_modules/
+# Kundenprojekte enthalten Namen, Preise, Adressen -> nie ins Repo
+projekte/*
+!projekte/.gitkeep
+bilder/*
+!bilder/.gitkeep

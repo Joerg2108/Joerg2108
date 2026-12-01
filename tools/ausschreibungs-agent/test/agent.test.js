@@ -62,3 +62,27 @@ test('Abgelaufene Fristen werden aussortiert (Freiberg-Fall 2022)', () => {
   assert.ok(!istAbgelaufen({ frist: '2027-03-31' }, '2026-12-01'));
   assert.ok(!istAbgelaufen({ frist: null }, '2026-12-01'));
 });
+
+test('Fristen: österreichisches "Jänner" und ausgeschriebene Monate', () => {
+  assert.equal(findeFrist('Einreichfrist 15. Jänner 2027'), '2027-01-15');
+  assert.equal(findeFrist('Bewerbungsfrist: 3. März 2027, 12 Uhr'), '2027-03-03');
+  assert.equal(findeFrist('Deadline 30.11.2026'), '2026-11-30');
+  assert.equal(findeFrist('keine Angabe'), null);
+});
+
+test('Warnungen: Schweiz-Sitz, Gebühr, nur auf Einladung', () => {
+  const r = bewerte({ quelle: 'x', titel: 'Kunst und Bau Schulhaus – nichtoffener Wettbewerb', beschreibung: 'Teilnahmeberechtigt sind Künstler mit Sitz in der Schweiz. Teilnahmegebühr 50 CHF.', url: 'u' }, profil);
+  assert.equal(r.warnungen.length, 3, r.warnungen.join('|'));
+  const ok = bewerte({ quelle: 'x', titel: 'Offener Wettbewerb Kunst am Bau Rathaus', url: 'u2' }, profil);
+  assert.equal(ok.warnungen.length, 0);
+});
+
+test('TED-Länderfilter für DE+AT wird eingesetzt', async () => {
+  const { holeTed } = await import('../src/sources/ted.js');
+  let body;
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { body = JSON.parse(o.body); return new Response('{"notices":[]}', { status: 200 }); };
+  await holeTed({ name: 't', laender: ['DEU', 'AUT'], abfragen: ['{{LAENDER}} AND publication-date>={{VON}}'] });
+  globalThis.fetch = orig;
+  assert.match(body.query, /^buyer-country IN \(DEU AUT\) AND publication-date>=\d{8}$/);
+});

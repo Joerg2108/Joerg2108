@@ -12,7 +12,8 @@ export function alsMarkdown(items, meta) {
     const gr = i.treffer.filter((t) => t.gruppe !== 'negativ' && t.gruppe !== 'cpv').map((t) => t.label).join(', ');
     return [
       `\n## ${i.ki?.aktion === 'Angebot vorbereiten' ? '⭐ ' : ''}${i.titel}`,
-      `- **Quelle:** ${i.quelle} · **Score:** ${i.score}${i.frist ? ` · **Frist:** ${i.frist}` : ''}`,
+      `- **Quelle:** ${i.quelle}${i.land ? ` (${i.land})` : ''} · **Score:** ${i.score}${i.frist ? ` · **Frist:** ${i.frist}` : ''}`,
+      (i.warnungen || []).length ? `- ⚠️ **Prüfen:** ${i.warnungen.join('; ')}` : '',
       gr ? `- **Passt zu:** ${gr}` : '',
       i.ki ? `- **KI-Einschätzung (${i.ki.passt}):** ${i.ki.grund}${i.ki.hinweis ? ` _${i.ki.hinweis}_` : ''}` : '',
       `- ${i.url}`,
@@ -24,8 +25,9 @@ export function alsHtml(items, meta) {
   const karten = sortiere(items).map((i) => `
   <article>
     <h2><a href="${esc(i.url)}">${esc(i.titel)}</a></h2>
-    <p class="meta">${esc(i.quelle)} · Score ${i.score}${i.frist ? ` · <strong>Frist ${esc(i.frist)}</strong>` : ''}</p>
+    <p class="meta">${esc(i.quelle)}${i.land ? ` (${esc(i.land)})` : ''} · Score ${i.score}${i.frist ? ` · <strong>Frist ${esc(i.frist)}</strong>` : ''}</p>
     <p>${i.treffer.filter((t) => t.gruppe !== 'negativ' && t.gruppe !== 'cpv').map((t) => `<span class="tag">${esc(t.label)}</span>`).join(' ')}</p>
+    ${(i.warnungen || []).length ? `<p class="ki">⚠️ ${i.warnungen.map(esc).join('; ')}</p>` : ''}
     ${i.ki ? `<p class="ki"><strong>${esc(i.ki.aktion)}</strong> (${esc(i.ki.passt)}): ${esc(i.ki.grund)}</p>` : ''}
   </article>`).join('');
   return `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

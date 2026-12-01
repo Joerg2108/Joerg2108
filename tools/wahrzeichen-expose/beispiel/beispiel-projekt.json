@@ -1,0 +1,66 @@
+{
+  "_hinweis": "Frei erfundenes Beispiel. Kopiere diese Datei nach projekte/<kunde>.json und ersetze die Inhalte. Bilder: Pfade relativ zu dieser Datei oder absolut; fehlt ein Bild, erscheint ein Platzhalter.",
+  "kunde": { "firma": "Beispiel Retail Park GmbH & Co. KG", "ansprechpartner": "Frau Erika Mustermann", "anrede": "Sehr geehrte Frau Mustermann", "strasse": "Musterweg 1", "ort": "01234 Musterstadt" },
+  "datum": "2026-12-01",
+  "abgabefrist": "2026-12-03",
+  "titel": "Der Schmied & Dampflok Emma",
+  "untertitel": "Zwei Schrottkunstfiguren, je ca. 3 m hoch, auf ca. 1 m Betonsockel",
+  "kopfzeile": "EXPOSÉ & ANGEBOT · SCHROTTKUNST",
+  "betreff": "Angebot: Erstellung der Schrottkunstfiguren „Der Schmied“ und „Dampflok Emma“",
+  "betreffUnterzeile": "Ihre Angebotsanfrage zur optischen Aufwertung Ihres Standorts",
+  "stil": "Schrott- und Rostoptik",
+  "anschreiben": [
+    "vielen Dank für Ihre Anfrage und das Vertrauen. Sehr gern übernehme ich die Gestaltung und Herstellung der beiden Schrottkunstfiguren für Ihren Standort.",
+    "Ihre Vorlagen habe ich als Ausgangspunkt genommen und künstlerisch interpretiert: Der „Schmied“ greift die Handwerkstradition der Stadt auf, „Dampflok Emma“ erinnert an die historische Kleinbahn der Region. Beide Figuren werden aus Altmetall und ausgedienten Maschinenteilen zu Unikaten verschweißt und erhalten die gewünschte Schrott- und Rostoptik. Auf einem ca. 1 m hohen Betonsockel erreichen sie eine Gesamthöhe von rund 4 m und sind schon von Weitem sichtbar."
+  ],
+  "coverBilder": ["", ""],
+  "originalzeichnungen": [
+    { "bild": "", "unterschrift": "Originalentwurf „Der Schmied“" },
+    { "bild": "", "unterschrift": "Originalentwurf „Dampflok Emma“" }
+  ],
+  "standard": {
+    "steckbrief": { "Höhe": "ca. 3,00 m", "Gewicht": "ca. 600 kg", "Material": "Stahl, Altmetall, Maschinenteile", "Konstruktion": "geschweißt, tragendes Stahlgerüst", "Oberfläche": "Schrott- und Rostoptik", "Betonsockel": "ca. 1,00 m, Sichtbeton (bauseits)", "Gesamthöhe": "ca. 4,00 m inkl. Sockel", "Fundament": "bauseits", "Lieferzeit": "8 Wochen nach Auftrag" }
+  },
+  "figuren": [
+    {
+      "name": "Der Schmied",
+      "untertitel": "Figur 1 · angelehnt an das historische Handwerk",
+      "idee": "Der Schmied wacht über die Stadt: Schurz aus Blechflicken, Zangen und Hammer als Arme, ein Amboss als Sockel. Zahnräder, Ketten und alte Werkzeugteile bleiben bewusst erkennbar, so erzählt jedes Teil seine eigene Geschichte.",
+      "motive": ["Gesicht mit Strahlenauge und Bart aus Flachstahl", "Schurz als Collage aus Blechflicken", "Hammer und Zange aus alten Werkzeugteilen", "Zahnräder und Nieten", "Runder Sockel mit Schriftzug"],
+      "werkzeichnung": "",
+      "visualisierungen": ["", "", "", ""],
+      "preisBrutto": 22500,
+      "mwst": 7
+    },
+    {
+      "name": "Dampflok Emma",
+      "untertitel": "Figur 2 · angelehnt an die historische Kleinbahn",
+      "idee": "Die Dampflok selbst wird zur Figur: Die Rauchkammer ist ihr fröhliches Gesicht, auf dem Kopf sitzt die Lokführermütze. Mit erhobenem Daumen begrüßt sie die Besucher, ein freundliches Wahrzeichen zum Anschauen und Fotografieren.",
+      "motive": ["Gesicht als Rauchkammertür mit Strahlenauge", "Lokführermütze mit Schriftzug", "Schornstein, Dampfdom und Führerhaus", "Arme aus Ketten, Laterne und Daumen hoch", "Beine mit Zahn- und Speichenrädern"],
+      "werkzeichnung": "",
+      "visualisierungen": ["", "", "", ""],
+      "preisBrutto": 22500,
+      "mwst": 7
+    }
+  ],
+  "farbigeAlternative": {
+    "aktiv": true,
+    "text": "Neben der angefragten Rostoptik sind beide Figuren auch farbig gefasst möglich – in kräftigen Farben mit Mustern und Konturen, wie man sie aus meinen Arbeiten kennt. Die Abbildungen zeigen Entwurfsideen am Standort und veranschaulichen die Wirkung der Farbfassung im Maßstab zum Menschen.",
+    "bilder": ["", ""],
+    "preisHinweis": "Preis für die farbige Fassung auf Anfrage"
+  },
+  "zusatzleistungen": [
+    { "name": "Pflege- & Wartungsvertrag (jährlich)", "beschreibung": "Jährliche Sicht- und Standsicherheitsprüfung, Rostschutz-Nachbehandlung, Dokumentation. Optional, nicht in der Gesamtsumme enthalten.", "brutto": 590, "mwst": 19, "einheit": "pro Jahr", "optional": true }
+  ],
+  "bauseits": ["Fundament und Betonsockel (ca. 1,00 m hoch, Sichtbeton) werden bauseits durch den Auftraggeber errichtet. Maße und Ankerplan für die Befestigung der Figuren stimmen wir gemeinsam ab."],
+  "lieferzeitWochen": 8,
+  "zahlung": [
+    { "label": "1. Abschlag", "faellig": "Auftragserteilung (Anzahlung)", "prozent": 50 },
+    { "label": "2. Abschlag", "faellig": "70 % Fertigungsstand", "prozent": 25 },
+    { "label": "Schlusszahlung", "faellig": "Anlieferung", "prozent": 25 }
+  ],
+  "terminHinweis": "Fundament und Betonsockel müssen zum Liefertermin fertiggestellt sein. Beton benötigt etwa 28 Tage zum Aushärten und lässt sich bei Frost nur eingeschränkt gießen. Bitte planen Sie die Betonarbeiten daher frühzeitig ein – idealerweise direkt nach Auftragserteilung, damit Sockel und Figuren zeitgleich bereitstehen.",
+  "gueltigBis": "2027-01-31",
+  "hinweisKunst": "Werkzeichnungen und Visualisierungen dienen der Veranschaulichung. Als handgefertigte Unikate aus Altmetall können Details, Proportionen und verwendete Teile in der Ausführung künstlerisch bedingt abweichen.",
+  "schlusssatz": "Ich freue mich darauf, mit „Der Schmied“ und „Dampflok Emma“ zwei unverwechselbare Wahrzeichen für Ihren Standort zu schaffen."
+}

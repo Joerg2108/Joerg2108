@@ -7,7 +7,7 @@ Sucht automatisch nach Ausschreibungen, Wettbewerben und Anfragen für
 - **Innenraum-Bemalung** und künstlerische Raumgestaltung
 - **Stahlskulpturen** inkl. Errichtung, Pflege und Wartung
 
-Keine Abhängigkeiten – nur Node.js ≥ 20.
+Keine Abhängigkeiten – nur Node.js ≥ 20. **Region: Deutschland, Österreich, Schweiz** (Quellen tragen ein Länderkürzel, Warnung bei „nur mit Sitz in der Schweiz“, Gebühr oder „nur auf Einladung“).
 
 ## Schnellstart
 

@@ -1,0 +1,13 @@
+{
+  "name": "wahrzeichen-expose",
+  "version": "1.0.0",
+  "description": "Exposé- und Angebots-Generator „Ihr Wahrzeichen“ für Michael Fischer Art (JSON → HTML → PDF)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "demo": "node src/generate.js beispiel/beispiel-projekt.json",
+    "neu": "node src/generate.js",
+    "test": "node --test test/*.test.js"
+  },
+  "optionalDependencies": { "playwright": "^1.48.0" }
+}
