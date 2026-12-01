@@ -21,6 +21,8 @@ npm start           # echter Lauf: Bericht in out/, Merkliste in data/gesehen.js
 
 Ergebnis: `out/ausschreibungen-DATUM.html` (schön lesbar) und `.md`.
 
+> **Neu:** [docs/akquise-kanaele.md](docs/akquise-kanaele.md) – geprüfte Plattformen, Direktakquise-Zielgruppen und erste echte Treffer (Stand 01.12.2026). Abgelaufene Fristen filtert der Agent jetzt automatisch aus.
+
 ## So funktioniert's
 
 1. **Quellen** (`config/quellen.json`): TED-API (EU-Ausschreibungen Deutschland, per CPV-Code *und* Stichwort), RSS-Feeds, HTML-Seiten (Links + Titel).
@@ -46,7 +48,7 @@ Weitere sinnvolle Adressen zum Prüfen: Wohnungsbaugesellschaften und Kommunen (
 
 ## Wichtig / ehrlich gesagt
 
-- **Quellen live nicht geprüft.** Beim Bau lief die Umgebung hinter einer Sperre, die TED, service.bund.de usw. blockiert hat. Parser und Scoring sind per Fixture-Tests abgesichert, aber **der echte Abruf wurde noch nicht getestet**. Deshalb zuerst `npm run check` bei dir ausführen. Die TED-Abfragesyntax (`config/quellen.json` → `abfragen`) und die Portal-URLs sind die wahrscheinlichsten Stellschrauben, falls eine Quelle Fehler meldet.
+- **Quellen teilweise geprüft.** Die in `quellen.json` mit ✓ markierten wurden am 01.12.2026 manuell als erreichbar und lesbar bestätigt. Beim Bau lief die Umgebung hinter einer Sperre, die TED, service.bund.de usw. blockiert hat. Parser und Scoring sind per Fixture-Tests abgesichert, aber **der echte Abruf wurde noch nicht getestet**. Deshalb zuerst `npm run check` bei dir ausführen. Die TED-Abfragesyntax (`config/quellen.json` → `abfragen`) und die Portal-URLs sind die wahrscheinlichsten Stellschrauben, falls eine Quelle Fehler meldet.
 - Die CPV-Codes sind Vorschläge – bitte gegen die offizielle CPV-Liste prüfen.
 - Der Agent **findet und bewertet**, er bewirbt sich nicht selbst. Bei öffentlichen Aufträgen gelten Fristen, Eignungsnachweise und Formvorschriften (VgV/UVgO, bei Kunst am Bau oft RPW/Wettbewerbsauslobung) – die Prüfung bleibt bei dir.
 - Das Crawlen privater Portale kann deren Nutzungsbedingungen verletzen. Öffentliche Feeds und APIs (TED) sind unkritisch, bei HTML-Quellen vorher AGB prüfen.

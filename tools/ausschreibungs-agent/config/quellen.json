@@ -1,5 +1,5 @@
 {
-  "hinweis": "Alle Quellen sind per 'enabled' schaltbar. Mit 'npm run check' siehst du, welche bei dir wirklich Daten liefern. HTML-Quellen holen Links+Titel der Seite und filtern per Profil – für bessere Treffer lieber eine Such-/Kategorie-URL der Seite eintragen.",
+  "hinweis": "Quellen mit ✓ wurden am 01.12.2026 live geprüft (Seite erreichbar, Ausschreibungen als Links lesbar). 'npm run check' testet bei dir erneut. Eigene Quellen einfach ergänzen.",
   "quellen": [
     {
       "id": "ted",
@@ -15,6 +15,108 @@
       ]
     },
     {
+      "id": "wettbewerbe-kab",
+      "typ": "html",
+      "name": "✓ Kunst am Bau – Wettbewerbe & Ergebnisse (DE/AT/CH)",
+      "enabled": true,
+      "urls": [
+        "https://wettbewerbe-kab.de/"
+      ],
+      "hinweis": "Filter 'Sachsen' per URL nicht nötig, Profil sortiert. Zeigt auch Budget & Verfahrensart."
+    },
+    {
+      "id": "kunstausschreibungen",
+      "typ": "html",
+      "name": "✓ Kunstausschreibungen.com – Aufträge & Open Calls",
+      "enabled": true,
+      "urls": [
+        "https://kunstausschreibungen.com/kategorien/auftraege/",
+        "https://kunstausschreibungen.com/"
+      ]
+    },
+    {
+      "id": "kuenstler-am-bau",
+      "typ": "html",
+      "name": "✓ Künstler am Bau – Radar",
+      "enabled": true,
+      "urls": [
+        "https://kuenstler-am-bau.de/ausschreibungen"
+      ]
+    },
+    {
+      "id": "bbk-bund",
+      "typ": "html",
+      "name": "✓ BBK Bundesverband – aktuelle Ausschreibungen",
+      "enabled": true,
+      "urls": [
+        "https://www.bbk-bundesverband.de/ausschreibungen/aktuelle-ausschreibungen"
+      ]
+    },
+    {
+      "id": "artenda-kioer",
+      "typ": "html",
+      "name": "✓ artenda – Kunst im öffentlichen Raum (Deutschland)",
+      "enabled": true,
+      "urls": [
+        "https://artenda.net/ausgewaehlte-laender/kunst-im-oeffentlichen-raum/Deutschland"
+      ]
+    },
+    {
+      "id": "dresden-kioer",
+      "typ": "html",
+      "name": "✓ Stadt Dresden – Kunst im öffentlichen Raum",
+      "enabled": true,
+      "urls": [
+        "https://www.dresden.de/de/kultur/kunst-und-kultur/bildendekunst/kunst-im-oeffentlichen-raum/aktuelle-ausschreibungen.php"
+      ]
+    },
+    {
+      "id": "leipzig-kioer",
+      "typ": "html",
+      "name": "✓ Stadt Leipzig – Wettbewerbe Kunst im öffentlichen Raum",
+      "enabled": true,
+      "urls": [
+        "https://www.leipzig.de/kultur-und-freizeit/kultur/kunst-im-oeffentlichen-raum/wettbewerbe-kunst-im-oeffentlichen-raum"
+      ]
+    },
+    {
+      "id": "lbk-sachsen",
+      "typ": "html",
+      "name": "✓ Landesverband Bildende Kunst Sachsen – Ausschreibungen",
+      "enabled": true,
+      "urls": [
+        "https://www.lbk-sachsen.de/ausschreibung"
+      ]
+    },
+    {
+      "id": "vergabe-sachsen",
+      "typ": "html",
+      "name": "✓ Vergabeplattform Freistaat Sachsen (alle Gewerke, Profil filtert)",
+      "enabled": true,
+      "urls": [
+        "https://www.evergabe.sachsen.de/"
+      ]
+    },
+    {
+      "id": "sachsen-vergabe-sib",
+      "typ": "html",
+      "name": "✓ Sachsen-Vergabe (SIB-Bauvorhaben)",
+      "enabled": true,
+      "urls": [
+        "https://www.sachsen-vergabe.de/NetServer/"
+      ]
+    },
+    {
+      "id": "kunstimkreisverkehr",
+      "typ": "html",
+      "name": "Kunst im Kreisverkehr – Referenzen & Auftraggeber (Inspiration/Leads)",
+      "enabled": false,
+      "urls": [
+        "https://www.kunstimkreisverkehr.de/"
+      ],
+      "hinweis": "Eher Recherche-Quelle als Ausschreibungsliste."
+    },
+    {
       "id": "bund-rss",
       "typ": "rss",
       "name": "service.bund.de – Ausschreibungen (RSS)",
@@ -26,22 +128,31 @@
       "id": "competitionline",
       "typ": "html",
       "name": "competitionline – Wettbewerbe",
-      "enabled": true,
-      "urls": ["https://www.competitionline.com/de/wettbewerbe"]
+      "enabled": false,
+      "urls": [
+        "https://www.competitionline.com/de/wettbewerbe"
+      ],
+      "hinweis": "Nicht verifiziert – erst per 'npm run check' testen, dann enabled=true."
     },
     {
       "id": "wettbewerbe-aktuell",
       "typ": "html",
       "name": "Wettbewerbe aktuell",
-      "enabled": true,
-      "urls": ["https://www.wettbewerbe-aktuell.de/"]
+      "enabled": false,
+      "urls": [
+        "https://www.wettbewerbe-aktuell.de/"
+      ],
+      "hinweis": "Nicht verifiziert – erst per 'npm run check' testen, dann enabled=true."
     },
     {
       "id": "bund-kunst-am-bau",
       "typ": "html",
       "name": "Bund – Kunst am Bau",
-      "enabled": true,
-      "urls": ["https://www.bbr.bund.de/BBR/DE/Bauprojekte/KunstamBau/kunstambau_node.html"]
+      "enabled": false,
+      "urls": [
+        "https://www.bbr.bund.de/BBR/DE/Bauprojekte/KunstamBau/kunstambau_node.html"
+      ],
+      "hinweis": "Nicht verifiziert – erst per 'npm run check' testen, dann enabled=true."
     },
     {
       "id": "evergabe-online",

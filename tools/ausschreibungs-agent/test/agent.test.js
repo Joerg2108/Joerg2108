@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bewerte, istRelevant } from '../src/lib/score.js';
+import { bewerte, istRelevant, istAbgelaufen } from '../src/lib/score.js';
 import { parseTed } from '../src/sources/ted.js';
 import { parseFeed } from '../src/sources/rss.js';
 import { parseLinks } from '../src/sources/html.js';
@@ -45,4 +45,20 @@ test('Hilfsfunktionen', () => {
   assert.ok(!enthaelt('rommuralien', 'mural'));
   assert.ok(enthaelt('edelstahlskulpturen', 'skulptur'));
   assert.equal(findeFrist('Angebotsfrist: 05.03.2027, 12 Uhr'), '2027-03-05');
+});
+
+test('Schrottkunst-Figuren (wie das ARCOS-Exposé) werden erkannt', () => {
+  const a = bewerte({ quelle: 'x', titel: 'Schrottkunstfiguren als Wahrzeichen für Fachmarktzentrum gesucht', beschreibung: 'Figur aus Altmetall in Rostoptik, Aufstellung und Pflege', url: 'u' }, profil);
+  assert.ok(istRelevant(a, profil), `Score ${a.score}`);
+  const k = bewerte({ quelle: 'x', titel: 'Konfiguration der Software-Umgebung', url: 'u2' }, profil);
+  assert.ok(!istRelevant(k, profil), 'Konfiguration darf nicht als Figur zählen');
+});
+
+test('Abgelaufene Fristen werden aussortiert (Freiberg-Fall 2022)', () => {
+  const alt = bewerte({ quelle: 'x', titel: 'Skulpturenpfad Silberstadtweg Wettbewerb', beschreibung: 'Bewerbungsfrist 15.05.2022', url: 'u' }, profil);
+  assert.ok(istRelevant(alt, profil));
+  assert.equal(alt.frist, '2022-05-15');
+  assert.ok(istAbgelaufen(alt, '2026-12-01'));
+  assert.ok(!istAbgelaufen({ frist: '2027-03-31' }, '2026-12-01'));
+  assert.ok(!istAbgelaufen({ frist: null }, '2026-12-01'));
 });

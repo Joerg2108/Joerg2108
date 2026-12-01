@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { HOLER } from './sources/index.js';
-import { bewerte, istRelevant } from './lib/score.js';
+import { bewerte, istRelevant, istAbgelaufen } from './lib/score.js';
 import { Store } from './lib/store.js';
 import { kiPruefung } from './lib/llm.js';
 import { alsMarkdown, alsHtml } from './lib/report.js';
@@ -27,7 +27,7 @@ for (const q of quellen.filter((x) => x.enabled)) {
   try {
     const roh = await HOLER[q.typ](q, { tageZurueck: profil.maxAgeDays });
     const bewertet = roh.map((i) => bewerte(i, profil));
-    const relevant = bewertet.filter((b) => istRelevant(b, profil));
+    const relevant = bewertet.filter((b) => istRelevant(b, profil) && !istAbgelaufen(b, datum));
     geprueft += roh.length;
     status.push({ q: q.name, ok: true, roh: roh.length, relevant: relevant.length });
     for (const r of relevant) if (store.istNeu(r)) neu.push(r);

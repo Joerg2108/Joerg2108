@@ -56,3 +56,6 @@ export function bewerte(item, profil) {
 }
 
 export const istRelevant = (b, profil) => b.score >= profil.minScore;
+
+/** Abgelaufene Fristen aussortieren (z. B. alte PDF-Ausschreibungen von 2022, die noch verlinkt sind). */
+export const istAbgelaufen = (b, heute = new Date().toISOString().slice(0, 10)) => Boolean(b.frist && b.frist < heute);
