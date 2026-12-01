@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseCsv, bauePost, kurz } from '../src/akquise.js';
+
+const cfg = JSON.parse(readFileSync(new URL('../config/akquise.json', import.meta.url)));
+const leads = parseCsv(readFileSync(new URL('../akquise/leads.csv', import.meta.url), 'utf8'));
+
+test('CSV: Quotes, Semikolon im Feld und Zeilenumbruch', () => {
+  const r = parseCsv('a;b;c\n1;"x;y";"sag ""hi"""\n2;;z\n');
+  assert.deepEqual(r, [{ a: '1', b: 'x;y', c: 'sag "hi"' }, { a: '2', b: '', c: 'z' }]);
+});
+
+test('Lead-Liste: vollständig, eindeutige IDs, gültige Typen, Quelle belegt', () => {
+  assert.ok(leads.length >= 15);
+  assert.equal(new Set(leads.map((l) => l.id)).size, leads.length);
+  for (const l of leads) {
+    assert.ok(['center', 'wohnung', 'kommune'].includes(l.typ), `Typ ${l.typ} bei #${l.id}`);
+    assert.match(l.quelle_url, /^https?:\/\//, `Quelle fehlt bei #${l.id}`);
+    assert.ok(l.betreiber && l.zielfunktion, `Betreiber/Zielfunktion fehlt bei #${l.id}`);
+  }
+});
+
+test('Ohne Anschrift/Regionalbezug wird kein Brief erzeugt (Schutz vor Serienbrief-Blindflug)', () => {
+  const p = bauePost(leads[0], cfg);
+  assert.equal(p.ok, false);
+  assert.match(p.grund, /Anschrift/);
+  assert.match(p.grund, /Regionalbezug/);
+});
+
+test('Entwurfsmodus markiert Platzhalter; vollständiger Lead rendert ohne Platzhalter', () => {
+  const e = bauePost(leads[0], cfg, { entwurf: true });
+  assert.ok(e.ok && e.markiert);
+  assert.ok(e.absaetze.join(' ').includes('[Regionalbezug ergänzen]'));
+  const voll = bauePost({ ...leads[0], anschrift: 'Musterstr. 1, 01234 Dresden', regionalbezug: 'Eine Figur zur Geschichte des Stadtteils.' }, cfg);
+  assert.ok(voll.ok && !voll.markiert);
+  assert.ok(!voll.absaetze.join(' ').includes('['));
+  assert.ok(voll.absaetze.join(' ').includes('22.500'), 'Preisorientierung aus config');
+});
+
+test('Wohnungsgesellschaft nutzt eigene Vorlage', () => {
+  const w = leads.find((l) => l.typ === 'wohnung');
+  const p = bauePost({ ...w, anschrift: 'x, 04109 Leipzig', regionalbezug: 'Wandbild am Giebel.' }, cfg);
+  assert.match(p.absaetze[0], /Quartier/);
+});
+
+test('Briefe enthalten keine unbelegten Behauptungen über bestellte Aufträge', () => {
+  for (const typ of ['center', 'wohnung', 'kommune']) {
+    const p = bauePost({ typ, objekt: 'Testobjekt', ort: 'Ort', betreiber: 'B', zielfunktion: 'Z', anschrift: 'A, 1', regionalbezug: 'Idee.' }, cfg);
+    assert.ok(!/bestellt|beauftragt haben mir|zuletzt/i.test(p.absaetze.join(' ')), `Typ ${typ}`);
+  }
+});
+
+test('Kurzname kürzt Objektbeschreibungen', () => {
+  assert.equal(kurz('Seidnitz Center (Fachmarktzentrum, ca. 34.000 m²)'), 'Seidnitz Center');
+  assert.equal(kurz('Baugenossenschaft Leipzig (BGL): KunstWANDerung Grünau'), 'Baugenossenschaft Leipzig');
+  assert.equal(kurz('Riesapark'), 'Riesapark');
+});

@@ -19,6 +19,10 @@ npm run neu -- projekte/musterkunde.json
 Ergebnis: `out/Expose_<Kunde>_<Datum>.pdf` (+ `.html`). Fehlende Bilder erscheinen als gestrichelte Platzhalter, der Befehl listet sie auf.
 **Ohne Playwright:** die `.html` im Browser öffnen → Drucken → „Als PDF speichern“ (Hintergrundgrafiken an).
 
+## Direktakquise (Briefe)
+
+`akquise/` enthält eine geprüfte Lead-Liste (Center, Fachmarktzentren, Wohnungsgesellschaften in SN/TH) und einen Brief-Generator: `npm run briefe`. Anleitung und Rechtsrahmen: [akquise/README.md](akquise/README.md).
+
 ## Was automatisch passiert
 
 - **Netto/Brutto/MwSt.** aus dem Brutto-Preis je Position, mit gemischten Steuersätzen (7 % Kunstlieferung, 19 % für Dienstleistungen wie Wartung). Die Summen sind so gerechnet wie im ARCOS-Angebot (45.000 € brutto → 42.056,07 netto + 2.943,93 MwSt.), per Test abgesichert.

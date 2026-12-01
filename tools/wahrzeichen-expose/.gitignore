@@ -5,3 +5,5 @@ projekte/*
 !projekte/.gitkeep
 bilder/*
 !bilder/.gitkeep
+# lokale Lead-Liste mit Ansprechpartnern/Anschriften
+akquise/leads.local.csv
