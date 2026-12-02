@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseCsv, bauePost, kurz } from '../src/akquise.js';
+import { parseCsv, bauePost, kurz, filtere } from '../src/akquise.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/akquise.json', import.meta.url)));
 const leads = parseCsv(readFileSync(new URL('../akquise/leads.csv', import.meta.url), 'utf8'));
@@ -12,7 +12,7 @@ test('CSV: Quotes, Semikolon im Feld und Zeilenumbruch', () => {
 });
 
 test('Lead-Liste: vollständig, eindeutige IDs, gültige Typen, Quelle belegt', () => {
-  assert.ok(leads.length >= 15);
+  assert.ok(leads.length >= 100, `nur ${leads.length} Leads`);
   assert.equal(new Set(leads.map((l) => l.id)).size, leads.length);
   for (const l of leads) {
     assert.ok(['center', 'wohnung', 'kommune'].includes(l.typ), `Typ ${l.typ} bei #${l.id}`);
@@ -55,4 +55,23 @@ test('Kurzname kürzt Objektbeschreibungen', () => {
   assert.equal(kurz('Seidnitz Center (Fachmarktzentrum, ca. 34.000 m²)'), 'Seidnitz Center');
   assert.equal(kurz('Baugenossenschaft Leipzig (BGL): KunstWANDerung Grünau'), 'Baugenossenschaft Leipzig');
   assert.equal(kurz('Riesapark'), 'Riesapark');
+});
+
+test('Bundesweite Liste: Prioritäten gültig, jede Gruppe mit Quelle, keine doppelten Objekte je Ort', () => {
+  for (const l of leads) assert.ok(['1', '2', '3'].includes(l.prio), `Prio bei #${l.id}`);
+  const schluessel = leads.map((l) => `${l.objekt}|${l.ort}`);
+  assert.equal(new Set(schluessel).size, schluessel.length, 'Duplikate');
+  const bl = new Set(leads.flatMap((l) => l.land.split('/')));
+  for (const k of ['SN', 'TH', 'BY', 'NW', 'BW', 'BE', 'BB', 'MV', 'NI', 'RP', 'SH', 'ST', 'HE', 'SL', 'HB']) assert.ok(bl.has(k), `Bundesland ${k} fehlt`);
+});
+
+test('Filter nach Bundesland, Gruppe, Priorität, Maximum und Sortierung', () => {
+  const sn = filtere(leads, ['--land=SN']);
+  assert.ok(sn.length > 5 && sn.every((l) => l.land.split('/').includes('SN')));
+  assert.ok(sn.every((l, i) => i === 0 || Number(sn[i - 1].prio) <= Number(l.prio)), 'nach Prio sortiert');
+  const mec = filtere(leads, ['--gruppe=MEC']);
+  assert.ok(mec.length > 50 && mec.every((l) => l.gruppe === 'MEC'));
+  assert.equal(filtere(leads, ['--prio=1', '--max=3']).length, 3);
+  assert.ok(filtere(leads, ['--land=SN,TH']).length > sn.length - 1);
+  assert.equal(filtere(leads, ['--land=XX']).length, 0);
 });

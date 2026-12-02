@@ -78,16 +78,42 @@ function briefHtml(post, absender, cfg, datum) {
     <footer><span>${esc(absender.rueckzeile)}</span><span>USt-IdNr. ${esc(absender.ustid)}</span></footer></section>`;
 }
 
+/** Filter: --land=SN,TH  --gruppe=MEC  --prio=1  --max=10. Ergebnis nach Priorität, dann ID sortiert. */
+export function filtere(leads, argv) {
+  const opt = (n) => argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
+  const lander = opt('land')?.toUpperCase().split(',');
+  const gruppen = opt('gruppe')?.toLowerCase().split(',');
+  const prio = opt('prio');
+  const max = Number(opt('max')) || Infinity;
+  return leads
+    .filter((l) => !lander || lander.some((x) => l.land.toUpperCase().split('/').includes(x)))
+    .filter((l) => !gruppen || gruppen.includes((l.gruppe || '').toLowerCase()))
+    .filter((l) => !prio || l.prio === prio)
+    .sort((a, b) => Number(a.prio) - Number(b.prio) || Number(a.id) - Number(b.id))
+    .slice(0, max);
+}
+
+export function uebersicht(leads) {
+  const zaehle = (f) => Object.entries(leads.reduce((m, l) => ((m[f(l) || '–'] = (m[f(l) || '–'] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${v}`).join('  ·  ');
+  console.log(`\n${leads.length} Leads`);
+  console.log(`Bundesland: ${zaehle((l) => l.land)}`);
+  console.log(`Priorität:  ${zaehle((l) => `Prio ${l.prio}`)}`);
+  console.log(`Gruppe:     ${zaehle((l) => l.gruppe)}`);
+  console.log(`Status:     ${zaehle((l) => l.status)}\n`);
+}
+
 export async function main(argv) {
   const entwurf = argv.includes('--entwurf');
   const alle = argv.includes('--alle');
   const lokal = join(ROOT, 'akquise/leads.local.csv');
   const quelle = argv.find((a) => a.endsWith('.csv')) || (existsSync(lokal) ? lokal : join(ROOT, 'akquise/leads.csv'));
-  const leads = parseCsv(readFileSync(quelle, 'utf8'));
+  const gesamt = parseCsv(readFileSync(quelle, 'utf8'));
+  if (argv.includes('--uebersicht')) { uebersicht(gesamt); return; }
+  const leads = filtere(gesamt, argv);
   const cfg = JSON.parse(readFileSync(join(ROOT, 'config/akquise.json'), 'utf8'));
   const absender = JSON.parse(readFileSync(join(ROOT, 'config/absender.json'), 'utf8'));
   const datum = new Date().toISOString().slice(0, 10).split('-').reverse().join('.');
-  console.log(`Leads: ${leads.length} aus ${quelle}`);
+  console.log(`Leads: ${leads.length} von ${gesamt.length} (Filter) aus ${quelle}`);
 
   const sektionen = [], uebersprungen = [];
   for (const lead of leads) {

@@ -36,6 +36,9 @@ Heißt: **Zwei Standbeine.** Der Agent deckt Standbein 1 ab (Portale), die Liste
 
 ## Standbein 2 – Direktakquise (Agent kann das nicht lesen, ihr müsst aktiv werden)
 
+> **Bundesweite Lead-Liste mit 115 Einträgen:** `tools/wahrzeichen-expose/akquise/leads.csv` (Anleitung: `akquise/README.md`). Fachmarktzentren (MEC, Deutsche Konsum, Hahn), Wohnungsunternehmen mit Kunst-Interesse und Gartenschauen.
+
+
 Der Auftrag „Fachmarktzentrum-Figuren" zeigt das Muster: **Auftraggeber sind Betreiber von Orten, die ein Wahrzeichen wollen.**
 
 | Zielgruppe | Warum sie kaufen | Beispiel-Ansprache |

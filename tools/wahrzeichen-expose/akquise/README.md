@@ -1,6 +1,28 @@
 # Direktakquise: Fachmarktzentren, Center, Wohnungsgesellschaften
 
-Stand: 01.12.2026. `leads.csv` enthält **16 Leads in Sachsen/Thüringen**, jeder mit Quelle. Ansprechpartner stehen nur als **Funktion** drin (z. B. „Centermanagement“), keine Privatpersonen.
+Stand: 02.12.2026. `leads.csv` enthält **115 Leads bundesweit**, jeder mit Quelle. Ansprechpartner stehen nur als **Funktion** drin (z. B. „Centermanagement“), keine Privatpersonen. Die Datei öffnet sich direkt in Excel (UTF-8, Semikolon).
+
+## Woher die Leads kommen
+
+| Gruppe | Anzahl | Quelle | Hinweis |
+|---|---|---|---|
+| **MEC** | 66 | [mec-cm.com](https://mec-cm.com/handelsimmobilien-overview/) (Portfolioseite, Stand 27.08.2026) | 63 Einzelstandorte plus Zentrale. **Ein zentraler Brief** kann mehrere Standorte öffnen. |
+| **DKR** (Deutsche Konsum) | 24 | Objektliste Excel vom 30.06.2026: 140 Objekte, davon SN 28, ST 25, BB 19, MV 15 | Darin **Grimma, ca. 20 km von Borna**. Vorsicht: iz.de berichtete, die DKR müsse Immobilien verkaufen, die Investitionsbereitschaft ist fraglich. |
+| Hahn, Habona, Union Investment | 3 | Firmenwebsites | Hahn (Retail-Park-Spezialist) hat Prio 1. |
+| Jagdfeld | 2 | deal-magazin 19.11.2026 | Neuer Centermanager von **Riesapark und PEP Torgau**: Neustart-Zeitpunkt. |
+| Wohnungswirtschaft | 6 | je eigene Quelle | BGL Leipzig, BBWBG, WG Fürth (haben eigene Kunst-am-Bau-Seiten), HOWOGE, Deutsche Wohnen, LWB. |
+| Gartenschauen | 3 | buga29.de u. a. | BUGA 2029, LGS Günzburg 2029, LGS Neustadt 2027. |
+| Einzelcenter (CMC u. a.) | Rest | Wikipedia-Liste, Center-Websites | Betreiber teils nur laut Wikipedia: im Impressum prüfen. |
+
+**Auswahl und Filter:**
+
+```bash
+npm run leads                                      # Übersicht nach Bundesland, Prio, Gruppe
+node src/akquise.js --land=SN,TH --prio=1 --entwurf   # nur Sachsen/Thüringen, Prio 1
+node src/akquise.js --gruppe=MEC --max=5 --entwurf    # die ersten 5 MEC-Leads
+```
+
+Die Liste ist nach Priorität sortiert, dann nach ID.
 
 ## Ablauf (je Lead ca. 15 Minuten)
 
@@ -17,11 +39,15 @@ Der Generator **verweigert Briefe ohne Anschrift und Regionalbezug**, damit kein
 
 | Prio | Warum |
 |---|---|
-| **1** | Fachmarktzentren und regionale Betreiber (Seidnitz Center, Sachsenpark, MEC-Portfolio, NeißePark, Riesapark, Thüringen Park). Das ist das ARCOS-Profil, kurze Entscheidungswege. **BGL Leipzig** hat nachweislich 2026 Fassadenkunst in Grünau beauftragt und ist damit der heißeste Lead. |
+| **1** | Fachmarktzentren und Spezialisten: Hahn Gruppe, MEC-Zentrale und MEC-„Fachmarktzentren“, Jagdfeld (Riesapark, PEP Torgau), Thüringen Park, NeißePark. Dazu Wohnungsunternehmen mit eigener Kunst-am-Bau-Seite (**BGL Leipzig**, BBWBG, WG Fürth). Das ist das ARCOS-Profil bzw. nachweislicher Kunst-Käufer. |
 | **2** | Große Malls mit Betreiber wie CMC, ECE, URW. Marketing oft zentral, längerer Weg. LWB ist kommunal und kann Vergabeprozesse haben (zusätzlich im Ausschreibungs-Agenten beobachten). |
 | **3** | ECE-Zentrale: erst nach ersten Referenzen aus Prio 1. |
 
-**Nicht verifiziert (vor dem Brief selbst prüfen):** GERA Arcaden (Webseite beim Test nicht erreichbar), GIEAG/Gera Bieblach (Projekt auf der Startseite nicht bestätigt), Sachsenpark-Betreiber und NeißePark/Vita-Center-Betreiber (nur laut Wikipedia-Liste). Betreiber und Anschrift **immer im Impressum der Center-Webseite** gegenprüfen.
+**Gartenschau-Hinweis:** Die Landesgartenschau Rottweil 2028 sucht mit dem „skulpTOURhang“ mindestens zwölf Skulpturen (Bewerbung bis 31.05.2027), laut Presse **ohne Honorar**. Das ist eine Ausschreibung und kein Lead. Lohnt nur als Sichtbarkeit.
+
+**Nicht verifiziert (vor dem Brief selbst prüfen):** Bei zwei MEC-Standorten (Linden/Kuhn-Center, Frankenberg/Frankenberger Tor) ist das Bundesland unsicher (`?`).
+
+**Weitere nicht verifizierte Punkte:** GERA Arcaden (Webseite beim Test nicht erreichbar), GIEAG/Gera Bieblach (Projekt auf der Startseite nicht bestätigt), Sachsenpark-Betreiber und NeißePark/Vita-Center-Betreiber (nur laut Wikipedia-Liste). Betreiber und Anschrift **immer im Impressum der Center-Webseite** gegenprüfen.
 
 ## Recht: bitte lesen
 

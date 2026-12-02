@@ -248,6 +248,17 @@
         "https://igbildendekunst.at/alles-weitere/ausschreibungen/"
       ],
       "hinweis": "Ausführliche Infos nur für Mitglieder; ggf. Mitglied werden."
+    },
+    {
+      "id": "landesgartenschau-kalender",
+      "typ": "html",
+      "name": "Landesgartenschauen 2027–2029 (Kalender)",
+      "enabled": false,
+      "land": "DE",
+      "urls": [
+        "https://www.landesgartenshow.de/de/kalender/"
+      ],
+      "hinweis": "Nur Suchtreffer gesehen, Lesbarkeit nicht geprüft. Gartenschau-Kunstprojekte sind oft unbezahlt (z. B. skulpTOURhang Rottweil 2028: laut Presse ohne Honorar). Immer Honorar prüfen."
     }
   ]
 }
