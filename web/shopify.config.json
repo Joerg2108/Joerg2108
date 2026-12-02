@@ -1,0 +1,8 @@
+{
+  "_hinweis": "Shopify-Anbindung (scripts/shopify-sync.mjs). domain = myshopify-Adresse, z. B. fischer-art.myshopify.com. Leer = Anbindung aus. Der Storefront-Token steht NICHT hier, sondern in .env.local als SHOPIFY_STOREFRONT_TOKEN.",
+  "domain": "",
+  "apiVersion": "2026-07",
+  "collection": "",
+  "nextHandle": "",
+  "maxProducts": 12
+}

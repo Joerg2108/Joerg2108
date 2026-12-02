@@ -43,3 +43,12 @@ Sind nach 1–2 Wochen keine echten Verstöße drin: `npm run package:apache -- 
 In `web/lib/content/de.ts` steht `shopLive: false`. Erst auf `true` setzen, wenn fischer-art-shop.de fertig ist
 (korrekte Kontaktdaten statt Platzhalter, Impressum, AGB, Widerrufsbelehrung, Datenschutz). Dann erscheinen Footer-Link,
 Shop-Buttons, der Hinweis auf der Kauf-Seite und Abschnitt 9 der Datenschutzerklärung automatisch wieder.
+
+## Shopify-Produkte
+
+1. In `shopify.config.json` die Shop-Adresse eintragen (`domain`, z. B. `fischer-art.myshopify.com`), optional `collection`
+   (nur diese Kollektion zeigen) und `nextHandle` (Handle des Kalenders 2027 – dann führt die Vorankündigung direkt zum Produkt).
+2. Den Storefront-Token in `.env.local` eintragen: `SHOPIFY_STOREFRONT_TOKEN=…` (Datei wird nicht ins Git übernommen).
+3. `npm run build && npm run package:apache` – der Build holt Produkte, Preise und Bilder, dann hochladen.
+
+Preise und Verfügbarkeit stehen auf der Website im Stand des letzten Builds. Nach Preisänderungen im Shop neu bauen und hochladen.

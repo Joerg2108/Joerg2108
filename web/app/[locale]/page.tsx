@@ -10,6 +10,7 @@ import { ContactSection } from "@/components/contact-section"
 import { preload } from "react-dom"
 import { isPast } from "@/lib/events"
 import { inquiryHref } from "@/lib/inquiry"
+import { formatPrice, nextProduct, shopifyProducts } from "@/lib/shopify"
 import { CinemaVideo } from "@/components/cinema-video"
 import { HeroScene } from "@/components/hero-scene"
 import { HorizontalWorks } from "@/components/horizontal-works"
@@ -333,9 +334,16 @@ export default async function Home({ params }: LocaleParams) {
                 <span className="inline-block rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-text">{shop.next.badge}</span>
                 <h3 className="mt-4 font-display text-4xl italic leading-tight sm:text-5xl">{shop.next.title}</h3>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{shop.next.text}</p>
-                <p className="text-metal mt-6 font-display text-2xl">{shop.next.release}</p>
+                <p className="text-metal mt-6 font-display text-2xl">
+                  {nextProduct?.available ? formatPrice(nextProduct, localeNames[locale].dateLocale) : shop.next.release}
+                </p>
+                {nextProduct?.available ? <p className="mt-1 text-xs text-muted">{t.priceNote}</p> : null}
                 <div className="mt-8">
-                  {site.shopLive ? (
+                  {nextProduct ? (
+                    <ButtonLink href={nextProduct.url} external>
+                      {t.buyInShop}
+                    </ButtonLink>
+                  ) : site.shopLive ? (
                     <ButtonLink href={site.shopUrl} external>
                       {t.toShop}
                     </ButtonLink>
@@ -345,6 +353,44 @@ export default async function Home({ params }: LocaleParams) {
                 </div>
               </div>
             </article>
+          ) : null}
+          {shopifyProducts.filter((p) => p.handle !== nextProduct?.handle).length ? (
+            <ul className="mb-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {shopifyProducts
+                .filter((p) => p.handle !== nextProduct?.handle)
+                .map((p, i) => (
+                  <li key={p.handle} data-reveal style={{ ["--i" as string]: i % 4 }}>
+                    <article className="glass flex h-full flex-col overflow-hidden rounded-[var(--nc-radius-l)]">
+                      {p.image ? (
+                        <div className="relative aspect-square bg-surface">
+                          <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-contain p-4" />
+                        </div>
+                      ) : null}
+                      <div className="flex flex-1 flex-col p-6">
+                        <h3 className="font-display text-2xl italic leading-tight">{p.title}</h3>
+                        {p.description ? <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{p.description}</p> : <span className="flex-1" />}
+                        <p className="text-metal mt-5 font-display text-2xl">
+                          {p.priceFrom ? `${t.priceFrom} ` : ""}
+                          {formatPrice(p, localeNames[locale].dateLocale)}
+                        </p>
+                        <p className="mt-1 text-xs text-muted">{t.priceNote}</p>
+                        {p.available ? (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener"
+                            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-text px-5 text-sm font-semibold text-bg transition-colors hover:bg-white"
+                          >
+                            {t.buyInShop} ↗
+                          </a>
+                        ) : (
+                          <span className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 text-sm text-muted">{t.soldOut}</span>
+                        )}
+                      </div>
+                    </article>
+                  </li>
+                ))}
+            </ul>
           ) : null}
           <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {shop.items.map((item, i) => (

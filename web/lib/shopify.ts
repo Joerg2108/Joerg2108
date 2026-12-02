@@ -1,0 +1,24 @@
+// Produkte aus Shopify (erzeugt von scripts/shopify-sync.mjs beim Build) und Einstellungen.
+import products from "./shopify-products.json"
+import config from "../shopify.config.json"
+
+export type ShopifyProduct = {
+  handle: string
+  title: string
+  description: string
+  url: string
+  available: boolean
+  price: { amount: string; currencyCode: string }
+  priceFrom: boolean
+  image: { src: string; width: number; height: number; alt: string } | null
+}
+
+export const shopifyProducts = products as ShopifyProduct[]
+export const shopifyConfig = config as { domain: string; nextHandle: string }
+
+/** Produkt zum angekündigten Kalender (nextHandle in shopify.config.json) */
+export const nextProduct = shopifyConfig.nextHandle ? shopifyProducts.find((p) => p.handle === shopifyConfig.nextHandle) : undefined
+
+export function formatPrice(p: ShopifyProduct, locale: string) {
+  return new Intl.NumberFormat(locale, { style: "currency", currency: p.price.currencyCode }).format(Number(p.price.amount))
+}
