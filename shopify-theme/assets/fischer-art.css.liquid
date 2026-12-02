@@ -70,6 +70,37 @@
   --font-body-weight: 400;
 }
 
+/* Farben fest vorgeben – unabhängig davon, ob Shopify die Farbschemata aus settings_data lädt.
+   Gilt für alle Bereiche (Schema-Klassen, Verlaufsflächen, Body). Ausnahmen (Glut-Leiste, Karten) folgen weiter unten. */
+:root, body, .gradient, [class*="color-scheme"], [class^="color-"], [class*=" color-"] {
+  --color-background: 6,6,10 !important;
+  --gradient-background: #06060a !important;
+  --color-foreground: 244,241,234 !important;
+  --color-background-contrast: 131,131,138 !important;
+  --color-shadow: 0,0,0 !important;
+  --color-button: 244,241,234 !important;
+  --color-button-text: 6,6,10 !important;
+  --color-secondary-button: 6,6,10 !important;
+  --color-secondary-button-text: 244,241,234 !important;
+  --color-link: 242,198,109 !important;
+  --color-badge-foreground: 244,241,234 !important;
+  --color-badge-background: 6,6,10 !important;
+  --color-badge-border: 244,241,234 !important;
+  --payment-terms-background-color: #06060a !important;
+}
+body, .gradient, [class*="color-scheme"], .shopify-section .gradient {
+  background: #06060a !important;
+  color: rgba(244,241,234,.86) !important;
+}
+h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5, .title, .product__title, .card__heading, .card__heading a { color: #f4f1ea !important; }
+.product__description, .rte, .product__text, .price__container, .product-form__input label, .form__label, .quantity__input,
+.product__tax, .caption, .caption-large, .field__label, .shipping-policy, .product-popup-modal__opener { color: rgba(244,241,234,.86) !important; }
+.section-header .header-wrapper, .header { background: rgba(6,6,10,.85) !important; }
+.header__menu-item, .header__icon, .header__heading-link, .header__icon .svg-wrapper svg { color: #f4f1ea !important; }
+.menu-drawer, .menu-drawer__navigation, .cart-drawer .drawer__inner, .drawer__inner { background: #0b0b12 !important; color: #f4f1ea !important; }
+.quantity, .field__input, .select__select { color: #f4f1ea !important; }
+.footer, .footer .gradient { background: #0b0b12 !important; }
+
 body { font-family: var(--font-body-family); background: var(--fa-bg); color: var(--fa-text); font-feature-settings: "ss01","cv11"; text-rendering: optimizeLegibility; letter-spacing: .01em; }
 ::selection { background: var(--fa-primary); color: #fff; }
 *:focus-visible { outline: 2px solid var(--fa-lagune) !important; outline-offset: 3px; box-shadow: none !important; }
@@ -101,7 +132,8 @@ a:not(.button):not(.card__link):not(.full-unstyled-link):not(.header__heading-li
 .header__menu-item:hover, .header__active-menu-item { color: var(--fa-text); text-decoration-color: var(--fa-primary); }
 
 /* Ankündigungsleiste in Glut */
-.announcement-bar-section .announcement-bar, .utility-bar { background: var(--fa-primary); color: #fff; }
+.announcement-bar-section .announcement-bar, .utility-bar, .announcement-bar-section .gradient, .utility-bar.gradient { background: var(--fa-primary) !important; color: #fff !important; }
+.announcement-bar__message, .announcement-bar__link, .announcement-bar .icon { color: #fff !important; }
 .announcement-bar__link { color: #fff !important; }
 
 /* Buttons: Pillen, Hover mit Aurora-Verlauf und Glühen */
