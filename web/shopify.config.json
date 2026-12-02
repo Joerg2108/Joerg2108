@@ -4,5 +4,6 @@
   "apiVersion": "2026-07",
   "collection": "",
   "nextHandle": "",
-  "maxProducts": 12
+  "maxProducts": 12,
+  "currency": "EUR"
 }

@@ -6,6 +6,13 @@
 // Ohne domain passiert nichts. Bei Fehlern bleibt der letzte Stand erhalten, der Build läuft weiter.
 import fs from "node:fs"
 import path from "node:path"
+import { spawnSync } from "node:child_process"
+
+// Hinter einem HTTPS-Proxy (z. B. Cloud-Umgebung) braucht Node dafür NODE_USE_ENV_PROXY=1 – dann einmal neu starten.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1", NODE_NO_WARNINGS: "1" } })
+  process.exit(r.status ?? 0)
+}
 
 const cfg = JSON.parse(fs.readFileSync("shopify.config.json", "utf8"))
 const OUT_JSON = "lib/shopify-products.json"
@@ -35,31 +42,30 @@ const query = cfg.collection
   ? `{ collection(handle: ${JSON.stringify(cfg.collection)}) { products(first: ${cfg.maxProducts || 12}) { nodes { ${productFields} } } } }`
   : `{ products(first: ${cfg.maxProducts || 12}, sortKey: UPDATED_AT, reverse: true) { nodes { ${productFields} } } }`
 
-try {
+async function saveImage(handle, url, width, height, alt) {
+  if (!url) return null
+  const file = `${handle.replace(/[^a-z0-9-]/gi, "-")}.${(url.split("?")[0].split(".").pop() || "jpg").toLowerCase()}`
+  const img = await fetch(url.startsWith("//") ? `https:${url}` : url)
+  if (!img.ok) return null
+  fs.mkdirSync(IMG_DIR, { recursive: true })
+  fs.writeFileSync(path.join(IMG_DIR, file), Buffer.from(await img.arrayBuffer()))
+  return { src: `/images/shop/shopify/${file}`, width: width || 1200, height: height || 1200, alt: alt || "" }
+}
+
+// Weg 1: Storefront API (mit Token)
+async function viaStorefrontApi() {
   const res = await fetch(`https://${cfg.domain}/api/${cfg.apiVersion}/graphql.json`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": envToken() },
     body: JSON.stringify({ query }),
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (!res.ok) throw new Error(`Storefront API HTTP ${res.status}`)
   const json = await res.json()
   if (json.errors) throw new Error(JSON.stringify(json.errors).slice(0, 300))
   const nodes = (cfg.collection ? json.data.collection?.products.nodes : json.data.products.nodes) ?? []
-
-  fs.mkdirSync(IMG_DIR, { recursive: true })
-  const products = []
+  const out = []
   for (const p of nodes) {
-    let image = null
-    if (p.featuredImage?.url) {
-      const file = `${p.handle.replace(/[^a-z0-9-]/gi, "-")}.${(p.featuredImage.url.split("?")[0].split(".").pop() || "jpg").toLowerCase()}`
-      const target = path.join(IMG_DIR, file)
-      const img = await fetch(p.featuredImage.url)
-      if (img.ok) {
-        fs.writeFileSync(target, Buffer.from(await img.arrayBuffer()))
-        image = { src: `/images/shop/shopify/${file}`, width: p.featuredImage.width, height: p.featuredImage.height, alt: p.featuredImage.altText || p.title }
-      }
-    }
-    products.push({
+    out.push({
       handle: p.handle,
       title: p.title,
       description: (p.description || "").slice(0, 280),
@@ -67,11 +73,49 @@ try {
       available: p.availableForSale,
       price: p.priceRange.minVariantPrice,
       priceFrom: p.priceRange.minVariantPrice.amount !== p.priceRange.maxVariantPrice.amount,
-      image,
+      image: await saveImage(p.handle, p.featuredImage?.url, p.featuredImage?.width, p.featuredImage?.height, p.featuredImage?.altText || p.title),
     })
   }
-  fs.writeFileSync(OUT_JSON, JSON.stringify(products, null, 2) + "\n")
-  console.log(`Shopify: ${products.length} Produkte von ${cfg.domain} übernommen.`)
-} catch (e) {
-  console.warn(`Shopify: Abruf fehlgeschlagen (${e.message}) – letzter Stand bleibt erhalten.`)
+  return out
 }
+
+// Weg 2: öffentliche Produktliste /products.json – ohne Token, funktioniert, sobald der Shop nicht mehr passwortgeschützt ist
+async function viaPublicJson() {
+  const base = cfg.collection ? `https://${cfg.domain}/collections/${cfg.collection}` : `https://${cfg.domain}`
+  const res = await fetch(`${base}/products.json?limit=${cfg.maxProducts || 12}`, { redirect: "manual" })
+  if ((res.status >= 300 && res.status < 400) || res.status === 401)
+    throw new Error("Shop ist noch passwortgeschützt – Produkte erscheinen, sobald der Shop live ist")
+  if (!res.ok) throw new Error(`products.json HTTP ${res.status}`)
+  const { products = [] } = await res.json()
+  const strip = (h) => (h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
+  const out = []
+  for (const p of products) {
+    const prices = p.variants.map((v) => Number(v.price))
+    const min = Math.min(...prices)
+    const img = p.images?.[0]
+    out.push({
+      handle: p.handle,
+      title: p.title,
+      description: strip(p.body_html).slice(0, 280),
+      url: `https://${cfg.domain}/products/${p.handle}`,
+      available: p.variants.some((v) => v.available),
+      price: { amount: min.toFixed(2), currencyCode: cfg.currency || "EUR" },
+      priceFrom: Math.max(...prices) !== min,
+      image: await saveImage(p.handle, img?.src, img?.width, img?.height, img?.alt || p.title),
+    })
+  }
+  return out
+}
+
+let products = null
+for (const [name, fn] of [["Storefront API", viaStorefrontApi], ["products.json", viaPublicJson]]) {
+  try {
+    products = await fn()
+    console.log(`Shopify: ${products.length} Produkte von ${cfg.domain} über ${name} übernommen.`)
+    break
+  } catch (e) {
+    console.warn(`Shopify (${name}): ${e.message}`)
+  }
+}
+if (products) fs.writeFileSync(OUT_JSON, JSON.stringify(products, null, 2) + "\n")
+else console.warn("Shopify: kein Abruf möglich – letzter Stand bleibt erhalten, der Build läuft weiter.")
