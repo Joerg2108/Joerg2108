@@ -118,6 +118,57 @@
       }
       {% endfor %}
 
+      {%- comment -%}
+        Fischer-Art: Rückfall-Farbschemata, falls Shopify keine Farbschemata aus settings_data liefert
+        (dann wäre die Seite sonst weiß mit heller Schrift). Sobald Schemata vorhanden sind, greift nur Shopifys Version.
+      {%- endcomment -%}
+      {%- if settings.color_schemes == blank or settings.color_schemes.size == 0 -%}
+      :root, .color-scheme-1 {
+        --color-background: 6,6,10; --gradient-background: #06060A; --color-foreground: 244,241,234;
+        --color-background-contrast: 131,131,138; --color-shadow: 0,0,0;
+        --color-button: 244,241,234; --color-button-text: 6,6,10; --color-secondary-button: 6,6,10;
+        --color-secondary-button-text: 244,241,234; --color-link: 244,241,234;
+        --color-badge-foreground: 244,241,234; --color-badge-background: 6,6,10; --color-badge-border: 244,241,234;
+        --payment-terms-background-color: #06060A;
+      }
+      .color-scheme-2 {
+        --color-background: 17,18,26; --gradient-background: #11121A; --color-foreground: 244,241,234;
+        --color-background-contrast: 140,141,153; --color-shadow: 0,0,0;
+        --color-button: 244,241,234; --color-button-text: 6,6,10; --color-secondary-button: 17,18,26;
+        --color-secondary-button-text: 244,241,234; --color-link: 244,241,234;
+        --color-badge-foreground: 244,241,234; --color-badge-background: 17,18,26; --color-badge-border: 244,241,234;
+        --payment-terms-background-color: #11121A;
+      }
+      .color-scheme-3 {
+        --color-background: 255,91,58; --gradient-background: #FF5B3A; --color-foreground: 255,255,255;
+        --color-background-contrast: 196,34,0; --color-shadow: 0,0,0;
+        --color-button: 255,255,255; --color-button-text: 255,91,58; --color-secondary-button: 255,91,58;
+        --color-secondary-button-text: 255,255,255; --color-link: 255,255,255;
+        --color-badge-foreground: 255,255,255; --color-badge-background: 255,91,58; --color-badge-border: 255,255,255;
+        --payment-terms-background-color: #FF5B3A;
+      }
+      .color-scheme-4 {
+        --color-background: 11,11,18; --gradient-background: #0B0B12; --color-foreground: 244,241,234;
+        --color-background-contrast: 134,134,156; --color-shadow: 0,0,0;
+        --color-button: 242,198,109; --color-button-text: 6,6,10; --color-secondary-button: 11,11,18;
+        --color-secondary-button-text: 242,198,109; --color-link: 242,198,109;
+        --color-badge-foreground: 244,241,234; --color-badge-background: 11,11,18; --color-badge-border: 244,241,234;
+        --payment-terms-background-color: #0B0B12;
+      }
+      .color-scheme-5 {
+        --color-background: 6,6,10; --gradient-background: #06060A; --color-foreground: 244,241,234;
+        --color-background-contrast: 131,131,138; --color-shadow: 0,0,0;
+        --color-button: 255,91,58; --color-button-text: 255,255,255; --color-secondary-button: 6,6,10;
+        --color-secondary-button-text: 244,241,234; --color-link: 244,241,234;
+        --color-badge-foreground: 244,241,234; --color-badge-background: 6,6,10; --color-badge-border: 244,241,234;
+        --payment-terms-background-color: #06060A;
+      }
+      body, .color-scheme-1, .color-scheme-2, .color-scheme-3, .color-scheme-4, .color-scheme-5 {
+        color: rgba(var(--color-foreground), 0.75);
+        background-color: rgb(var(--color-background));
+      }
+      {%- endif -%}
+
       {{ scheme_classes | prepend: 'body' }} {
         color: rgba(var(--color-foreground), 0.75);
         background-color: rgb(var(--color-background));
