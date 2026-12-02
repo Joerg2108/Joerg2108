@@ -1,0 +1,157 @@
+/*
+ Fischer-Art – Design der Website www.fischer-art.de für den Shopify-Shop.
+ Basis: Dawn von Shopify.
+
+ Copyright (c) 2021-present Shopify Inc.
+ 
+ Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, sell and/or create derivative works of the Software or any part thereof, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ 
+ The rights granted above may only be exercised to develop themes that integrate or interoperate with Shopify software or services, and, if applicable, to distribute, offer for sale or otherwise make available any such themes via the Shopify Theme Store.   All other uses of the Software are strictly prohibited.
+ 
+ The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ 
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+
+@font-face {
+  font-family: "FA Bodoni";
+  src: url("{{ 'fa-bodoni-moda-latin-wght-normal.woff2' | asset_url }}") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "FA Bodoni";
+  src: url("{{ 'fa-bodoni-moda-latin-ext-wght-normal.woff2' | asset_url }}") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "FA Bodoni";
+  src: url("{{ 'fa-bodoni-moda-latin-wght-italic.woff2' | asset_url }}") format("woff2");
+  font-weight: 100 900; font-style: italic; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "FA Bodoni";
+  src: url("{{ 'fa-bodoni-moda-latin-ext-wght-italic.woff2' | asset_url }}") format("woff2");
+  font-weight: 100 900; font-style: italic; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "FA Inter";
+  src: url("{{ 'fa-inter-latin-wght-normal.woff2' | asset_url }}") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "FA Inter";
+  src: url("{{ 'fa-inter-latin-ext-wght-normal.woff2' | asset_url }}") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "FA Mono";
+  src: url("{{ 'fa-jetbrains-mono-latin-wght-normal.woff2' | asset_url }}") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --fa-bg: #06060a; --fa-bg-2: #0b0b12; --fa-surface: #11121a;
+  --fa-text: #f4f1ea; --fa-muted: #a9a5af; --fa-line: rgba(255,255,255,.1);
+  --fa-primary: #ff5b3a; --fa-iris: #8b7bff; --fa-lagune: #3ee6c8; --fa-gold: #f2c66d;
+  --fa-aurora: linear-gradient(115deg, #ff5b3a 0%, #ff3f8e 32%, #8b7bff 66%, #3ee6c8 100%);
+  --fa-metal: linear-gradient(135deg, #fff1cf 0%, #c99a4a 38%, #fff4d6 52%, #8f6b2c 78%, #e8c27a 100%);
+  --fa-shadow: 0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06);
+  --fa-ease: cubic-bezier(.16,1,.3,1);
+  --font-heading-family: "FA Bodoni", Georgia, serif;
+  --font-heading-weight: 500;
+  --font-body-family: "FA Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body-weight: 400;
+}
+
+body { font-family: var(--font-body-family); background: var(--fa-bg); color: var(--fa-text); font-feature-settings: "ss01","cv11"; text-rendering: optimizeLegibility; letter-spacing: .01em; }
+::selection { background: var(--fa-primary); color: #fff; }
+*:focus-visible { outline: 2px solid var(--fa-lagune) !important; outline-offset: 3px; box-shadow: none !important; }
+
+/* Überschriften: Bodoni kursiv wie auf der Website */
+h1, h2, .h0, .h1, .h2, .title, .banner__heading, .card__heading, .product__title h1, .collection-hero__title, .footer-block__heading {
+  font-family: var(--font-heading-family); font-style: italic; font-weight: 500; letter-spacing: -.02em;
+}
+.card__heading { font-size: 1.9rem; line-height: 1.15; }
+
+/* Kicker-Zeilen: Mono, Versalien, gesperrt */
+.caption-with-letter-spacing, .product__text.caption-with-letter-spacing, .badge, .announcement-bar__message, .breadcrumb, .facets__summary, .collection-hero__description .caption {
+  font-family: "FA Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .24em; font-size: 1.2rem;
+}
+
+/* Links */
+a:not(.button):not(.card__link):not(.full-unstyled-link):not(.header__heading-link):not(.header__menu-item):not(.list-menu__item) { color: var(--fa-gold); text-underline-offset: 4px; }
+.link, .underlined-link { color: var(--fa-gold); text-underline-offset: 4px; }
+
+/* Header: Glas, wie die Navigation der Website */
+.section-header .header-wrapper {
+  background: rgba(6,6,10,.72); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom: 1px solid var(--fa-line);
+}
+.header__heading-link .h2, .header__heading-logo-wrapper + span, .header__heading .h2 {
+  font-family: var(--font-heading-family); font-style: italic; font-size: 2.6rem; color: var(--fa-text);
+}
+.header__menu-item { color: var(--fa-muted); transition: color .3s; }
+.header__menu-item:hover, .header__active-menu-item { color: var(--fa-text); text-decoration-color: var(--fa-primary); }
+
+/* Ankündigungsleiste in Glut */
+.announcement-bar-section .announcement-bar, .utility-bar { background: var(--fa-primary); color: #fff; }
+.announcement-bar__link { color: #fff !important; }
+
+/* Buttons: Pillen, Hover mit Aurora-Verlauf und Glühen */
+.button, .shopify-payment-button__button--unbranded, .cart__checkout-button {
+  font-family: var(--font-body-family);
+  border-radius: 999px; font-weight: 600; letter-spacing: .02em; min-height: 4.8rem;
+  transition: box-shadow .5s var(--fa-ease), background .5s var(--fa-ease), color .3s;
+}
+.button:not(.button--secondary):not(.button--tertiary):not([disabled]):hover,
+.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background: var(--fa-aurora) !important; color: #fff !important; box-shadow: 0 0 40px -6px rgba(255,91,58,.45);
+}
+.button--secondary { background: rgba(255,255,255,.06); color: var(--fa-text); }
+.button--secondary:hover { background: rgba(255,255,255,.14); }
+
+/* Karten: Glas wie die Kacheln der Website */
+.card--card, .card--standard .card__inner, .collection-card-wrapper .card, .article-card .card {
+  background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)) !important;
+  border: 1px solid var(--fa-line); border-radius: 28px; box-shadow: inset 0 1px 0 0 rgba(255,255,255,.22), var(--fa-shadow);
+  overflow: hidden;
+}
+.card__media .media img { transition: transform 1.2s var(--fa-ease); }
+.card-wrapper:hover .card__media .media img { transform: scale(1.05); }
+
+/* Preise: Blattgold-Verlauf in Bodoni */
+.price .price-item, .price__regular .price-item--regular, .price-item--sale {
+  font-family: var(--font-heading-family); font-size: 2rem; letter-spacing: 0;
+  background: var(--fa-metal); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.product .price .price-item { font-size: 3rem; }
+.price--on-sale .price-item--regular { -webkit-text-fill-color: var(--fa-muted); background: none; text-decoration: line-through; font-size: 1.6rem; }
+.badge { border-radius: 999px; border: 0; background: rgba(255,91,58,.2); color: var(--fa-text); padding: .4rem 1.2rem; }
+
+/* Formulare */
+.field__input, .select__select, .customer .field input, .quantity {
+  background: rgba(255,255,255,.03); border-radius: 12px;
+}
+.field:after, .select:after, .quantity:after { box-shadow: 0 0 0 1px var(--fa-line); border-radius: 12px; }
+.field:hover.field:after, .select:hover.select:after { box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
+.product-form__input input[type=radio] + label { border-radius: 999px; }
+
+/* Bilder */
+.product__media-item .media, .global-media-settings { border-radius: 18px; }
+
+/* Warenkorb-Schublade und Fußzeile */
+.drawer__inner, .cart-drawer .drawer__inner { background: var(--fa-bg-2); border-left: 1px solid var(--fa-line); }
+.footer { background: var(--fa-bg-2); border-top: 1px solid var(--fa-line) !important; }
+.footer__copyright, .copyright__content { color: var(--fa-muted); }
+
+/* Bewegung reduzieren */
+@media (prefers-reduced-motion: reduce) {
+  .button, .card__media .media img { transition: none !important; }
+}
