@@ -261,21 +261,36 @@ export const publications: typeof DE.publications = {
 export const news: typeof DE.news = [
   {
     ...de.news[0],
-    title: "Kranzzauber——与 Fischer-Art 一起的工作坊",
-    text: "你的画，你的色彩，你的艺术时刻。2026 年 11 月 11 日和 18 日，莱比锡市中心快闪店：在 Michael Fischer-Art 的指导下尽情发挥创意，创作属于你自己的画作。适合所有热爱艺术并想亲自动手创作的人。",
-    image: { ...de.news[0].image!, alt: "“Kranzzauber”传单：2026 年 11 月 11 日和 18 日，与 Fischer-Art 一起的工作坊，莱比锡市中心快闪店。报名：kranzzauber.de。" },
-    link: { href: "https://kranzzauber.de", label: "在 kranzzauber.de 预订名额" },
+    badge: "即将上市",
+    title: "新品：2027 年日历《埃及》",
+    text: "Michael Fischer-Art 的全新年历《埃及 2027》来了：金字塔、狮身人面像、骆驼和典型的多彩 Fischer-Art 人物，十二个月尽在一张大幅画面上。2026 年 12 月 7 日起在网上商店发售，正好作为圣诞礼物。",
+    image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Michael Fischer-Art《埃及 2027》年历：金字塔、狮身人面像、方尖碑、骆驼和众多彩色人物，下方为 2027 年全部十二个月，四周饰以象形文字。" },
+    link: { href: "https://www.fischer-art-shop.de/shop/", label: "前往网上商店" },
   },
   {
     ...de.news[1],
+    title: "Kranzzauber——与 Fischer-Art 一起的工作坊",
+    text: "你的画，你的色彩，你的艺术时刻。2026 年 11 月 11 日和 18 日，莱比锡市中心快闪店：在 Michael Fischer-Art 的指导下尽情发挥创意，创作属于你自己的画作。适合所有热爱艺术并想亲自动手创作的人。",
+    image: { ...de.news[1].image!, alt: "“Kranzzauber”传单：2026 年 11 月 11 日和 18 日，与 Fischer-Art 一起的工作坊，莱比锡市中心快闪店。报名：kranzzauber.de。" },
+    link: { href: "https://kranzzauber.de", label: "在 kranzzauber.de 预订名额" },
+  },
+  {
+    ...de.news[2],
     title: "博尔纳工作室春季沙龙 2026 年 4 月 18 日",
     text: "博尔纳工作室春季沙龙：2026 年 4 月 18 日 10:00 – 20:00。欢迎前来欣赏艺术！",
   },
 ]
 
 export const shop: typeof DE.shop = {
-  intro: "原作、艺术印刷品、出版物和限量版可直接向工作室咨询购买。",
-  order: "上方日历为往期版本，已不再出售。最新日历、原作、版画和限量版请直接向工作室咨询——通过咨询表单、电子邮件或 WhatsApp。",
+  intro: "日历、艺术印刷品、出版物和限量版可在 Fischer-Art 网上商店购买；原作和委托创作请直接向工作室咨询。",
+  next: {
+    badge: "即将上市",
+    title: "2027 年日历《埃及》",
+    text: "金字塔、狮身人面像、骆驼和典型的多彩 Fischer-Art 人物：全新年历，十二个月尽在一张大幅画面上。",
+    release: "2026 年 12 月 7 日起在网上商店发售",
+    image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Michael Fischer-Art《埃及 2027》年历：金字塔、狮身人面像、方尖碑、骆驼和众多彩色人物，下方为 2027 年全部十二个月，四周饰以象形文字。" },
+  },
+  order: "2021 和 2023 年日历为往期版本，已不再出售。全新 2027 年日历及其他限量版可在网上商店购买；原作和委托创作请直接向工作室咨询。",
   items: [
     {
       ...de.shop.items[0],
@@ -323,7 +338,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "如何订购日历？",
-    a: "最新日历和限量版请直接向工作室咨询，最简便的方式是下方的咨询表单。本网站展示的 2021 和 2023 年日历为往期版本。",
+    a: "全新 2027 年日历《埃及》自 2026 年 12 月 7 日起在网上商店 www.fischer-art-shop.de 发售。本网站展示的 2021 和 2023 年日历为往期版本。",
   },
   {
     q: "工作室在哪里？",

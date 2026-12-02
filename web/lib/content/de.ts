@@ -9,7 +9,7 @@ export const site = {
   url: "https://www.fischer-art.de",
   shopUrl: "https://www.fischer-art-shop.de/shop/",
   /** Shop verlinken? Erst auf true setzen, wenn fischer-art-shop.de fertig ist (Impressum/Kontakt korrekt, AGB, Widerrufsbelehrung). */
-  shopLive: false,
+  shopLive: true,
   instagram: "https://www.instagram.com/fischerart/",
   facebook: "https://www.facebook.com/fischerart/",
   tiktok: "https://www.tiktok.com/@michael_fischer_art",
@@ -237,9 +237,20 @@ export type NewsItem = {
   /** Flyer oder Foto; `alt` beschreibt den Inhalt für Screenreader. */
   image?: { src: string; width: number; height: number; alt: string }
   link?: { href: string; label: string }
+  /** Etikett statt „Nächster Termin“, z. B. „Vorankündigung“ (Hero-Teaser und Aktuelles) */
+  badge?: string
 }
 
 export const news: NewsItem[] = [
+  {
+    date: "2026-12-02",
+    until: "2027-01-31",
+    badge: "Vorankündigung",
+    title: "Neu: Kalender 2027 „Ägypten“",
+    text: "Der neue Jahresplaner von Michael Fischer-Art ist da: „Ägypten 2027“ – mit Pyramiden, Sphinx, Kamel und den typischen bunten Fischer-Art-Figuren, alle zwölf Monate auf einem großformatigen Blatt. Ab dem 7. Dezember 2026 im Online-Shop erhältlich – rechtzeitig als Weihnachtsgeschenk.",
+    image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Jahresplaner „Ägypten 2027“ von Michael Fischer-Art: Pyramiden, Sphinx, Obelisk, Kamel und viele bunte Figuren unter einem Ägypten-Schriftzug, darunter alle zwölf Monate 2027, eingerahmt von Hieroglyphen." },
+    link: { href: "https://www.fischer-art-shop.de/shop/", label: "Zum Online-Shop" },
+  },
   {
     date: "2026-11-11",
     until: "2026-11-18",
@@ -263,8 +274,16 @@ export const news: NewsItem[] = [
 ]
 
 export const shop = {
-  intro: "Originale, Kunstdrucke, Publikationen und Editionen erhalten Sie auf Anfrage direkt aus dem Atelier.",
-  order: "Die Kalender oben sind frühere Editionen und werden nicht mehr verkauft. Aktuelle Kalender, Originale, Drucke und Editionen fragen Sie bitte direkt im Atelier an – über das Anfrageformular, per E-Mail oder WhatsApp.",
+  intro: "Kalender, Kunstdrucke, Publikationen und Editionen gibt es im Online-Shop von Fischer-Art – Originale und Auftragsarbeiten auf Anfrage direkt aus dem Atelier.",
+  /** Neuer Kalender (Vorankündigung oben im Shop-Bereich) */
+  next: {
+    badge: "Vorankündigung",
+    title: "Kalender 2027 „Ägypten“",
+    text: "Pyramiden, Sphinx, Kamel und die typischen bunten Fischer-Art-Figuren: der neue Jahresplaner mit allen zwölf Monaten auf einem großformatigen Blatt.",
+    release: "Ab 7. Dezember 2026 im Online-Shop",
+    image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Jahresplaner „Ägypten 2027“ von Michael Fischer-Art: Pyramiden, Sphinx, Obelisk, Kamel und viele bunte Figuren unter einem Ägypten-Schriftzug, darunter alle zwölf Monate 2027, eingerahmt von Hieroglyphen." },
+  },
+  order: "Die Kalender 2021 und 2023 sind frühere Editionen und werden nicht mehr verkauft. Den neuen Kalender 2027 und weitere Editionen gibt es im Online-Shop – Originale und Auftragsarbeiten auf Anfrage direkt im Atelier.",
   items: [
     {
       title: "Kalender 2023 Nepal (Hochformat)",
@@ -313,7 +332,7 @@ export const faq = [
   },
   {
     q: "Wie bestelle ich einen Kalender?",
-    a: "Aktuelle Kalender und Editionen fragen Sie bitte direkt im Atelier an – am einfachsten über das Anfrageformular unten. Die auf dieser Website gezeigten Kalender 2021 und 2023 sind frühere Editionen.",
+    a: "Der neue Kalender 2027 „Ägypten“ ist ab dem 7. Dezember 2026 im Online-Shop unter www.fischer-art-shop.de erhältlich. Die auf dieser Website gezeigten Kalender 2021 und 2023 sind frühere Editionen.",
   },
   {
     q: "Wo befindet sich das Atelier?",

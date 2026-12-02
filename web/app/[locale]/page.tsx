@@ -119,7 +119,7 @@ export default async function Home({ params }: LocaleParams) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
-            {latest ? t.upcoming : t.byAppointment}
+            {latest ? (latest.badge ?? t.upcoming) : t.byAppointment}
           </span>
           <span className="mt-3 block font-display text-lg italic leading-snug">{latest ? latest.title : t.evergreen}</span>
           <span className="mt-2 block text-xs text-muted transition-colors group-hover:text-text">{latest ? t.more : t.request}</span>
@@ -316,6 +316,36 @@ export default async function Home({ params }: LocaleParams) {
               <ButtonLink href={inquiryHref(locale, "kauf")}>{t.request}</ButtonLink>
             )}
           </div>
+          {shop.next ? (
+            <article data-reveal className="glass mb-10 grid items-center gap-8 overflow-hidden rounded-[var(--nc-radius-l)] p-6 sm:p-10 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+              <a href={shop.next.image.src} target="_blank" rel="noopener" className="relative mx-auto block w-full max-w-sm">
+                <span aria-hidden="true" className="absolute -inset-5 rounded-[2rem] bg-[image:var(--nc-gradient-aurora)] opacity-25 blur-2xl" />
+                <Image
+                  src={shop.next.image.src}
+                  alt={shop.next.image.alt}
+                  width={shop.next.image.width}
+                  height={shop.next.image.height}
+                  sizes="(min-width: 768px) 24rem, 88vw"
+                  className="relative h-auto w-full rounded-[var(--nc-radius-m)] border border-line shadow-[var(--nc-shadow-float)]"
+                />
+              </a>
+              <div>
+                <span className="inline-block rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-text">{shop.next.badge}</span>
+                <h3 className="mt-4 font-display text-4xl italic leading-tight sm:text-5xl">{shop.next.title}</h3>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{shop.next.text}</p>
+                <p className="text-metal mt-6 font-display text-2xl">{shop.next.release}</p>
+                <div className="mt-8">
+                  {site.shopLive ? (
+                    <ButtonLink href={site.shopUrl} external>
+                      {t.toShop}
+                    </ButtonLink>
+                  ) : (
+                    <ButtonLink href={inquiryHref(locale, "kauf", shop.next.title)}>{t.request}</ButtonLink>
+                  )}
+                </div>
+              </div>
+            </article>
+          ) : null}
           <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {shop.items.map((item, i) => (
               <li key={item.image} data-reveal style={{ ["--i" as string]: i }}>

@@ -28,6 +28,7 @@ export default async function NewsPage({ params }: LocaleParams) {
             <div>
               <p className="flex flex-wrap items-center gap-3">
                 {isPast(n) ? <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-muted">{t.retrospect}</span> : null}
+                {!isPast(n) && n.badge ? <span className="rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-text">{n.badge}</span> : null}
                 <time dateTime={n.date} className="kicker text-primary">
                   {fmt.format(new Date(n.date))}
                 </time>

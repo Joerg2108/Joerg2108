@@ -225,21 +225,36 @@ export const publications: typeof DE.publications = {
 export const news: typeof DE.news = [
   {
     ...de.news[0],
-    title: "Kranzzauber – workshops with Fischer-Art",
-    text: "Your picture. Your colours. Your art moment. On 11 and 18 November 2026 at the pop-up store in Leipzig city centre: let your creativity run free and create your own picture with the help of Michael Fischer-Art. For everyone who loves art and wants to get creative.",
-    image: { ...de.news[0].image!, alt: "Flyer “Kranzzauber”: workshops with Fischer-Art on 11 and 18 November 2026 at the pop-up store in Leipzig city centre. Booking via kranzzauber.de." },
-    link: { href: "https://kranzzauber.de", label: "Book your place at kranzzauber.de" },
+    badge: "Coming soon",
+    title: "New: 2027 calendar “Egypt”",
+    text: "Michael Fischer-Art's new year planner is here: “Egypt 2027” – with pyramids, sphinx, camel and the typical colourful Fischer-Art figures, all twelve months on one large-format sheet. Available in the online shop from 7 December 2026 – just in time for Christmas.",
+    image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Year planner “Egypt 2027” by Michael Fischer-Art: pyramids, sphinx, obelisk, camel and many colourful figures beneath the word Ägypten, with all twelve months of 2027 below, framed by hieroglyphs." },
+    link: { href: "https://www.fischer-art-shop.de/shop/", label: "Visit the online shop" },
   },
   {
     ...de.news[1],
+    title: "Kranzzauber – workshops with Fischer-Art",
+    text: "Your picture. Your colours. Your art moment. On 11 and 18 November 2026 at the pop-up store in Leipzig city centre: let your creativity run free and create your own picture with the help of Michael Fischer-Art. For everyone who loves art and wants to get creative.",
+    image: { ...de.news[1].image!, alt: "Flyer “Kranzzauber”: workshops with Fischer-Art on 11 and 18 November 2026 at the pop-up store in Leipzig city centre. Booking via kranzzauber.de." },
+    link: { href: "https://kranzzauber.de", label: "Book your place at kranzzauber.de" },
+  },
+  {
+    ...de.news[2],
     title: "Spring salon at the Borna studio, 18 April 2026",
     text: "Spring salon at the studio in Borna: 18 April 2026, 10 am – 8 pm. Come along and enjoy the art!",
   },
 ]
 
 export const shop: typeof DE.shop = {
-  intro: "Originals, art prints, publications and editions are available on request directly from the studio.",
-  order: "The calendars above are past editions and are no longer sold. For current calendars, originals, prints and editions, please contact the studio directly – via the enquiry form, email or WhatsApp.",
+  intro: "Calendars, art prints, publications and editions are available in the Fischer-Art online shop – originals and commissions on request directly from the studio.",
+  next: {
+    badge: "Coming soon",
+    title: "2027 calendar “Egypt”",
+    text: "Pyramids, sphinx, camel and the typical colourful Fischer-Art figures: the new year planner with all twelve months on one large-format sheet.",
+    release: "In the online shop from 7 December 2026",
+    image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Year planner “Egypt 2027” by Michael Fischer-Art: pyramids, sphinx, obelisk, camel and many colourful figures beneath the word Ägypten, with all twelve months of 2027 below, framed by hieroglyphs." },
+  },
+  order: "The 2021 and 2023 calendars are past editions and are no longer sold. The new 2027 calendar and further editions are available in the online shop – originals and commissions on request directly from the studio.",
   items: [
     {
       ...de.shop.items[0],
@@ -287,7 +302,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "How do I order a calendar?",
-    a: "For current calendars and editions, please contact the studio directly – the enquiry form below is the easiest way. The 2021 and 2023 calendars shown on this website are past editions.",
+    a: "The new 2027 calendar “Egypt” is available in the online shop at www.fischer-art-shop.de from 7 December 2026. The 2021 and 2023 calendars shown on this website are past editions.",
   },
   {
     q: "Where is the studio?",
