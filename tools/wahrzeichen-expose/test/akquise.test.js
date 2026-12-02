@@ -15,7 +15,7 @@ test('Lead-Liste: vollständig, eindeutige IDs, gültige Typen, Quelle belegt', 
   assert.ok(leads.length >= 100, `nur ${leads.length} Leads`);
   assert.equal(new Set(leads.map((l) => l.id)).size, leads.length);
   for (const l of leads) {
-    assert.ok(['center', 'wohnung', 'kommune'].includes(l.typ), `Typ ${l.typ} bei #${l.id}`);
+    assert.ok(['center', 'wohnung', 'kommune', 'zentrale'].includes(l.typ), `Typ ${l.typ} bei #${l.id}`);
     assert.match(l.quelle_url, /^https?:\/\//, `Quelle fehlt bei #${l.id}`);
     assert.ok(l.betreiber && l.zielfunktion, `Betreiber/Zielfunktion fehlt bei #${l.id}`);
   }
@@ -45,7 +45,7 @@ test('Wohnungsgesellschaft nutzt eigene Vorlage', () => {
 });
 
 test('Briefe enthalten keine unbelegten Behauptungen über bestellte Aufträge', () => {
-  for (const typ of ['center', 'wohnung', 'kommune']) {
+  for (const typ of ['center', 'wohnung', 'kommune', 'zentrale']) {
     const p = bauePost({ typ, objekt: 'Testobjekt', ort: 'Ort', betreiber: 'B', zielfunktion: 'Z', anschrift: 'A, 1', regionalbezug: 'Idee.' }, cfg);
     assert.ok(!/bestellt|beauftragt haben mir|zuletzt/i.test(p.absaetze.join(' ')), `Typ ${typ}`);
   }
@@ -74,4 +74,29 @@ test('Filter nach Bundesland, Gruppe, Priorität, Maximum und Sortierung', () =>
   assert.equal(filtere(leads, ['--prio=1', '--max=3']).length, 3);
   assert.ok(filtere(leads, ['--land=SN,TH']).length > sn.length - 1);
   assert.equal(filtere(leads, ['--land=XX']).length, 0);
+});
+
+test('Zentralen-Brief: Serie statt Einzelwerk, Pilotstandort, Rahmenangebot ohne erfundene Rabatte', () => {
+  const z = leads.filter((l) => l.typ === 'zentrale');
+  assert.ok(z.length >= 5, `nur ${z.length} Zentralen`);
+  const p = bauePost({ ...z[0], anschrift: 'Zentrale 1, 50667 Köln', regionalbezug: 'Pilotstandort Jena mit Figur zur Optik-Geschichte.' }, cfg);
+  const txt = p.absaetze.join(' ');
+  assert.ok(p.ok && !p.markiert);
+  assert.match(txt, /Serie/);
+  assert.match(txt, /Pilotstandort Jena/);
+  assert.match(txt, /Rahmenangebot/);
+  assert.ok(!/\d+\s?% (Rabatt|Nachlass)|Mengenrabatt/i.test(txt), 'keine erfundenen Rabatte');
+});
+
+test('Konfigurierbare Zusagen: kostenlose Skizze und Preis stehen nur dort, wo config sie nennt', () => {
+  const l = { ...leads.find((x) => x.typ === 'center'), anschrift: 'A, 1', regionalbezug: 'Idee.' };
+  const ohne = bauePost(l, { ...cfg, skizzeAngebot: '', preisorientierung: '' }).absaetze.join(' ');
+  assert.ok(!/kostenlos|22\.500/.test(ohne));
+  const mit = bauePost(l, cfg).absaetze.join(' ');
+  assert.match(mit, /kostenlos/);
+});
+
+test('Filter nach Typ liefert nur Zentralen', () => {
+  const z = filtere(leads, ['--typ=zentrale']);
+  assert.ok(z.length >= 5 && z.every((l) => l.typ === 'zentrale'));
 });

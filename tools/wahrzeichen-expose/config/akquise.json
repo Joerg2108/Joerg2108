@@ -1,6 +1,30 @@
 {
   "preisorientierung": "Zur Orientierung: Figuren dieser Größe (ca. 3 m, auf ca. 1 m Sockel) realisiere ich ab etwa 22.500 € brutto je Figur, inklusive Anlieferung. Fundament und Sockel stellt der Auftraggeber (bauseits). Lieferzeit: ca. 8 Wochen nach Auftrag.",
-  "referenzen": ["Steinbrecherfigur, Marktplatz Brandis", "Bücherbaum, LKG Leipzig", "Fliegende Clara, NYX Hotel Leipzig", "Bauer und Bäuerin, Sächsisches Landwirtschaftsmuseum"],
+  "referenzen": [
+    "Steinbrecherfigur (Marktplatz Brandis)",
+    "Bücherbaum (LKG Leipzig)",
+    "Fliegende Clara (NYX Hotel Leipzig)",
+    "Bauer und Bäuerin (Sächsisches Landwirtschaftsmuseum)"
+  ],
   "anlage": "Referenzübersicht (Exposé auf Wunsch)",
-  "datenschutz": "Ihre Kontaktdaten stammen aus öffentlich zugänglichen Quellen (Impressum/Website Ihres Unternehmens). Ich verwende sie ausschließlich für dieses Schreiben (Art. 6 Abs. 1 lit. f DSGVO). Wenn Sie keine weitere Post von mir wünschen, genügt eine kurze Nachricht an atelier@fischer-art.de; ich lösche Ihre Daten dann umgehend."
+  "datenschutz": "Ihre Kontaktdaten stammen aus öffentlich zugänglichen Quellen (Impressum/Website Ihres Unternehmens). Ich verwende sie ausschließlich für dieses Schreiben (Art. 6 Abs. 1 lit. f DSGVO). Wenn Sie keine weitere Post von mir wünschen, genügt eine kurze Nachricht an atelier@fischer-art.de; ich lösche Ihre Daten dann umgehend.",
+  "skizzeAngebot": "Wenn Sie mögen, schicke ich Ihnen kostenlos und unverbindlich eine erste Skizze.",
+  "rahmenangebot": "Für mehrere Standorte erarbeite ich gern ein Rahmenangebot.",
+  "eckdaten": {
+    "Höhe der Figur": "ca. 3,00 m (mit Betonsockel ca. 4,00 m)",
+    "Gewicht": "ca. 600 kg",
+    "Material": "Stahl, Altmetall, Maschinenteile; geschweißt, tragendes Stahlgerüst",
+    "Oberfläche": "Schrott- und Rostoptik, auf Wunsch farbig gefasst",
+    "Fundament/Sockel": "bauseits (Sichtbeton, ca. 1,00 m)",
+    "Lieferzeit": "ca. 8 Wochen nach Auftrag, inkl. Anlieferung",
+    "Zahlung": "50 % bei Auftrag, 25 % bei 70 % Fertigstellung, 25 % bei Anlieferung",
+    "Pflege & Wartung": "auf Wunsch als jährlicher Wartungsvertrag"
+  },
+  "serieSchritte": [
+    "Pilotstandort wählen: Sie benennen einen Standort, ich recherchiere dessen Ortsgeschichte.",
+    "Skizze und Konzept: Entwurf der Figur mit regionalem Bezug, abgestimmt mit Ihnen.",
+    "Umsetzung: Fertigung in meiner Kunstfabrik in Borna, Anlieferung und Aufstellung auf Ihrem Sockel.",
+    "Weitere Standorte: gleiche Handschrift, jeweils eigene Geschichte. So wird jede Figur ein Unikat und alle zusammen eine Familie."
+  ],
+  "anlageSerie": "Konzeptblatt „Wahrzeichen-Serie“ (Seite 2)"
 }

@@ -35,6 +35,27 @@ Die Liste ist nach Priorität sortiert, dann nach ID.
 
 Der Generator **verweigert Briefe ohne Anschrift und Regionalbezug**, damit kein Serienbrief-Blindflug entsteht. `npm run briefe:entwurf` zeigt Briefe mit gelben Platzhaltern an.
 
+## Zentralen-Brief (Typ `zentrale`)
+
+Für Eigentümer und Portfolio-Manager mit mehreren Standorten (MEC, DKR, Hahn, Habona, Union, ECE) gibt es einen eigenen Brief mit **zweiter Seite „Wahrzeichen-Serie“**: Ablauf in 4 Schritten (Pilotstandort → Skizze → Umsetzung → weitere Standorte), Eckdaten je Figur und Referenzen. Im Feld `regionalbezug` steht hier der **Vorschlag für einen Pilotstandort**.
+
+```bash
+node src/akquise.js --typ=zentrale --prio=1 --entwurf    # Zentralen-Briefe ansehen
+```
+
+## Was im Brief zugesagt wird (bitte prüfen!)
+
+Alle Zusagen stehen in `config/akquise.json`, damit nichts gegen deinen Willen im Brief steht:
+
+| Feld | Inhalt | Wenn du es nicht anbieten willst |
+|---|---|---|
+| `skizzeAngebot` | „kostenlos und unverbindlich eine erste Skizze“ | Text ändern oder leeren |
+| `preisorientierung` | ab ca. 22.500 € brutto je Figur | leeren |
+| `rahmenangebot` | „Für mehrere Standorte erarbeite ich gern ein Rahmenangebot.“ (keine Rabatt-Zahlen) | leeren |
+| `eckdaten` | Maße, Zahlungsplan 50/25/25, Wartung auf Wunsch | an dein Angebot anpassen |
+
+Die Werte stammen aus deinem ARCOS-Exposé. Ob du sie jedem Anfrager so anbietest, entscheidest du.
+
 ## Prioritäten
 
 | Prio | Warum |
