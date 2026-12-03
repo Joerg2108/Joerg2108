@@ -45,7 +45,7 @@ export const nav = [
 
 export const about = {
   title: "Michael Fischer-Art",
-  text: "Der in Leipzig geborene Künstler Michael Fischer-Art hat sich schon im Kindesalter vorgenommen, die Welt bunter zu gestalten. In seiner Kunst setzt Fischer-Art sich sozialkritisch mit der Umwelt auseinander, ordnet sein Schaffen selber in Anlehnung an den Sozialkritischen Realismus dem „Marktwirtschaftlichen Realismus“ zu.",
+  text: "Der in Leipzig geborene Künstler Michael Fischer-Art hat sich schon im Kindesalter vorgenommen, die Welt bunter zu gestalten. In seiner Kunst setzt Fischer-Art sich sozialkritisch mit der Umwelt auseinander, ordnet sein Schaffen selber in Anlehnung an den Sozialistischen Realismus dem „Marktwirtschaftlichen Realismus“ zu.",
   fields: [
     {
       title: "Originale",
