@@ -186,7 +186,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     className="group relative flex h-24 items-end overflow-hidden rounded-[var(--nc-radius-m)] border border-line p-3"
                   >
                     {w.cover ? (
-                      <Image src={w.cover.src} alt="" fill sizes="240px" className="object-cover opacity-45 transition duration-700 ease-[var(--nc-ease-out)] group-hover:scale-110 group-hover:opacity-80" />
+                      <Image src={w.cover.src} alt={`${w.title} – Michael Fischer-Art`} fill sizes="240px" className="object-cover opacity-45 transition duration-700 ease-[var(--nc-ease-out)] group-hover:scale-110 group-hover:opacity-80" />
                     ) : null}
                     <span className="absolute inset-0 bg-gradient-to-t from-bg/90 to-transparent" />
                     <span className="relative flex w-full items-baseline justify-between">
@@ -211,7 +211,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         >
           <div className="grid grid-cols-[1.1fr_1fr] gap-6 p-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--nc-radius-m)]">
-              <Image src="/images/person/kontaktbild.webp" alt="" fill sizes="360px" className="object-cover" />
+              <Image src="/images/person/kontaktbild.webp" alt="Michael Fischer-Art" fill sizes="360px" className="object-cover" />
               <span className="absolute inset-0 bg-gradient-to-t from-bg/80 to-transparent" />
               <span className="absolute bottom-3 left-4 font-display text-xl italic">Michael Fischer-Art</span>
             </div>

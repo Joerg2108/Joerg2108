@@ -43,7 +43,7 @@ export function YouTubeConsent({
           >
             <Image
               src={film.poster}
-              alt=""
+              alt={film.title}
               fill
               sizes="(min-width: 1024px) 30vw, 92vw"
               className="object-cover opacity-70 transition duration-700 ease-[var(--nc-ease-out)] group-hover:scale-105 group-hover:opacity-90"

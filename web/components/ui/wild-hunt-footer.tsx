@@ -911,7 +911,7 @@ export default function WildHuntFooter({
     >
       <style>{WHF_CSS}</style>
       <div className="whf-picture" ref={pictureRef} aria-hidden="true">
-        <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} alt="" draggable={false} loading="lazy" decoding="async" style={{ objectPosition: image.position || "50% 26%" }} />
+        <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} alt={image.alt || ""} draggable={false} loading="lazy" decoding="async" style={{ objectPosition: image.position || "50% 26%" }} />
         <div className="whf-tint" />
         <canvas className="whf-dither" ref={ditherRef} />
         {image.cutout ? (

@@ -81,7 +81,7 @@ export function Gallery({
               >
                 <Image
                   src={img.src}
-                  alt={img.video ? "" : img.alt || img.caption || `${title} – ${t.imageN} ${i + 1}`}
+                  alt={img.alt || img.caption || `${title} – ${t.imageN} ${i + 1}`}
                   width={img.width ?? 1200}
                   height={img.height ?? 800}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

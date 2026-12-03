@@ -24,7 +24,7 @@ export const contact = {
   place: "Kunstfabrik",
   street: "Am Steigerhain 13",
   city: "04552 Borna",
-  phone: "0049 172 3 42 66 84",
+  phone: "+49 172 3426684",
   phoneHref: "tel:+491723426684",
   email: "atelier@fischer-art.de",
   vatId: "DE 18 45 68 599",
@@ -53,7 +53,7 @@ export const about = {
     },
     {
       title: "Skulpturen",
-      text: "Bunt, auffällig und immer ein Blickfang, Michael Fischer-Arts Skulpturen verschönern viele Plätze in Deutschland und sind ein Magnet für Touristen und Kunstliebhaber. Ein 100 Meter langer Brunnen in der Innenstadt von Frankfurt (Oder), in dem acht bis zu sechs Meter hohe Skulpturen Wasser spucken, gehörte zu den ersten Skulptur-Projekten.",
+      text: "Bunt, auffällig und immer ein Blickfang, Michael Fischer-Arts Skulpturen verschönern viele Plätze in Deutschland und sind ein Magnet für Touristen und Kunstliebhaber. Ein 100 Meter langer Brunnen in der Innenstadt von Frankfurt (Oder), in dem acht Skulpturen mit bis zu sechs Metern Höhe Wasser spucken, gehörte zu den ersten Skulptur-Projekten.",
     },
     {
       title: "Fassaden",

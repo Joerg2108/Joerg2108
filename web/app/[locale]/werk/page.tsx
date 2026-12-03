@@ -42,7 +42,7 @@ export default async function WorksPage({ params }: LocaleParams) {
                     <span className="relative block aspect-[4/3] overflow-hidden bg-surface">
                       <Image
                         src={w.cover.src}
-                        alt=""
+                        alt={`${w.title} – Michael Fischer-Art`}
                         fill
                         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
                         className="object-cover transition duration-[1200ms] ease-[var(--nc-ease-out)] group-hover:scale-[1.05]"

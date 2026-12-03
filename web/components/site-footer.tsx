@@ -21,7 +21,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <WildHuntFooter
       wordmark="FISCHER-ART"
       preset="vermilion"
-      image={{ src: FOOTER_IMG, srcSet: footerSrcSet, sizes: "100vw", alt: "", position: "50% 45%" }}
+      image={{ src: FOOTER_IMG, srcSet: footerSrcSet, sizes: "100vw", alt: "Originalgemälde von Michael Fischer-Art", position: "50% 45%" }}
       imageHeight={0.55}
       height="min(100svh, 860px)"
       tagline={f.tagline}

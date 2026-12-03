@@ -60,7 +60,7 @@ export function HorizontalWorks({ cards }: { cards: WorkCard[] }) {
               <Link href={c.href} className="group relative block aspect-[3/4] overflow-hidden rounded-[var(--nc-radius-l)] border border-line bg-surface shadow-[var(--nc-shadow-float)]">
                 {c.image ? (
                   <div data-depth className="absolute -inset-[8%]">
-                    <Image src={c.image} alt="" fill sizes="(min-width: 1024px) 30rem, 80vw" className="object-cover opacity-80 transition duration-[1400ms] ease-[var(--nc-ease-out)] group-hover:scale-110 group-hover:opacity-100" />
+                    <Image src={c.image} alt={`${c.title} – Michael Fischer-Art`} fill sizes="(min-width: 1024px) 30rem, 80vw" className="object-cover opacity-80 transition duration-[1400ms] ease-[var(--nc-ease-out)] group-hover:scale-110 group-hover:opacity-100" />
                   </div>
                 ) : null}
                 <span className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
