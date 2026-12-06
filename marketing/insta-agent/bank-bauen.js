@@ -28,7 +28,7 @@ let fehler = 0;
 
 try {
   for (const b of bank) {
-    const stories = { frames: [b.story] };
+    const stories = { id: b.id, frames: [b.story] };
     const maengel = [
       ...pruefePost(b), ...(await pruefeLayout(b, marke)),
       ...pruefeStories(stories, 1), ...(await pruefeStoryLayout(stories, marke)),

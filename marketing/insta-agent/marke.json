@@ -184,8 +184,43 @@
     "badge": "#c8a14e",
     "badge_text": "#070504",
     "kuerzel": "JN",
-    "schrift_titel": "Playfair Display",
-    "schrift_text": "Manrope"
+    "schrift_titel": "Archivo Black",
+    "schrift_text": "Archivo",
+    "stil": "kraeftig",
+    "paletten": [
+      {
+        "name": "Blau",
+        "bg": "#1F3BFF",
+        "text": "#FFFFFF",
+        "akzent": "#FFD23F",
+        "gedimmt": "#E4E8FF",
+        "flaeche": "#3350FF"
+      },
+      {
+        "name": "Gelb",
+        "bg": "#FFD23F",
+        "text": "#111111",
+        "akzent": "#1F3BFF",
+        "gedimmt": "#2B2B2B",
+        "flaeche": "#FFC300"
+      },
+      {
+        "name": "Koralle",
+        "bg": "#FF5A3C",
+        "text": "#111111",
+        "akzent": "#FFFFFF",
+        "gedimmt": "#1E1410",
+        "flaeche": "#FF6E52"
+      },
+      {
+        "name": "Petrol",
+        "bg": "#0B3D45",
+        "text": "#FFFFFF",
+        "akzent": "#FF8A5B",
+        "gedimmt": "#D3E6E8",
+        "flaeche": "#0F4C56"
+      }
+    ]
   },
   "_hinweis_instagram": "Benutzername des Instagram-Kontos (ohne @). Der Agent veröffentlicht NUR, wenn das Token zu genau diesem Konto gehört. Falls der Name anders geschrieben ist (z. B. flowkit.de), hier anpassen.",
   "backoffice_ansichten": [
@@ -257,5 +292,17 @@
       "kuerzel": "bo-streife",
       "label": "Back Office · Streife & Wachbuch"
     }
-  ]
+  ],
+  "design_alt_schwarz_gold": {
+    "hintergrund": "#070504",
+    "verlauf": "#1c160c",
+    "akzent": "#c8a14e",
+    "text": "#f5efe3",
+    "text_gedimmt": "#b9ad97",
+    "badge": "#c8a14e",
+    "badge_text": "#070504",
+    "kuerzel": "JN",
+    "schrift_titel": "Playfair Display",
+    "schrift_text": "Manrope"
+  }
 }

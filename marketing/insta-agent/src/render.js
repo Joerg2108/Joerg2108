@@ -49,14 +49,19 @@ function mockupHtml(f, marke, story) {
 }
 const alsFolie = (s) => ({ ...s, typ: STORY_TYP[s.typ] ?? "inhalt", punkte: [] });
 
-const feedHtml = (post, marke) => post.folien.map((f, i) => folieHtml(f, i, post.folien.length, marke)).join("\n");
+// Startfarbe je Beitrag aus der ID ableiten, damit das Raster im Profil abwechslungsreich wird.
+const versatz = (id = "") => [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0);
+const feedHtml = (post, marke) =>
+  post.folien.map((f, i) => folieHtml(f, i, post.folien.length, marke, false, versatz(post.id))).join("\n");
 const storyHtml = (stories, marke) =>
-  stories.frames.map((s, i) => folieHtml(alsFolie(s), i, stories.frames.length, marke, true)).join("\n");
+  stories.frames.map((s, i) => folieHtml(alsFolie(s), i, stories.frames.length, marke, true, versatz(stories.id) + 1)).join("\n");
 
 // Schriften lokal einbetten → identisches Ergebnis ohne Internet und ohne Google-Fonts-Abruf.
 const SCHRIFTEN = [
   ["Playfair Display", "playfair-display", [[500, "normal"], [600, "normal"], [700, "normal"], [500, "italic"], [600, "italic"]]],
   ["Manrope", "manrope", [[300, "normal"], [400, "normal"], [500, "normal"], [600, "normal"], [700, "normal"]]],
+  ["Archivo Black", "archivo-black", [[400, "normal"]]],
+  ["Archivo", "archivo", [[400, "normal"], [500, "normal"], [600, "normal"], [700, "normal"], [800, "normal"], [700, "italic"], [800, "italic"]]],
 ];
 let schriftCss;
 async function schriften() {
@@ -85,7 +90,7 @@ function groesse(text, typ) {
   return 66;
 }
 
-function folieHtml(f, i, anzahl, marke, story = false) {
+function folieHtml(f, i, anzahl, marke, story = false, start = 0) {
   const d = marke.design;
   const istErste = i === 0 && anzahl > 1 && !story;
   const hGr = Math.round(groesse(f.headline, f.typ) * (f.typ === "projekt" ? 0.8 : 1));
@@ -104,7 +109,7 @@ function folieHtml(f, i, anzahl, marke, story = false) {
       : "";
 
   return `
-  <section class="folie typ-${f.typ}${story ? " story" : ""}" style="--h:${hGr}px;--a:${aGr}px">
+  <section class="folie typ-${f.typ}${story ? " story" : ""} farbe-${(start + i) % (marke.design.paletten?.length || 1)}" style="--h:${hGr}px;--a:${aGr}px">
     <div class="linie"></div>
     <div class="inhalt">
       ${f.eyebrow ? `<div class="eyebrow">${esc(f.eyebrow)}</div>` : ""}
@@ -184,9 +189,47 @@ body{font-family:${text};background:#000}
 .story{height:${STORY_H}px;padding:250px 96px 400px 120px}
 .story .text{font-size:42px}
 .story .eyebrow{position:static}
+${d.stil === "kraeftig" ? kraeftigCss(d) : ""}
 </style></head><body>
 ${abschnitte}
 </body></html>`;
+}
+
+// Design „kräftig“: volle Farbflächen, die je Folie wechseln, fette Groteskschrift, hoher Kontrast.
+function kraeftigCss(d) {
+  const titel = `"${d.schrift_titel}", "Archivo", system-ui, sans-serif`;
+  const text = `"${d.schrift_text}", system-ui, sans-serif`;
+  const farben = (d.paletten ?? []).map((p, n) => `
+.farbe-${n}{--bg:${p.bg};--fg:${p.text};--ak:${p.akzent};--gd:${p.gedimmt};--fl:${p.flaeche}}`).join("");
+  return `${farben}
+body{font-family:${text}}
+.folie{background:var(--bg);color:var(--fg);padding:96px 92px 72px 92px}
+.folie::after{background:radial-gradient(520px 520px at 108% -6%, var(--fl) 0 58%, transparent 59%),
+  radial-gradient(300px 300px at -8% 104%, var(--fl) 0 56%, transparent 57%);opacity:1}
+.linie{display:none}
+.eyebrow{color:var(--fg);font-family:${text};font-weight:800;font-size:24px;letter-spacing:.2em;margin-bottom:44px;
+  align-self:flex-start;background:var(--ak);color:var(--bg);padding:12px 22px}
+.eyebrow::before{display:none}
+.headline{font-family:${titel};font-weight:400;font-size:calc(var(--h)*1.04);line-height:.98;letter-spacing:-.02em;text-transform:none}
+.akzent{font-family:${text};font-style:italic;font-weight:800;color:var(--ak);margin-top:24px;line-height:1.08}
+.text{color:var(--gd);font-weight:500;font-size:36px;line-height:1.45}
+.punkte li{border-bottom:3px solid var(--fg);font-weight:600}
+.nr{font-family:${titel};font-style:normal;color:var(--ak);font-size:42px}
+.typ-zahl .headline{color:var(--ak)}
+.typ-zahl .akzent{color:var(--fg);font-style:normal}
+.wischen{color:var(--fg);font-weight:800;letter-spacing:.22em}
+.pfeil{border:none;background:var(--ak);color:var(--bg);font-weight:800}
+.cta-knopf{background:var(--fg);color:var(--bg);font-weight:800;letter-spacing:.1em;border-radius:999px;padding:28px 52px}
+.leiste{color:var(--fg);font-weight:700}
+.badge{border:none;background:var(--fg);color:var(--bg);font-family:${titel};font-weight:400;box-shadow:none}
+.logo b{font-family:${titel};font-weight:400;color:var(--fg);letter-spacing:.08em}
+.logo small{color:var(--fg);opacity:.8;font-weight:700}
+.browser{background:#fff;border:4px solid var(--fg);border-radius:18px;box-shadow:16px 16px 0 var(--fg)}
+.browserleiste{background:var(--fg);border-bottom:none}
+.browserleiste i{background:var(--bg)}
+.browserleiste span{color:var(--bg);font-weight:600}
+.handy{border:10px solid var(--fg);box-shadow:12px 12px 0 var(--ak)}
+`;
 }
 
 // Prüft, ob Text über den Folienrand hinausläuft. Liefert eine Mängelliste.
@@ -205,7 +248,7 @@ async function ueberlauf(page) {
 
 let browser;
 async function seite(abschnitte, marke) {
-  browser ??= await chromium.launch();
+  browser ??= await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const page = await browser.newPage({ viewport: { width: B, height: STORY_H }, deviceScaleFactor: 1 });
   await page.setContent(await seitenHtml(abschnitte, marke), { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
