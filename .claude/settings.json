@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "finance@knowledge-work-plugins": true,
+    "legal@knowledge-work-plugins": true
+  }
+}
