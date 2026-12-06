@@ -9,11 +9,12 @@ import { ButtonLink, Container, SectionTitle } from "@/components/page-hero"
 
 const IMG = "/images/sneaker"
 
-export function SneakerSection({ locale }: { locale: Locale }) {
+/** `page`: eigene Sneaker-Seite (Überschrift als H1); sonst Abschnitt der Startseite mit Link zur Seite. */
+export function SneakerSection({ locale, page = false }: { locale: Locale; page?: boolean }) {
   const s = sneaker[locale]
   const { contact, site } = getContent(locale)
   return (
-    <section id="sneaker" aria-labelledby="sneaker-titel" className="relative isolate overflow-hidden py-28 sm:py-40">
+    <section id="sneaker" aria-labelledby="sneaker-titel" className={`relative isolate overflow-hidden ${page ? "pb-28 pt-40 sm:pb-40 sm:pt-52" : "py-28 sm:py-40"}`}>
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="nc-orb right-[-8%] top-[8%] h-[34rem] w-[34rem] bg-primary/25" />
         <div className="nc-orb bottom-[-10%] left-[-6%] h-[28rem] w-[28rem] bg-accent/15 [animation-delay:-8s]" />
@@ -42,7 +43,7 @@ export function SneakerSection({ locale }: { locale: Locale }) {
           </a>
 
           <div>
-            <SectionTitle kicker={s.kicker} title={s.title} id="sneaker-titel" lead={s.lead} />
+            <SectionTitle kicker={s.kicker} title={s.title} id="sneaker-titel" lead={s.lead} as={page ? "h1" : "h2"} />
             <dl data-reveal className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
               {s.features.map(([name, text]) => (
                 <div key={name} className="border-t border-line pt-5">
@@ -69,6 +70,11 @@ export function SneakerSection({ locale }: { locale: Locale }) {
               <ButtonLink href={waLink(site.whatsapp, s.whatsappText)} variant="ghost" external>
                 {s.whatsapp}
               </ButtonLink>
+              {page ? null : (
+                <ButtonLink href={lp(locale, "/sneaker")} variant="ghost">
+                  {ui[locale].more}
+                </ButtonLink>
+              )}
             </div>
           </div>
         </div>

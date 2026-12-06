@@ -36,7 +36,7 @@ export function Container({ children, className = "" }: { children: React.ReactN
   return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>
 }
 
-export function SectionTitle({ kicker, title, id, lead, align = "left" }: { kicker?: string; title: string; id?: string; lead?: string; align?: "left" | "center" }) {
+export function SectionTitle({ kicker, title, id, lead, align = "left", as = "h2" }: { kicker?: string; title: string; id?: string; lead?: string; align?: "left" | "center"; as?: "h1" | "h2" }) {
   return (
     <div className={`mb-14 ${align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
       {kicker ? (
@@ -45,7 +45,7 @@ export function SectionTitle({ kicker, title, id, lead, align = "left" }: { kick
           {kicker}
         </p>
       ) : null}
-      <SplitWords as="h2" id={id} text={title} className="font-display text-[clamp(2.4rem,5.5vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.015em]" />
+      <SplitWords as={as} id={id} text={title} className="font-display text-[clamp(2.4rem,5.5vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.015em]" />
       {lead ? (
         <p data-reveal style={{ ["--i" as string]: 2 }} className="mt-6 text-lg leading-relaxed text-muted">
           {lead}

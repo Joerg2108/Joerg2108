@@ -1,6 +1,7 @@
 import WildHuntFooter from "@/components/ui/wild-hunt-footer"
 import imageLoader from "@/lib/image-loader"
 import { waLink } from "@/lib/whatsapp"
+import { serviceSlugs, services } from "@/lib/services"
 import { SETTINGS_HASH } from "@/lib/consent"
 import { getContent } from "@/lib/content"
 import { lp, ui, type Locale } from "@/lib/i18n"
@@ -35,6 +36,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             { label: f.originals, href: lp(locale, "/werk/originale") },
             { label: f.sculptures, href: lp(locale, "/werk/skulpturen") },
             { label: label("/kunst-am-bau"), href: lp(locale, "/kunst-am-bau") },
+          ],
+        },
+        {
+          title: t.services,
+          links: [
+            ...serviceSlugs.map((k) => ({ label: getContent(locale).services.items[services[k].card].title, href: lp(locale, `/${k}`) })),
+            { label: t.sneakerNav, href: lp(locale, "/sneaker") },
           ],
         },
         {

@@ -10,6 +10,7 @@ import { ContactSection } from "@/components/contact-section"
 import { preload } from "react-dom"
 import { isPast } from "@/lib/events"
 import { inquiryHref } from "@/lib/inquiry"
+import { serviceSlugs, services as serviceData } from "@/lib/services"
 import { formatPrice, nextProduct, shopifyProducts } from "@/lib/shopify"
 import { CinemaVideo } from "@/components/cinema-video"
 import { HeroScene } from "@/components/hero-scene"
@@ -238,9 +239,9 @@ export default async function Home({ params }: LocaleParams) {
                       </span>
                       <h3 className="mt-8 font-display text-3xl italic">{s.title}</h3>
                       <p className="mt-4 flex-1 text-base leading-relaxed text-muted">{s.text}</p>
-                      <a href={`mailto:${contact.email}?subject=${encodeURIComponent(s.title)}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-gold transition-all duration-300 hover:gap-3">
-                        {t.requestLabel} <span aria-hidden="true">→</span>
-                      </a>
+                      <Link href={lp(locale, `/${serviceSlugs.find((k) => serviceData[k].card === i) ?? ""}`)} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-gold transition-all duration-300 hover:gap-3">
+                        {t.more}
+                      </Link>
                     </article>
                   </Tilt>
                 </li>

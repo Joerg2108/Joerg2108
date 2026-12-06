@@ -7,6 +7,7 @@ const extra: Record<string, keyof (typeof ui)["de"]> = {
   "/impressum": "imprint",
   "/datenschutz": "privacy",
   "/kauf": "saleTerms",
+  "/sneaker": "sneakerNav",
 }
 
 export function CrumbsLd({ locale, path }: { locale: Locale; path: string }) {

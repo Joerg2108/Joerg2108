@@ -360,7 +360,7 @@ const WHF_CSS = `
 .whf-root.is-in .whf-wipe { clip-path: inset(0 0 0 0); }
 .whf-foot {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 0 var(--whf-pad) 18px;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; column-gap: 20px; row-gap: 0; align-items: start;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; column-gap: 20px; row-gap: 0; align-items: start;
 }
 .whf-col h2 { margin: 0 0 .25em; font: inherit; opacity: .55; }
 .whf-col ul { list-style: none; margin: 0; padding: 0; }

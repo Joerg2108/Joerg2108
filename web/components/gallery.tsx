@@ -84,7 +84,7 @@ export function Gallery({
                   alt={img.alt || img.caption || `${title} – ${t.imageN} ${i + 1}`}
                   width={img.width ?? 1200}
                   height={img.height ?? 800}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 2.5rem)"
                   loading="lazy"
                   className="h-auto w-full transition duration-[1200ms] ease-[var(--nc-ease-out)] group-hover:scale-[1.05]"
                 />

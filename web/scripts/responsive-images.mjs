@@ -6,7 +6,7 @@ import path from "node:path"
 import sharp from "sharp"
 import { createHash } from "node:crypto"
 
-export const WIDTHS = [320, 640, 960, 1280, 1920]
+export const WIDTHS = [320, 480, 640, 960, 1080, 1280, 1920]
 const ROOT = path.resolve("public")
 const SRC = path.join(ROOT, "images")
 const OUT = path.join(ROOT, "_img")

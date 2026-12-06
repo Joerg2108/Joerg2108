@@ -7,6 +7,7 @@ import { localeNames, locales, type Locale } from "@/lib/i18n"
 import { alternates } from "@/lib/locale-params"
 import { events } from "@/lib/events"
 import { sneakerPrice } from "@/lib/sneaker"
+import { serviceSlugs, services } from "@/lib/services"
 
 type Entry = { title: string; description: string; image?: string }
 type Pages = Record<string, Entry>
@@ -58,7 +59,7 @@ export const seo: Record<Locale, Pages> = {
       image: "/og/originale.jpg",
     },
     "/werk/originale": {
-      title: "Originale – Gemälde von Michael Fischer-Art",
+      title: "Originale – Gemälde von Michael Fischer-Art aus Leipzig",
       description:
         "Originale von Michael Fischer-Art: signierte Unikate in leuchtenden Farben, voller Figuren und Geschichten. Gemälde direkt aus dem Atelier anfragen.",
       image: "/og/originale.jpg",
@@ -280,6 +281,29 @@ export const seo: Record<Locale, Pages> = {
   },
 }
 
+// Sneaker-Seite und Leistungsseiten (Texte für Leistungen in lib/services.ts)
+seo.de["/sneaker"] = {
+  title: "Sneaker von Michael Fischer-Art – limitierte Edition",
+  description:
+    "Kunst trifft Sneaker: handgezeichnetes Design von Michael Fischer-Art, Premium-Wildleder, limitierte Edition von Zeha Berlin × Fischer-Art. Jetzt anfragen.",
+  image: "/og/default.jpg",
+}
+seo.en["/sneaker"] = {
+  title: "Michael Fischer-Art Sneakers – Limited Edition",
+  description:
+    "Art meets sneaker: hand-drawn design by Michael Fischer-Art, premium suede, a limited edition by Zeha Berlin × Michael Fischer-Art. Send an enquiry today.",
+  image: "/og/default.jpg",
+}
+seo.zh["/sneaker"] = {
+  title: "Michael Fischer-Art 球鞋——限量版",
+  description: "艺术与球鞋相遇：Michael Fischer-Art 手绘设计，高级麂皮，Zeha Berlin × Michael Fischer-Art 联名限量版。欢迎咨询。",
+  image: "/og/default.jpg",
+}
+for (const slug of serviceSlugs) {
+  const sv = services[slug]
+  for (const l of locales) seo[l][`/${slug}`] = { title: sv.title[l], description: sv.description[l], image: sv.og }
+}
+
 /** Complete metadata for an indexable page: title, description, canonical/hreflang, Open Graph, Twitter. */
 export function pageMeta(locale: Locale, path: string): Metadata {
   const e = seo[locale][path]
@@ -288,13 +312,14 @@ export function pageMeta(locale: Locale, path: string): Metadata {
   const image = e.image ?? "/og/default.jpg"
   const isHome = path === "/"
   return {
-    title: isHome ? { absolute: e.title } : e.title,
+    // Titel mit Marke im Text bekommen kein zusätzliches „| Fischer-Art“
+    title: isHome || e.title.includes("Fischer-Art") ? { absolute: e.title } : e.title,
     description: e.description,
     alternates: alt,
     openGraph: {
       type: path === "/person" ? "profile" : "website",
       url: alt.canonical,
-      title: isHome ? e.title : `${e.title} | Fischer-Art`,
+      title: isHome || e.title.includes("Fischer-Art") ? e.title : `${e.title} | Fischer-Art`,
       description: e.description,
       siteName: "Fischer-Art",
       locale: localeNames[locale].ogLocale,
@@ -327,6 +352,7 @@ export function homeJsonLd(
   c: {
     site: { url: string; artist: string; name: string; instagram: string; facebook: string; tiktok: string; maps: string }
     contact: { atelier: string; street: string; city: string; email: string; phoneHref: string }
+    faq: { q: string; a: string }[]
   },
 ) {
   const base = c.site.url
@@ -394,39 +420,9 @@ export function homeJsonLd(
         performer: { "@id": `${base}/#artist` },
       })),
       {
-        "@type": "Product",
-        "@id": `${base}/#sneaker`,
-        name: sneakerLd.name[locale],
-        description: sneakerLd.description[locale],
-        image: `${base}/images/sneaker/sneaker-flyer.webp`,
-        brand: { "@type": "Brand", name: "Zeha Berlin × Michael Fischer-Art" },
-        offers: {
-          "@type": "Offer",
-          url: `${base}/${locale}/#sneaker`,
-          price: sneakerPrice.amount.toFixed(2),
-          priceCurrency: sneakerPrice.currency,
-          availability: "https://schema.org/LimitedAvailability",
-          itemCondition: "https://schema.org/NewCondition",
-          seller: { "@id": `${base}/#atelier` },
-          shippingDetails: {
-            "@type": "OfferShippingDetails",
-            shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "EUR" },
-            shippingDestination: { "@type": "DefinedRegion", addressCountry: "DE" },
-            deliveryTime: {
-              "@type": "ShippingDeliveryTime",
-              handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-              transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 5, unitCode: "DAY" },
-            },
-          },
-          hasMerchantReturnPolicy: {
-            "@type": "MerchantReturnPolicy",
-            applicableCountry: "DE",
-            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-            merchantReturnDays: 14,
-            returnMethod: "https://schema.org/ReturnByMail",
-            returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-          },
-        },
+        "@type": "FAQPage",
+        "@id": `${base}/${locale}/#faq`,
+        mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
       {
         "@type": "WebSite",
@@ -437,6 +433,46 @@ export function homeJsonLd(
         publisher: { "@id": `${base}/#artist` },
       },
     ],
+  }
+}
+
+/** Sneaker-Seite: Produkt mit Angebot (Versand und Rückgabe wie auf der Seite „Kauf & Widerruf“). */
+export function sneakerJsonLd(locale: Locale, base: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${base}/${locale}/sneaker/#produkt`,
+    name: sneakerLd.name[locale],
+    description: sneakerLd.description[locale],
+    image: `${base}/images/sneaker/sneaker-flyer.webp`,
+    brand: { "@type": "Brand", name: "Zeha Berlin × Michael Fischer-Art" },
+    offers: {
+      "@type": "Offer",
+      url: `${base}/${locale}/sneaker/`,
+      price: sneakerPrice.amount.toFixed(2),
+      priceCurrency: sneakerPrice.currency,
+      availability: "https://schema.org/LimitedAvailability",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": `${base}/#atelier` },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "EUR" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "DE" },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 5, unitCode: "DAY" },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "DE",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+      },
+    },
   }
 }
 
@@ -453,18 +489,30 @@ const sneakerLd = {
   } as Record<Locale, string>,
 }
 
-/** Bilder einer Werkseite als ImageObject (Bildrechte) und – wenn Titel bekannt – als VisualArtwork. */
+/** Werkseite als schema.org/ImageGallery: Werke mit Titel als VisualArtwork, übrige Bilder als ImageObject
+ * (ohne Titel gibt es keinen Werknamen – der wird nicht erfunden). */
 export function galleryJsonLd(
   base: string,
   locale: Locale,
   pageUrl: string,
   category: string,
-  images: { src: string; width: number; height: number; alt?: string; title?: string; technique?: string; year?: string }[],
+  images: {
+    src: string
+    width: number
+    height: number
+    alt?: string
+    title?: string
+    technique?: string
+    year?: string
+    widthCm?: string
+    heightCm?: string
+  }[],
 ) {
   const artist = { "@id": `${base}/#artist` }
   const licensePage = `${base}/${locale}/impressum/#urheberrecht`
   const acquire = `${base}/${locale}/?anliegen=presse#kontakt`
-  const graph = images.map((img) => {
+  const cm = (v: string) => ({ "@type": "QuantitativeValue", value: Number(v.replace(",", ".")), unitCode: "CMT" })
+  const parts = images.map((img) => {
     const image = {
       "@type": "ImageObject",
       contentUrl: `${base}${img.src}`,
@@ -481,15 +529,26 @@ export function galleryJsonLd(
     return {
       "@type": "VisualArtwork",
       name: img.title,
+      image,
+      creator: artist,
+      artform: category,
       ...(img.technique ? { artMedium: img.technique } : {}),
       ...(img.year ? { dateCreated: img.year } : {}),
-      artform: category,
-      creator: artist,
-      image,
+      ...(img.widthCm ? { width: cm(img.widthCm) } : {}),
+      ...(img.heightCm ? { height: cm(img.heightCm) } : {}),
       url: pageUrl,
     }
   })
-  return { "@context": "https://schema.org", "@graph": graph }
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    "@id": `${pageUrl}#galerie`,
+    url: pageUrl,
+    name: category,
+    inLanguage: locale === "zh" ? "zh-Hans" : locale,
+    author: artist,
+    hasPart: parts,
+  }
 }
 
 /** Breadcrumb for sub pages (Home › Section › Page). */

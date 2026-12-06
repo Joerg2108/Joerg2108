@@ -9,8 +9,8 @@ const nextConfig: NextConfig = {
   images: {
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",
-    deviceSizes: [640, 960, 1280, 1920],
-    imageSizes: [320],
+    deviceSizes: [640, 960, 1080, 1280, 1920],
+    imageSizes: [320, 480],
   },
 }
 

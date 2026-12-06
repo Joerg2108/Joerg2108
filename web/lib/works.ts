@@ -17,17 +17,35 @@ export interface WorkImage {
   status?: "verfuegbar" | "verkauft"
   /** z. B. "Preis auf Anfrage" oder "2.000 – 4.000 €" */
   price?: string
-  /** Fertiger Alt-Text: „Titel – Technik, Jahr – Michael Fischer-Art“ (wird in getWorks gebildet) */
+  /** Kurze Motivbeschreibung für Werke ohne Titel (Alt-Text), z. B. „Taxi vor bunter Häuserzeile“ */
+  motif?: string
+  /** Maße des Originals in cm (für schema.org/VisualArtwork) */
+  widthCm?: string
+  heightCm?: string
+  /** Fertiger Alt-Text (wird in getWorks gebildet) */
   alt?: string
 }
 
 const ARTIST = "Michael Fischer-Art"
 
-/** Alt-Text nach dem Schema „Titel – Technik, Jahr – Michael Fischer-Art“; ohne Titel „Kategorie, Bild n – …“. */
-function altText(img: WorkImage, category: string, n: number, imageWord: string) {
-  const name = img.title || img.caption || `${category}, ${imageWord} ${n}`
-  const detail = [img.technique, img.year].filter(Boolean).join(", ")
-  return [name, detail, ARTIST].filter(Boolean).join(" – ")
+// Gattung je Werkbereich für den Alt-Text „<Titel> – <Gattung> von Michael Fischer-Art“.
+const kinds: Record<Locale, Record<string, string>> = {
+  de: { originale: "Original", skulpturen: "Skulptur", portraets: "Porträt", "new-art": "New Art", "kunst-am-bau": "Kunst am Bau", events: "Event", reisen: "Reisen", friends: "Fischer-Art & Friends", charity: "Charity" },
+  en: { originale: "Original", skulpturen: "Sculpture", portraets: "Portrait", "new-art": "New Art", "kunst-am-bau": "Art in architecture", events: "Event", reisen: "Travel", friends: "Fischer-Art & Friends", charity: "Charity" },
+  zh: { originale: "原作", skulpturen: "雕塑", portraets: "肖像", "new-art": "新艺术", "kunst-am-bau": "建筑艺术", events: "活动", reisen: "旅行", friends: "Fischer-Art 与朋友", charity: "慈善" },
+}
+const by: Record<Locale, (name: string, kind: string) => string> = {
+  de: (name, kind) => `${name} – ${kind} von ${ARTIST}`,
+  en: (name, kind) => `${name} – ${kind} by ${ARTIST}`,
+  zh: (name, kind) => `${name}——${ARTIST} 的${kind}`,
+}
+
+/** Alt-Text: Titel, sonst Motivbeschreibung oder vorhandene Bildunterschrift. */
+function altText(img: WorkImage, locale: Locale, slug: string, category: string, n: number) {
+  const name = img.title || img.motif || img.caption
+  // TODO(Atelier): Werke ohne Titel/Motiv in docs/werkliste.csv ergänzen (Spalte „motiv“), bis dahin generischer Text.
+  if (!name) return `${category}, ${imageWord[locale]} ${n} – ${ARTIST}`
+  return by[locale](name, kinds[locale][slug] ?? category)
 }
 
 export interface WorkCategory {
@@ -128,7 +146,7 @@ export function getWorks(locale: Locale): WorkCategory[] {
     const images = (byCategory[m.slug] ?? []).map((img, i) => {
       const caption = img.title || (captions[locale][img.caption] ?? img.caption)
       const withCaption = { ...img, caption }
-      return { ...withCaption, alt: altText(withCaption, m.title, i + 1, imageWord[locale]) }
+      return { ...withCaption, alt: altText(withCaption, locale, m.slug, m.title, i + 1) }
     })
     return { ...m, images, cover: images[coverIndex[m.slug] ?? 0] ?? images[0] }
   })

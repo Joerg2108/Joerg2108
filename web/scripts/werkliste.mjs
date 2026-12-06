@@ -6,8 +6,8 @@ import fs from "node:fs"
 
 const JSON_FILE = "lib/works-images.json"
 const CSV_FILE = "docs/werkliste.csv"
-const COLS = ["kategorie", "datei", "titel", "technik", "jahr", "status", "preis"]
-const MAP = { titel: "title", technik: "technique", jahr: "year", status: "status", preis: "price" }
+const COLS = ["kategorie", "datei", "titel", "motiv", "technik", "jahr", "breite_cm", "hoehe_cm", "status", "preis"]
+const MAP = { titel: "title", motiv: "motif", technik: "technique", jahr: "year", breite_cm: "widthCm", hoehe_cm: "heightCm", status: "status", preis: "price" }
 
 const data = JSON.parse(fs.readFileSync(JSON_FILE, "utf8"))
 const esc = (v = "") => (/[;"\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v))
@@ -42,7 +42,7 @@ if (mode === "export") {
   for (const [cat, imgs] of Object.entries(data))
     for (const img of imgs) {
       if (img.video) continue
-      lines.push([cat, img.src.split("/").pop(), img.title, img.technique, img.year, img.status, img.price].map(esc).join(";"))
+      lines.push([cat, img.src.split("/").pop(), img.title, img.motif, img.technique, img.year, img.widthCm, img.heightCm, img.status, img.price].map(esc).join(";"))
     }
   fs.mkdirSync("docs", { recursive: true })
   fs.writeFileSync(CSV_FILE, "﻿" + lines.join("\n") + "\n")
