@@ -74,7 +74,7 @@ ein Bild → `create_image_post`. Danach `create_story` mit dem Story-Bild. URL-
 # Back Office ab November 2026: neue Beitragsbank (`posts-backoffice.json`)
 
 Der Back-Office-Strang postet ab jetzt aus **`posts-backoffice.json`** (B01, B02 …) statt aus `posts.json`:
-Karussells im Website-Design (Schwarz/Gold), „Sie“-Ansprache, echte Screenshots aus den Demos,
+Karussells im Design „kräftig & bunt“ (ab B16/W14, 06.12.2026; davor Schwarz/Gold), „Sie“-Ansprache, echte Screenshots aus den Demos,
 geprüft auf Zeichengrenzen, KI-Floskeln, UWG und Layout. Protokoll weiterhin in `posted.json`
 (die alten IDs 001 … bleiben als Verlauf). Die noch nicht geposteten Einträge der alten `posts.json`
 werden nicht mehr verwendet.
