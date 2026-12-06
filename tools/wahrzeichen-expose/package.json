@@ -11,7 +11,8 @@
     "briefe": "node src/akquise.js",
     "briefe:entwurf": "node src/akquise.js --entwurf",
     "leads": "node src/akquise.js --uebersicht",
-    "freigabe": "node src/akquise.js --freigabe"
+    "freigabe": "node src/akquise.js --freigabe",
+    "freigabe:word": "node src/akquise.js --freigabe --word"
   },
   "optionalDependencies": {
     "playwright": "^1.48.0"

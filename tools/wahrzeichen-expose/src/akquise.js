@@ -2,6 +2,7 @@
 // Reine Funktionen (csv, text) sind exportiert und getestet.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -195,6 +196,27 @@ async function schreibe(sektionen, name, extraCss = '') {
   } catch { console.log('PDF nicht erzeugt (Playwright fehlt). HTML im Browser öffnen → Drucken → Als PDF.'); }
 }
 
+const cols = (...w) => `<colgroup>${w.map((x) => `<col style="width:${x}%">`).join('')}</colgroup>`;
+
+/** Word-Fassung über pandoc: HTML bereinigen (kein Fuß/Balken), Vorlage + Seitenumbruch-Filter anwenden. */
+function schreibeWord(sektionen, name) {
+  const html = sektionen.join('')
+    .replace(/<footer>[\s\S]*?<\/footer>/g, '')
+    .replace(/<div class="balken"><\/div>/g, '')
+    .replace(/<table class="entsch"><tr><th>Punkt</g, (m) => '<table class="entsch">' + cols(22, 58, 20) + '<tr><th>Punkt<')
+    .replace(/<table class="entsch"><tr><th>Objekt</g, (m) => '<table class="entsch">' + cols(32, 17, 13, 38) + '<tr><th>Objekt<')
+    .replace(/<div class="muster"[^>]*>([\s\S]*?)<\/div>/g, '<p><strong>$1</strong></p>')
+    .replace(/<div class="zeilen"><\/div>/g, ('<p>' + '_'.repeat(70) + '</p>').repeat(5))
+    .replace(/<div class="unterschrift"><div>(.*?)<\/div><div>(.*?)<\/div><\/div>/g, '<p><br>$1: ' + '_'.repeat(30) + '</p><p>$2: ' + '_'.repeat(30) + '</p>');
+  mkdirSync(join(ROOT, 'out'), { recursive: true });
+  const htmlPfad = join(ROOT, 'out', `${name}.word.html`), docx = join(ROOT, 'out', `${name}.docx`);
+  writeFileSync(htmlPfad, `<!doctype html><html lang="de"><meta charset="utf-8"><body>${html}</body></html>`);
+  try {
+    execFileSync('pandoc', ['-f', 'html', '-t', 'docx', '--reference-doc', join(ROOT, 'config/word-vorlage.docx'), '--lua-filter', join(ROOT, 'src/word.lua'), '-o', docx, htmlPfad]);
+    console.log(`WORD: ${docx}`);
+  } catch (e) { console.log(`Word nicht erzeugt: pandoc fehlt oder schlug fehl (${e.code || e.message}). Installieren: https://pandoc.org/installing.html`); }
+}
+
 const FREIGABE_CSS = '.muster{position:absolute;top:11mm;right:20mm;font:700 8.5pt "DejaVu Sans",sans-serif;color:#a84a1c;border:.4mm solid #a84a1c;padding:1mm 3mm;border-radius:1mm} table.entsch{width:100%;border-collapse:collapse;font-size:9pt} .entsch th{background:#2a2522;color:#fff;text-align:left;padding:2mm 2.4mm} .entsch td{padding:2mm 2.4mm;border-bottom:.2mm solid #d9d0c0;background:#fff;vertical-align:top} .zeilen{height:62mm;background:repeating-linear-gradient(#fff0 0 9mm,#b9ada0 9mm 9.3mm)} .unterschrift{display:grid;grid-template-columns:1fr 1fr;gap:14mm;margin-top:22mm} .unterschrift div{border-top:.3mm solid #2a2522;padding-top:1.5mm;font-size:8.5pt;color:#6b655e}';
 
 export async function main(argv) {
@@ -209,6 +231,7 @@ export async function main(argv) {
   const absender = JSON.parse(readFileSync(join(ROOT, 'config/absender.json'), 'utf8'));
   const datum = new Date().toISOString().slice(0, 10).split('-').reverse().join('.');
   console.log(`Leads: ${leads.length} von ${gesamt.length} (Filter) aus ${quelle}`);
+  if (argv.includes('--freigabe') && argv.includes('--word')) return schreibeWord(freigabeSektionen(leads, cfg, absender, datum), `Freigabemappe_${new Date().toISOString().slice(0, 10)}`);
   if (argv.includes('--freigabe')) return schreibe(freigabeSektionen(leads, cfg, absender, datum), `Freigabemappe_${new Date().toISOString().slice(0, 10)}`, FREIGABE_CSS);
 
   const sektionen = [], uebersprungen = [];

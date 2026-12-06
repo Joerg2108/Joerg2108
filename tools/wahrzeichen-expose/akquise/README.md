@@ -30,7 +30,7 @@ Die Liste ist nach Priorität sortiert, dann nach ID.
 npm run freigabe    # -> out/Freigabemappe_<Datum>.pdf (8 Seiten)
 ```
 
-Entscheidungsliste mit Ankreuzfeldern (kostenlose Skizze, Preis, Rahmenangebot, Zahlungsplan, Jena-Entwurf, Datenschutz), Lead-Übersicht, je ein **MUSTER-Brief pro Briefart** (Einzelcenter, Eigentümer mit Konzeptblatt, Wohnungsunternehmen, Kommune) und eine Freigabe-/Unterschriftsseite. Änderungen machst du in `config/akquise.json` und `akquise/leads.csv`, dann Mappe neu erzeugen.
+Entscheidungsliste mit Ankreuzfeldern (kostenlose Skizze, Preis, Rahmenangebot, Zahlungsplan, Jena-Entwurf, Datenschutz), Lead-Übersicht, je ein **MUSTER-Brief pro Briefart** (Einzelcenter, Eigentümer mit Konzeptblatt, Wohnungsunternehmen, Kommune) und eine Freigabe-/Unterschriftsseite. **Als Word-Dokument zum Bearbeiten:** `npm run freigabe:word` → `out/Freigabemappe_<Datum>.docx` (braucht [pandoc](https://pandoc.org/installing.html); Layout aus `config/word-vorlage.docx`, Schrift und Farben dort änderbar). Änderungen machst du in `config/akquise.json` und `akquise/leads.csv`, dann Mappe neu erzeugen.
 
 ## Ablauf (je Lead ca. 15 Minuten)
 
