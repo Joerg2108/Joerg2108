@@ -10,7 +10,8 @@
     "test": "node --test test/*.test.js",
     "briefe": "node src/akquise.js",
     "briefe:entwurf": "node src/akquise.js --entwurf",
-    "leads": "node src/akquise.js --uebersicht"
+    "leads": "node src/akquise.js --uebersicht",
+    "freigabe": "node src/akquise.js --freigabe"
   },
   "optionalDependencies": {
     "playwright": "^1.48.0"

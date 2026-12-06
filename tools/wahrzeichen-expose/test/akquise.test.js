@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseCsv, bauePost, kurz, filtere } from '../src/akquise.js';
+import { parseCsv, bauePost, kurz, filtere, freigabeSektionen } from '../src/akquise.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/akquise.json', import.meta.url)));
 const leads = parseCsv(readFileSync(new URL('../akquise/leads.csv', import.meta.url), 'utf8'));
@@ -99,4 +99,16 @@ test('Konfigurierbare Zusagen: kostenlose Skizze und Preis stehen nur dort, wo c
 test('Filter nach Typ liefert nur Zentralen', () => {
   const z = filtere(leads, ['--typ=zentrale']);
   assert.ok(z.length >= 5 && z.every((l) => l.typ === 'zentrale'));
+});
+
+test('Freigabemappe: Checkliste mit allen Zusagen, Lead-Zahl, 4 Briefarten als MUSTER, Freigabeseite', () => {
+  const absender = JSON.parse(readFileSync(new URL('../config/absender.json', import.meta.url)));
+  const s = freigabeSektionen(leads, cfg, absender, '06.12.2026');
+  const html = s.join('');
+  assert.equal(s.length, 1 + 1 + 5 + 1, 'Cover, Übersicht, 4 Briefe + Konzeptblatt, Freigabe');
+  for (const z of [cfg.skizzeAngebot, cfg.preisorientierung, cfg.rahmenangebot, cfg.datenschutz]) assert.ok(html.includes(z.replace(/&/g, '&amp;')), z.slice(0, 30));
+  assert.ok(html.includes(`${leads.length} Leads`));
+  assert.equal((html.match(/MUSTER · zur Freigabe/g) || []).length, 4);
+  assert.match(html, /Wahrzeichen-Serie/);
+  assert.match(html, /Unterschrift/);
 });

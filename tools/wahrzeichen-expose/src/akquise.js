@@ -68,10 +68,10 @@ export function bauePost(lead, cfg, { entwurf = false } = {}) {
   return { ok: true, markiert: fehlt.length > 0, absaetze: vorlage(l, cfg).filter(Boolean), lead: l };
 }
 
-function briefHtml(post, absender, cfg, datum) {
+function briefHtml(post, absender, cfg, datum, muster = false) {
   const l = post.lead;
   const mark = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>');
-  return `<section class="page"><div class="balken"></div>
+  return `<section class="page"><div class="balken"></div>${muster ? '<div class="muster">MUSTER · zur Freigabe</div>' : ''}
     <div class="rueck">${esc(absender.rueckzeile)}</div>
     <div class="adr"><div class="empf"><strong>${mark(l.betreiber.replace(/\s*\(.*\)/, ''))}</strong><br>${mark(l.zielfunktion)}<br>${l.anschrift.split(',').map((x) => mark(x.trim())).join('<br>')}</div>
       <div class="absender"><strong>${esc(absender.name)}</strong><br>${esc(absender.zeile1)}<br>${esc(absender.strasse)}<br>${esc(absender.ort)}<br>Tel. ${esc(absender.telefon)}<br>${esc(absender.email)}</div></div>
@@ -125,6 +125,78 @@ function serieHtml(absender, cfg) {
     <footer><span>${esc(absender.rueckzeile)}</span><span>USt-IdNr. ${esc(absender.ustid)}</span></footer></section>`;
 }
 
+const BRIEFARTEN = [['center', 'Einzelcenter / Fachmarktzentrum'], ['zentrale', 'Eigentümer mit mehreren Standorten (mit Konzeptblatt)'], ['wohnung', 'Wohnungsunternehmen / Genossenschaft'], ['kommune', 'Kommune / Gartenschau']];
+
+/** Freigabemappe: Checkliste, Lead-Übersicht, je ein Muster pro Briefart, Unterschriftsseite. */
+export function freigabeSektionen(leads, cfg, absender, datum) {
+  const zeile = (a, b, c) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  const jena = leads.find((l) => l.typ === 'zentrale' && l.regionalbezug);
+  const entscheidungen = [
+    ['Kostenlose Skizze anbieten', cfg.skizzeAngebot, 'config/akquise.json → skizzeAngebot'],
+    ['Preisorientierung nennen', cfg.preisorientierung, 'preisorientierung (leer = kein Preis im Brief)'],
+    ['Rahmenangebot ankündigen', cfg.rahmenangebot, 'rahmenangebot (Staffel noch nicht kalkuliert!)'],
+    ['Zahlungsplan im Konzeptblatt', cfg.eckdaten.Zahlung, 'eckdaten.Zahlung'],
+    ['Pilotstandort-Idee Jena (Entwurf, nicht von dir)', jena ? jena.regionalbezug : '–', 'akquise/leads.csv → Spalte regionalbezug'],
+    ['Datenschutzhinweis im Brief', cfg.datenschutz, 'datenschutz'],
+  ];
+  const cover = `<section class="page"><div class="balken"></div>
+    <h1>Freigabemappe Direktakquise</h1><div class="linie"><i></i><span>${esc(absender.name)} · Stand ${datum}</span></div>
+    <p>Diese Mappe zeigt, was in den Akquisebriefen steht und wen ich anschreiben würde. Nichts geht raus, bevor Sie hier abgezeichnet haben. Enthalten: Entscheidungsliste, Lead-Übersicht (${leads.length} Leads), ${BRIEFARTEN.length} Muster-Anschreiben, Freigabeseite.</p>
+    <h3>BITTE ENTSCHEIDEN: WAS IM BRIEF ZUGESAGT WIRD</h3>
+    <table class="entsch"><tr><th>Punkt</th><th>Text im Brief</th><th>ok / ändern</th></tr>
+    ${entscheidungen.map(([a, b]) => zeile(`<strong>${esc(a)}</strong>`, esc(b), '☐ ok &nbsp; ☐ ändern')).join('')}</table>
+    <p class="klein" style="margin-top:4mm">Versand ausschließlich per Post. Werbe-E-Mails ohne Einwilligung sind auch gegenüber Unternehmen unzulässig (§ 7 UWG). Dies ist keine Rechtsberatung.</p>
+    <footer><span>${esc(absender.rueckzeile)}</span><span>Freigabemappe</span></footer></section>`;
+
+  const nach = (f) => Object.entries(leads.reduce((m, l) => ((m[f(l) || '–'] = (m[f(l) || '–'] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1]);
+  const prio1 = leads.filter((l) => l.prio === '1').sort((a, b) => Number(a.id) - Number(b.id));
+  const kurzB = (b) => b.replace(/\s*\(.*\)/, '');
+  const uebersicht = `<section class="page"><div class="balken"></div>
+    <h1>Lead-Übersicht</h1><div class="linie"><i></i><span>${leads.length} Leads bundesweit · vollständige Liste: akquise/leads.csv</span></div>
+    <h3>NACH GRUPPE</h3><p class="klein">${nach((l) => l.gruppe).map(([k, v]) => `${esc(k === '–' ? 'Einzelleads' : k)}: ${v}`).join(' · ')}</p>
+    <h3>NACH BUNDESLAND</h3><p class="klein">${nach((l) => l.land).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ')}</p>
+    <h3>PRIORITÄT 1 (${prio1.length} Leads: zuerst anschreiben)</h3>
+    <table class="entsch"><tr><th>Objekt</th><th>Ort</th><th>Land</th><th>Betreiber / Eigentümer</th></tr>
+    ${prio1.map((l) => `<tr><td>${esc(kurz(l.objekt))}</td><td>${esc(l.ort)}</td><td>${esc(l.land)}</td><td>${esc(kurzB(l.betreiber))}</td></tr>`).join('')}</table>
+    <p class="klein" style="margin-top:3mm">Betreiber teils nur laut Wikipedia oder Pressemeldung: vor Versand im Impressum prüfen. Ansprechpartner stehen nur als Funktion in der Liste.</p>
+    <footer><span>${esc(absender.rueckzeile)}</span><span>Freigabemappe</span></footer></section>`;
+
+  const muster = BRIEFARTEN.flatMap(([typ, titel]) => {
+    const l = leads.find((x) => x.typ === typ && x.prio === '1') || leads.find((x) => x.typ === typ);
+    if (!l) return [];
+    const post = bauePost(l, cfg, { entwurf: true });
+    return [briefHtml(post, absender, cfg, datum, true), ...(typ === 'zentrale' ? [serieHtml(absender, cfg)] : [])];
+  });
+
+  const freigabe = `<section class="page"><div class="balken"></div>
+    <h1>Freigabe</h1><div class="linie"><i></i><span>Direktakquise ${esc(absender.name)}</span></div>
+    <p>☐ &nbsp;Freigegeben wie vorgelegt</p><p>☐ &nbsp;Freigegeben mit Änderungen (siehe Anmerkungen)</p><p>☐ &nbsp;Nicht freigegeben</p>
+    <h3>ANMERKUNGEN</h3><div class="zeilen"></div>
+    <h3>NACH DER FREIGABE</h3>
+    <ol class="schritte"><li>Anschrift der Betreiberfirma aus dem Impressum in die Lead-Liste eintragen.</li><li>Pro Lead die Figuren-Idee (Regionalbezug) schreiben und prüfen.</li><li>Briefe erzeugen, ausdrucken, unterschreiben, per Post versenden.</li><li>Nach 7–10 Tagen telefonisch nachfassen und den Status in der Liste führen. Widerspruch = sofort Sperre.</li></ol>
+    <div class="unterschrift"><div>Ort, Datum</div><div>Unterschrift</div></div>
+    <footer><span>${esc(absender.rueckzeile)}</span><span>Freigabemappe</span></footer></section>`;
+  return [cover, uebersicht, ...muster, freigabe];
+}
+
+/** HTML + (falls Playwright da ist) PDF schreiben. */
+async function schreibe(sektionen, name, extraCss = '') {
+  const css = readFileSync(join(ROOT, 'src/expose.css'), 'utf8') + 'mark{background:#fff3a3;padding:0 1mm} ol.schritte{padding-left:6mm;margin:0} ol.schritte li{margin-bottom:2.4mm;font-size:10.4pt} table.sb td{font-size:9.6pt} .dsgvo{margin-top:2mm} .sig{margin-top:7mm} .page{padding-top:16mm} p{margin-bottom:2.8mm}' + extraCss;
+  mkdirSync(join(ROOT, 'out'), { recursive: true });
+  const htmlPfad = join(ROOT, 'out', `${name}.html`);
+  writeFileSync(htmlPfad, `<!doctype html><html lang="de"><meta charset="utf-8"><title>${name}</title><style>${css}</style><body>${sektionen.join('')}</body></html>`);
+  console.log(`HTML: ${htmlPfad}`);
+  try {
+    const { chromium } = createRequire(import.meta.url)('playwright');
+    const b = await chromium.launch(); const pg = await b.newPage();
+    await pg.goto(pathToFileURL(htmlPfad).href);
+    await pg.pdf({ path: htmlPfad.replace('.html', '.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+    await b.close(); console.log(`PDF:  ${htmlPfad.replace('.html', '.pdf')}`);
+  } catch { console.log('PDF nicht erzeugt (Playwright fehlt). HTML im Browser öffnen → Drucken → Als PDF.'); }
+}
+
+const FREIGABE_CSS = '.muster{position:absolute;top:11mm;right:20mm;font:700 8.5pt "DejaVu Sans",sans-serif;color:#a84a1c;border:.4mm solid #a84a1c;padding:1mm 3mm;border-radius:1mm} table.entsch{width:100%;border-collapse:collapse;font-size:9pt} .entsch th{background:#2a2522;color:#fff;text-align:left;padding:2mm 2.4mm} .entsch td{padding:2mm 2.4mm;border-bottom:.2mm solid #d9d0c0;background:#fff;vertical-align:top} .zeilen{height:62mm;background:repeating-linear-gradient(#fff0 0 9mm,#b9ada0 9mm 9.3mm)} .unterschrift{display:grid;grid-template-columns:1fr 1fr;gap:14mm;margin-top:22mm} .unterschrift div{border-top:.3mm solid #2a2522;padding-top:1.5mm;font-size:8.5pt;color:#6b655e}';
+
 export async function main(argv) {
   const entwurf = argv.includes('--entwurf');
   const alle = argv.includes('--alle');
@@ -137,6 +209,7 @@ export async function main(argv) {
   const absender = JSON.parse(readFileSync(join(ROOT, 'config/absender.json'), 'utf8'));
   const datum = new Date().toISOString().slice(0, 10).split('-').reverse().join('.');
   console.log(`Leads: ${leads.length} von ${gesamt.length} (Filter) aus ${quelle}`);
+  if (argv.includes('--freigabe')) return schreibe(freigabeSektionen(leads, cfg, absender, datum), `Freigabemappe_${new Date().toISOString().slice(0, 10)}`, FREIGABE_CSS);
 
   const sektionen = [], uebersprungen = [];
   for (const lead of leads) {
@@ -150,19 +223,7 @@ export async function main(argv) {
   uebersprungen.forEach((u) => console.log(`  – ${u}`));
   if (!sektionen.length) { console.log('\nTipp: In akquise/leads.csv Spalten "anschrift" und "regionalbezug" ausfüllen (Kopie als leads.local.csv), oder mit --entwurf Platzhalter-Briefe ansehen.'); return; }
 
-  const css = readFileSync(join(ROOT, 'src/expose.css'), 'utf8') + 'mark{background:#fff3a3;padding:0 1mm} ol.schritte{padding-left:6mm;margin:0} ol.schritte li{margin-bottom:2.4mm;font-size:10.4pt} table.sb td{font-size:9.6pt} .dsgvo{margin-top:6mm} .page{padding-top:16mm} p{margin-bottom:3mm}';
-  mkdirSync(join(ROOT, 'out'), { recursive: true });
-  const name = `Akquisebriefe_${new Date().toISOString().slice(0, 10)}${entwurf ? '_ENTWURF' : ''}`;
-  const htmlPfad = join(ROOT, 'out', `${name}.html`);
-  writeFileSync(htmlPfad, `<!doctype html><html lang="de"><meta charset="utf-8"><title>${name}</title><style>${css}</style><body>${sektionen.join('')}</body></html>`);
-  console.log(`HTML: ${htmlPfad}`);
-  try {
-    const { chromium } = createRequire(import.meta.url)('playwright');
-    const b = await chromium.launch(); const pg = await b.newPage();
-    await pg.goto(pathToFileURL(htmlPfad).href);
-    await pg.pdf({ path: htmlPfad.replace('.html', '.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
-    await b.close(); console.log(`PDF:  ${htmlPfad.replace('.html', '.pdf')}  (eine Seite pro Brief)`);
-  } catch { console.log('PDF nicht erzeugt (Playwright fehlt). HTML im Browser öffnen → Drucken → Als PDF.'); }
+  await schreibe(sektionen, `Akquisebriefe_${new Date().toISOString().slice(0, 10)}${entwurf ? '_ENTWURF' : ''}`);
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await main(process.argv.slice(2));

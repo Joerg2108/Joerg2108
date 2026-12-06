@@ -24,6 +24,14 @@ node src/akquise.js --gruppe=MEC --max=5 --entwurf    # die ersten 5 MEC-Leads
 
 Die Liste ist nach Priorität sortiert, dann nach ID.
 
+## Zum Abzeichnen: Freigabemappe
+
+```bash
+npm run freigabe    # -> out/Freigabemappe_<Datum>.pdf (8 Seiten)
+```
+
+Entscheidungsliste mit Ankreuzfeldern (kostenlose Skizze, Preis, Rahmenangebot, Zahlungsplan, Jena-Entwurf, Datenschutz), Lead-Übersicht, je ein **MUSTER-Brief pro Briefart** (Einzelcenter, Eigentümer mit Konzeptblatt, Wohnungsunternehmen, Kommune) und eine Freigabe-/Unterschriftsseite. Änderungen machst du in `config/akquise.json` und `akquise/leads.csv`, dann Mappe neu erzeugen.
+
 ## Ablauf (je Lead ca. 15 Minuten)
 
 1. `leads.csv` nach `leads.local.csv` kopieren (die lokale Datei wird nicht ins Repo committet).
