@@ -75,6 +75,7 @@ ein Bild → `create_image_post`. Danach `create_story` mit dem Story-Bild. URL-
 
 Der Back-Office-Strang postet ab jetzt aus **`posts-backoffice.json`** (B01, B02 …) statt aus `posts.json`:
 Karussells im Design „kräftig & bunt“ (ab B16/W14, 06.12.2026; davor Schwarz/Gold), „Sie“-Ansprache, echte Screenshots aus den Demos,
+Hooks (ab 08.12.2026): Bei offenen Beiträgen wurde teils die erste Caption-Zeile geschärft (Original in `hook_original`). `hook_b` ist eine Alternativ-Zeile für spätere A/B-Tests und wird beim täglichen Posten NICHT verwendet; gepostet wird immer `caption` unverändert.
 geprüft auf Zeichengrenzen, KI-Floskeln, UWG und Layout. Protokoll weiterhin in `posted.json`
 (die alten IDs 001 … bleiben als Verlauf). Die noch nicht geposteten Einträge der alten `posts.json`
 werden nicht mehr verwendet.

@@ -259,7 +259,8 @@
     ],
     "story": "backoffice/B17/story.jpg",
     "caption": "TÜV seit Wochen abgelaufen, und der Streifenwagen ist trotzdem im Einsatz. Wer merkt das zuerst?\n\nIm Alltag steht so ein Termin oft im Kalender von einem einzelnen Kollegen. Oder auf einem Zettel im Handschuhfach.\n\nIm Back Office für Sicherheitsunternehmen hat jedes Fahrzeug seinen Eintrag: Kennzeichen, Typ, Fahrer, Kilometerstand, TÜV/HU und Versicherung. Abgelaufene Termine erscheinen als Warnung ganz oben. Und Sie sehen sofort, welcher Wagen im Einsatz, verfügbar oder in der Werkstatt ist.\n\nTesten Sie die Live-Demo für Sicherheitsunternehmen ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#sicherheitsdienst #wachdienst #objektschutz #34a #sicherheitsunternehmen #einsatzplanung #digitalisierung #backoffice #fuhrpark #streifendienst",
-    "alt_text": "Karussell in Schwarz und Gold über die Fahrzeugverwaltung im Back Office für Sicherheitsdienste, mit Screenshot der Fahrzeugliste und TÜV-Warnung."
+    "alt_text": "Karussell in Schwarz und Gold über die Fahrzeugverwaltung im Back Office für Sicherheitsdienste, mit Screenshot der Fahrzeugliste und TÜV-Warnung.",
+    "hook_b": "Ein abgelaufener TÜV fällt meist erst bei der Kontrolle auf. Das geht auch früher."
   },
   {
     "id": "B18",
@@ -273,8 +274,10 @@
       "backoffice/B18/folie-5.jpg"
     ],
     "story": "backoffice/B18/story.jpg",
-    "caption": "Montag, 8 Uhr. Wie steht Ihr Betrieb gerade da? Wissen Sie es, oder ist es eher ein Gefühl?\n\nOhne zentrales System heißt die Antwort: Rechnungsprogramm öffnen, Excel-Liste suchen, im Postfach nach Anfragen schauen.\n\nIm Back Office zeigt die Startseite alles auf einen Blick: Umsatz im Monat und im Jahr, offene und überfällige Rechnungen, offene Angebote, neue Anfragen, Ausgaben und das Ergebnis. Mit einem Klick sind Sie dort, wo es etwas zu tun gibt.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #unternehmensführung #kennzahlen",
-    "alt_text": "Karussell in Schwarz und Gold über das Dashboard im Back Office mit Umsatz, offenen Posten, Angeboten und Anfragen auf einen Blick."
+    "caption": "Montag, 8 Uhr. Drei Programme offen, und Sie wissen immer noch nicht, wie Ihr Betrieb dasteht.\n\nOhne zentrales System heißt die Antwort: Rechnungsprogramm öffnen, Excel-Liste suchen, im Postfach nach Anfragen schauen.\n\nIm Back Office zeigt die Startseite alles auf einen Blick: Umsatz im Monat und im Jahr, offene und überfällige Rechnungen, offene Angebote, neue Anfragen, Ausgaben und das Ergebnis. Mit einem Klick sind Sie dort, wo es etwas zu tun gibt.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #unternehmensführung #kennzahlen",
+    "alt_text": "Karussell in Schwarz und Gold über das Dashboard im Back Office mit Umsatz, offenen Posten, Angeboten und Anfragen auf einen Blick.",
+    "hook_original": "Montag, 8 Uhr. Wie steht Ihr Betrieb gerade da? Wissen Sie es, oder ist es eher ein Gefühl?",
+    "hook_b": "Wie steht Ihr Betrieb heute da? Wenn die Antwort ein Gefühl ist, fehlt Ihnen der Überblick."
   },
   {
     "id": "B19",
@@ -289,7 +292,8 @@
     ],
     "story": "backoffice/B19/story.jpg",
     "caption": "Der Kunde überweist die Hälfte. Und Ihre Liste sagt entweder „bezahlt“ oder „offen“. Beides stimmt nicht.\n\nTeilzahlungen gehen in Tabellen schnell unter. Dann wird entweder zu früh gemahnt, oder der Rest wird nie eingefordert.\n\nIm Back Office erfassen Sie jede Zahlung einzeln. Die Rechnung steht dann auf „teilbezahlt“, mit dem offenen Restbetrag. Bleibt der Rest liegen, läuft er wie jede andere Forderung ins Mahnwesen.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #forderungsmanagement #liquidität",
-    "alt_text": "Karussell in Schwarz und Gold über Teilzahlungen im Back Office: Status teilbezahlt mit offenem Restbetrag in der Rechnungsübersicht."
+    "alt_text": "Karussell in Schwarz und Gold über Teilzahlungen im Back Office: Status teilbezahlt mit offenem Restbetrag in der Rechnungsübersicht.",
+    "hook_b": "Teilzahlung auf dem Konto, „offen“ in der Liste. Und dann geht die Mahnung zu früh raus."
   },
   {
     "id": "B20",
@@ -304,7 +308,8 @@
     ],
     "story": "backoffice/B20/story.jpg",
     "caption": "Budget aufgebraucht. Gemerkt bei der Schlussrechnung. Dann ist es zu spät.\n\nWenn Stunden auf Zetteln und das Budget im Kopf stehen, merkt man erst am Ende, ob ein Projekt sich gelohnt hat.\n\nIm Back Office hat jedes Projekt sein Budget, und ein Balken zeigt, wie viel davon schon in erfassten Stunden steckt. Dazu die offenen Aufgaben. Und die erfassten Zeiten rechnen Sie mit einem Klick ab.\n\nSo sprechen Sie mit Ihrem Kunden über Mehraufwand, solange noch Zeit dafür ist.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #projektmanagement #zeiterfassung",
-    "alt_text": "Karussell in Schwarz und Gold über Projekte im Back Office mit Budgetbalken, erfassten Stunden und Aufgaben."
+    "alt_text": "Karussell in Schwarz und Gold über Projekte im Back Office mit Budgetbalken, erfassten Stunden und Aufgaben.",
+    "hook_b": "Ob sich ein Projekt gelohnt hat, sehen viele erst bei der Schlussrechnung. Dann ist es zu spät."
   },
   {
     "id": "B21",
@@ -319,8 +324,10 @@
       "backoffice/B21/folie-6.jpg"
     ],
     "story": "backoffice/B21/story.jpg",
-    "caption": "Teilzeit, Vollzeit, Minijob. Wer hat diesen Monat wie viel gearbeitet, und passt das zum Vertrag?\n\nIm Sicherheitsdienst arbeiten oft alle Beschäftigungsarten im selben Team. Am Monatsende wird das schnell zur Puzzlearbeit.\n\nDie Stundenauswertung im Back Office zeigt je Mitarbeiter Schichten, Ist- und Soll-Stunden, den Saldo und die Nacht-, Sonntags- und Feiertagsstunden. Minijobs werden gegen die Grenze aus Ihren Einstellungen geprüft. Die Werte gehen als CSV an die Lohnbuchhaltung.\n\nDie Lohnabrechnung selbst macht weiterhin Ihr Lohnprogramm oder Ihre Steuerberatung.\n\nTesten Sie die Live-Demo für Sicherheitsunternehmen ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#sicherheitsdienst #wachdienst #objektschutz #34a #sicherheitsunternehmen #einsatzplanung #digitalisierung #backoffice #dienstplan #minijob #lohnbuchhaltung",
-    "alt_text": "Karussell in Schwarz und Gold über die Stundenauswertung im Back Office für Sicherheitsdienste mit Soll, Ist, Saldo und Zuschlagsstunden je Mitarbeiter."
+    "caption": "Minijob-Grenze überschritten, und keiner hat es gemerkt. Im Sicherheitsdienst passiert das schneller, als man denkt.\n\nIm Sicherheitsdienst arbeiten oft alle Beschäftigungsarten im selben Team. Am Monatsende wird das schnell zur Puzzlearbeit.\n\nDie Stundenauswertung im Back Office zeigt je Mitarbeiter Schichten, Ist- und Soll-Stunden, den Saldo und die Nacht-, Sonntags- und Feiertagsstunden. Minijobs werden gegen die Grenze aus Ihren Einstellungen geprüft. Die Werte gehen als CSV an die Lohnbuchhaltung.\n\nDie Lohnabrechnung selbst macht weiterhin Ihr Lohnprogramm oder Ihre Steuerberatung.\n\nTesten Sie die Live-Demo für Sicherheitsunternehmen ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#sicherheitsdienst #wachdienst #objektschutz #34a #sicherheitsunternehmen #einsatzplanung #digitalisierung #backoffice #dienstplan #minijob #lohnbuchhaltung",
+    "alt_text": "Karussell in Schwarz und Gold über die Stundenauswertung im Back Office für Sicherheitsdienste mit Soll, Ist, Saldo und Zuschlagsstunden je Mitarbeiter.",
+    "hook_original": "Teilzeit, Vollzeit, Minijob. Wer hat diesen Monat wie viel gearbeitet, und passt das zum Vertrag?",
+    "hook_b": "Teilzeit, Vollzeit, Minijob. Wer hat diesen Monat wie viel gearbeitet, und passt das zum Vertrag?"
   },
   {
     "id": "B22",
@@ -334,8 +341,10 @@
       "backoffice/B22/folie-5.jpg"
     ],
     "story": "backoffice/B22/story.jpg",
-    "caption": "Angebot geschickt. Und dann nie wieder nachgefragt. Das passiert häufiger, als man denkt.\n\nNachfassen fühlt sich unangenehm an. Dabei warten viele Kunden genau auf diese eine Erinnerung, weil sie es im Alltag selbst vergessen haben.\n\nIm Back Office zeigt das Dashboard alle offenen Angebote mit ihrer Summe. Sie sehen auf einen Blick, was noch auf eine Antwort wartet. Sagt der Kunde ja, wird aus dem Angebot ein Auftrag und daraus die Rechnung, ohne etwas abzutippen.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #angebot #vertrieb",
-    "alt_text": "Karussell in Schwarz und Gold über offene Angebote im Back Office-Dashboard und den Weg vom Angebot zum Auftrag zur Rechnung."
+    "caption": "Das Angebot ist raus. Und dann? In vielen Betrieben: nichts mehr.\n\nNachfassen fühlt sich unangenehm an. Dabei warten viele Kunden genau auf diese eine Erinnerung, weil sie es im Alltag selbst vergessen haben.\n\nIm Back Office zeigt das Dashboard alle offenen Angebote mit ihrer Summe. Sie sehen auf einen Blick, was noch auf eine Antwort wartet. Sagt der Kunde ja, wird aus dem Angebot ein Auftrag und daraus die Rechnung, ohne etwas abzutippen.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #angebot #vertrieb",
+    "alt_text": "Karussell in Schwarz und Gold über offene Angebote im Back Office-Dashboard und den Weg vom Angebot zum Auftrag zur Rechnung.",
+    "hook_original": "Angebot geschickt. Und dann nie wieder nachgefragt. Das passiert häufiger, als man denkt.",
+    "hook_b": "Viele Kunden warten nur auf eine Erinnerung. Schicken Sie sie?"
   },
   {
     "id": "B23",
@@ -349,8 +358,10 @@
       "backoffice/B23/folie-5.jpg"
     ],
     "story": "backoffice/B23/story.jpg",
-    "caption": "Umsatz ist schön. Aber was bleibt am Ende eigentlich übrig?\n\nIn vielen Betrieben stehen die Einnahmen im Rechnungsprogramm und die Ausgaben im Ordner. Das echte Ergebnis sieht man erst, wenn die Steuerberatung den Abschluss macht.\n\nIm Back Office erfassen Sie Ausgaben mit Beleg und Kategorie, Ihre Lieferanten sind gespeichert. Das Dashboard zeigt Ausgaben und Ergebnis neben dem Umsatz. Und die Einnahmen-Überschuss-Rechnung ist jederzeit auf Abruf da.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #finanzen #steuerberater",
-    "alt_text": "Karussell in Schwarz und Gold über Ausgaben, Lieferanten und Berichte im Back Office, damit Umsatz und Ergebnis an einem Ort stehen."
+    "caption": "Was bleibt am Ende übrig? Viele erfahren es erst von der Steuerberatung.\n\nIn vielen Betrieben stehen die Einnahmen im Rechnungsprogramm und die Ausgaben im Ordner. Das echte Ergebnis sieht man erst, wenn die Steuerberatung den Abschluss macht.\n\nIm Back Office erfassen Sie Ausgaben mit Beleg und Kategorie, Ihre Lieferanten sind gespeichert. Das Dashboard zeigt Ausgaben und Ergebnis neben dem Umsatz. Und die Einnahmen-Überschuss-Rechnung ist jederzeit auf Abruf da.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #finanzen #steuerberater",
+    "alt_text": "Karussell in Schwarz und Gold über Ausgaben, Lieferanten und Berichte im Back Office, damit Umsatz und Ergebnis an einem Ort stehen.",
+    "hook_original": "Umsatz ist schön. Aber was bleibt am Ende eigentlich übrig?",
+    "hook_b": "Umsatz ist schön. Aber was bleibt am Ende eigentlich übrig?"
   },
   {
     "id": "B24",
@@ -364,8 +375,10 @@
       "backoffice/B24/folie-5.jpg"
     ],
     "story": "backoffice/B24/story.jpg",
-    "caption": "Ihr Name, Ihre Farben, Ihre Domain. Ihr Back Office sieht aus wie Ihr Betrieb.\n\nFirmendaten, Logo, Farbe und Texte stellen Sie einmal ein. Danach tragen jede Rechnung, jedes Angebot und jede E-Mail Ihren Auftritt. Das Back Office läuft unter Ihrer eigenen Domain mit HTTPS, und E-Mails gehen mit Ihrem Absender raus.\n\nIhr Kunde sieht Ihren Betrieb und nicht den Namen eines Software-Anbieters.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #corporatedesign #branding",
-    "alt_text": "Karussell in Schwarz und Gold darüber, wie das Back Office mit Firmendaten, Logo, Farbe und eigener Domain den Auftritt des Betriebs trägt."
+    "caption": "Ihre Rechnungen sehen aus wie von der Stange? Sie sollten aussehen wie Ihr Betrieb.\n\nFirmendaten, Logo, Farbe und Texte stellen Sie einmal ein. Danach tragen jede Rechnung, jedes Angebot und jede E-Mail Ihren Auftritt. Das Back Office läuft unter Ihrer eigenen Domain mit HTTPS, und E-Mails gehen mit Ihrem Absender raus.\n\nIhr Kunde sieht Ihren Betrieb und nicht den Namen eines Software-Anbieters.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #corporatedesign #branding",
+    "alt_text": "Karussell in Schwarz und Gold darüber, wie das Back Office mit Firmendaten, Logo, Farbe und eigener Domain den Auftritt des Betriebs trägt.",
+    "hook_original": "Ihr Name, Ihre Farben, Ihre Domain. Ihr Back Office sieht aus wie Ihr Betrieb.",
+    "hook_b": "Ihr Name, Ihre Farben, Ihre Domain. Ihr Back Office sieht aus wie Ihr Betrieb."
   },
   {
     "id": "B25",
@@ -379,8 +392,10 @@
       "backoffice/B25/folie-5.jpg"
     ],
     "story": "backoffice/B25/story.jpg",
-    "caption": "Ihre Kunden stehen in einer Excel-Liste? Dann müssen Sie nichts neu eintippen.\n\nViele bleiben bei der alten Liste, weil sie denken, der Umstieg frisst Wochen. Muss er nicht.\n\nDie Liste wird als CSV exportiert und ins Back Office importiert. Im Business-Paket übernehme ich das für Sie, zusammen mit Ihrem Leistungskatalog. Sie starten mit einem fertig eingerichteten System und Ihren eigenen Daten.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #excel #kundendaten",
-    "alt_text": "Karussell in Schwarz und Gold über den Umzug von Kundendaten aus Excel per CSV-Import ins Back Office."
+    "caption": "„Der Umstieg frisst Wochen.“ Muss er nicht, wenn Ihre Kunden schon in Excel stehen.\n\nViele bleiben bei der alten Liste, weil sie denken, der Umstieg frisst Wochen. Muss er nicht.\n\nDie Liste wird als CSV exportiert und ins Back Office importiert. Im Business-Paket übernehme ich das für Sie, zusammen mit Ihrem Leistungskatalog. Sie starten mit einem fertig eingerichteten System und Ihren eigenen Daten.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #excel #kundendaten",
+    "alt_text": "Karussell in Schwarz und Gold über den Umzug von Kundendaten aus Excel per CSV-Import ins Back Office.",
+    "hook_original": "Ihre Kunden stehen in einer Excel-Liste? Dann müssen Sie nichts neu eintippen.",
+    "hook_b": "Ihre Kunden stehen in einer Excel-Liste? Dann müssen Sie nichts neu eintippen."
   },
   {
     "id": "B26",
@@ -395,7 +410,8 @@
     ],
     "story": "backoffice/B26/story.jpg",
     "caption": "Klartext: Das letzte Wochenende im Monat sollte nicht der Buchhaltung gehören.\n\nSamstag, Küchentisch, Belege. Rechnungen schreiben, Stunden zusammenzählen, Mahnungen nachholen. Das liegt selten an Faulheit, sondern an fehlenden Abläufen: Wenn jede Aufgabe von Hand angestoßen werden muss, bleibt sie liegen.\n\nIm Back Office laufen viele Dinge nebenbei: wiederkehrende Rechnungen, Mahnstufen mit Gebühren, Stunden aus dem Dienstplan und der DATEV-Export für die Steuerberatung.\n\nFeierabend statt Papierkram. Testen Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #feierabend #zeitsparen",
-    "alt_text": "Karussell in Schwarz und Gold mit dem Klartext, dass Monatsende kein Papierkram-Wochenende sein muss, und was ein Back Office automatisch erledigt."
+    "alt_text": "Karussell in Schwarz und Gold mit dem Klartext, dass Monatsende kein Papierkram-Wochenende sein muss, und was ein Back Office automatisch erledigt.",
+    "hook_b": "Samstag, Küchentisch, Belege. Wenn das Ihr Monatsende ist, liegt es nicht an Ihnen."
   },
   {
     "id": "B27",
@@ -410,7 +426,8 @@
     ],
     "story": "backoffice/B27/story.jpg",
     "caption": "Klartext: Excel ist ein gutes Werkzeug. Aber kein Back Office.\n\nSolange eine Person damit arbeitet, geht es. Sobald zwei oder drei an derselben Liste sitzen, kommen die Fragen: Wer hat zuletzt geändert? Welche Version ist aktuell? Warum ist die Rechnungsnummer doppelt?\n\nEin Back Office merkt sich, was passiert: Rechnungen werden festgeschrieben, Nummern sind lückenlos, jede Änderung wird protokolliert. Und über Rollen sieht jeder im Team nur das, was er braucht.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #excel #teamarbeit",
-    "alt_text": "Karussell in Schwarz und Gold mit dem Klartext Excel ist kein Back Office, mit typischen Grenzen von Tabellen und einem Screenshot der Benutzer- und Rollenverwaltung."
+    "alt_text": "Karussell in Schwarz und Gold mit dem Klartext Excel ist kein Back Office, mit typischen Grenzen von Tabellen und einem Screenshot der Benutzer- und Rollenverwaltung.",
+    "hook_b": "Wer hat die Liste zuletzt geändert? Wenn diese Frage öfter fällt, ist Excel zu klein geworden."
   },
   {
     "id": "B28",
@@ -425,8 +442,10 @@
       "backoffice/B28/folie-6.jpg"
     ],
     "story": "backoffice/B28/story.jpg",
-    "caption": "Vom Auftrag bis zur Rechnung. Im Sicherheitsdienst sind das oft vier Programme und ein Ordner.\n\nIm Back Office für Sicherheitsunternehmen ist es ein Weg: Die Anfrage kommt von Ihrer Website, daraus werden Angebot und Auftrag. Das Objekt bekommt Ansprechpartner, Dienstanweisungen und Kontrollpunkte. Der Dienstplan prüft Qualifikationen, Urlaub und Ruhezeiten, die Wächter-App dokumentiert jeden Rundgang. Am Monatsende rechnen Sie die Einsätze mit Zuschlägen ab.\n\nWas einmal eingetragen ist, wird nicht noch einmal erfasst.\n\nTesten Sie die Live-Demo für Sicherheitsunternehmen ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#sicherheitsdienst #wachdienst #objektschutz #34a #sicherheitsunternehmen #einsatzplanung #digitalisierung #backoffice #dienstplan #wachbuch",
-    "alt_text": "Karussell in Schwarz und Gold über den Weg eines Objektauftrags im Back Office für Sicherheitsdienste, mit Screenshots der Objektverwaltung und des Dienstplans."
+    "caption": "Vier Programme und ein Ordner, vom Auftrag bis zur Rechnung. Das geht auch in einem.\n\nIm Back Office für Sicherheitsunternehmen ist es ein Weg: Die Anfrage kommt von Ihrer Website, daraus werden Angebot und Auftrag. Das Objekt bekommt Ansprechpartner, Dienstanweisungen und Kontrollpunkte. Der Dienstplan prüft Qualifikationen, Urlaub und Ruhezeiten, die Wächter-App dokumentiert jeden Rundgang. Am Monatsende rechnen Sie die Einsätze mit Zuschlägen ab.\n\nWas einmal eingetragen ist, wird nicht noch einmal erfasst.\n\nTesten Sie die Live-Demo für Sicherheitsunternehmen ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#sicherheitsdienst #wachdienst #objektschutz #34a #sicherheitsunternehmen #einsatzplanung #digitalisierung #backoffice #dienstplan #wachbuch",
+    "alt_text": "Karussell in Schwarz und Gold über den Weg eines Objektauftrags im Back Office für Sicherheitsdienste, mit Screenshots der Objektverwaltung und des Dienstplans.",
+    "hook_original": "Vom Auftrag bis zur Rechnung. Im Sicherheitsdienst sind das oft vier Programme und ein Ordner.",
+    "hook_b": "Vom Auftrag bis zur Rechnung. Im Sicherheitsdienst sind das oft vier Programme und ein Ordner."
   },
   {
     "id": "B29",
@@ -440,8 +459,10 @@
       "backoffice/B29/folie-5.jpg"
     ],
     "story": "backoffice/B29/story.jpg",
-    "caption": "Rechenbeispiel: Was kostet ein Back Office in fünf Jahren?\n\nBasis-Paket: 1.500 € einmalig, dazu Hosting in Deutschland für 19 € im Monat. Macht in fünf Jahren 2.640 €, für beliebig viele Nutzer.\n\nZum Vergleich ein typisches Abo-Paket aus Rechnung, CRM, Zeiterfassung, Projekten und Dienstplan für drei Nutzer: rund 2.160 € im Jahr, also 10.800 € in fünf Jahren. Und mit jedem neuen Kollegen wird es teurer.\n\nWas zahlen Sie heute? Rechnen Sie es einmal nach. Testen Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n\n(Rechenbeispiel mit üblichen Listenpreisen, netto. Optionale Wartung nicht eingerechnet.)\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #softwarekosten #abofalle",
-    "alt_text": "Karussell in Schwarz und Gold mit einem Rechenbeispiel über fünf Jahre: Back Office für 2.640 Euro gegenüber einem typischen Abo-Paket für 10.800 Euro, netto."
+    "caption": "2.640 € in fünf Jahren, für beliebig viele Nutzer. So sieht die Rechnung aus.\n\nBasis-Paket: 1.500 € einmalig, dazu Hosting in Deutschland für 19 € im Monat. Macht in fünf Jahren 2.640 €, für beliebig viele Nutzer.\n\nZum Vergleich ein typisches Abo-Paket aus Rechnung, CRM, Zeiterfassung, Projekten und Dienstplan für drei Nutzer: rund 2.160 € im Jahr, also 10.800 € in fünf Jahren. Und mit jedem neuen Kollegen wird es teurer.\n\nWas zahlen Sie heute? Rechnen Sie es einmal nach. Testen Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n\n(Rechenbeispiel mit üblichen Listenpreisen, netto. Optionale Wartung nicht eingerechnet.)\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #softwarekosten #abofalle",
+    "alt_text": "Karussell in Schwarz und Gold mit einem Rechenbeispiel über fünf Jahre: Back Office für 2.640 Euro gegenüber einem typischen Abo-Paket für 10.800 Euro, netto.",
+    "hook_original": "Rechenbeispiel: Was kostet ein Back Office in fünf Jahren?",
+    "hook_b": "Rechenbeispiel: Was kostet ein Back Office in fünf Jahren?"
   },
   {
     "id": "B30",
@@ -456,7 +477,8 @@
     ],
     "story": "backoffice/B30/story.jpg",
     "caption": "Gekauft. Und dann? Eine berechtigte Frage, gerade bei Software ohne Abo.\n\nJedes Paket wird startklar übergeben: Installation auf Ihrem Server, Firmendaten, Logo, Nummernkreise und eine Einweisung oder Schulung.\n\nDanach entscheiden Sie: Sie betreiben das Back Office selbst, oder Sie nehmen Hosting in Deutschland für 19 bis 39 € im Monat und Wartung mit Updates für 49 bis 99 € im Monat dazu. Alle Preise netto. Die Software selbst bleibt ohne Abo.\n\nUnd bei Fragen sprechen Sie immer mit mir, nicht mit einer Hotline.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #hosting #software",
-    "alt_text": "Karussell in Schwarz und Gold darüber, was nach dem Kauf des Back Office passiert: Übergabe, optionales Hosting und optionale Wartung mit Preisen netto."
+    "alt_text": "Karussell in Schwarz und Gold darüber, was nach dem Kauf des Back Office passiert: Übergabe, optionales Hosting und optionale Wartung mit Preisen netto.",
+    "hook_b": "Software gekauft, und dann allein damit? Nicht bei mir."
   },
   {
     "id": "B31",
@@ -472,7 +494,8 @@
     ],
     "story": "backoffice/B31/story.jpg",
     "caption": "Neun Dinge, die Sie heute in der Live-Demo ausprobieren können. Ohne Anmeldung, ohne Verkaufsgespräch.\n\n1. Eine Rechnung in einer Minute\n2. Mahnwesen mit drei Stufen\n3. Anfragen von der Website\n4. Dienstplan mit Konfliktprüfung\n5. Stundenauswertung mit Zuschlägen\n6. Projekte mit Zeiten und Budget\n7. Berichte und DATEV-Export\n8. Ihr Design: Firmendaten, Farbe, Texte\n9. Website-Anbindung per Code-Schnipsel\n\nDer Rundgang steht direkt auf der Startseite der Demo. Speichern Sie den Beitrag für später. Testen Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #livedemo #software",
-    "alt_text": "Karussell in Schwarz und Gold mit neun Funktionen, die man in der Live-Demo des Back Office ohne Anmeldung ausprobieren kann."
+    "alt_text": "Karussell in Schwarz und Gold mit neun Funktionen, die man in der Live-Demo des Back Office ohne Anmeldung ausprobieren kann.",
+    "hook_b": "Eine Rechnung in einer Minute? Testen Sie es selbst, ohne Anmeldung."
   },
   {
     "id": "B32",
@@ -487,7 +510,8 @@
     ],
     "story": "backoffice/B32/story.jpg",
     "caption": "„Wo war nochmal die Rechnung von letztem Monat?“ Eine Frage, die in vielen Büros fünf Minuten kostet.\n\nRechnungen im einen Ordner, Angebote im anderen, Kundendaten irgendwo in der Mail. Jede Rückfrage am Telefon wird zur Suche.\n\nIm Back Office gibt es oben auf jeder Seite ein Suchfeld. Strg + K, Namen tippen, und Sie finden Kunden, Rechnungen, Angebote und Projekte. Auch, während der Kunde noch am Telefon ist.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #zeitsparen #ordnung",
-    "alt_text": "Karussell in Schwarz und Gold über die zentrale Suche im Back Office, mit der Kunden, Rechnungen und Projekte über ein Suchfeld gefunden werden."
+    "alt_text": "Karussell in Schwarz und Gold über die zentrale Suche im Back Office, mit der Kunden, Rechnungen und Projekte über ein Suchfeld gefunden werden.",
+    "hook_b": "Jede Rückfrage am Telefon wird zur Suche? Das muss nicht sein."
   },
   {
     "id": "B33",
@@ -498,7 +522,8 @@
     ],
     "story": "backoffice/B33/story.jpg",
     "caption": "Einmal zahlen. Beliebig viele Nutzer. Und Ihre Daten bleiben bei Ihnen.\n\nDas sind die drei Grundsätze hinter meinem Back Office. Rechnungen mit XRechnung, Mahnwesen, Dienstplan mit Arbeitszeitprüfung und DATEV-Export, alles an einem Ort, ohne monatliches Abo für die Software.\n\nFeierabend statt Papierkram. Testen Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #feierabendstattpapierkram #ohneabo",
-    "alt_text": "Schwarzes Bild mit goldener Schrift: Einmal zahlen. Beliebig viele Nutzer. Darunter ein kurzer Text zum Back Office von Jörg Noack."
+    "alt_text": "Schwarzes Bild mit goldener Schrift: Einmal zahlen. Beliebig viele Nutzer. Darunter ein kurzer Text zum Back Office von Jörg Noack.",
+    "hook_b": "Kein Abo. Keine Nutzergrenze. Und Ihre Daten bleiben bei Ihnen."
   },
   {
     "id": "B34",
@@ -512,7 +537,9 @@
       "backoffice/B34/folie-5.jpg"
     ],
     "story": "backoffice/B34/story.jpg",
-    "caption": "Angebot, Auftrag, Rechnung. Und dreimal dieselben Positionen abtippen?\n\nWer Dokumente von Hand kopiert, riskiert bei jeder Kopie einen Fehler: eine falsche Menge, ein alter Preis, ein vergessener Rabatt.\n\nIm Back Office ist es ein Vorgang. Das Angebot entsteht aus Ihrem Leistungskatalog, mit einem Klick wird es zum Auftrag und mit einem weiteren zur Rechnung, inklusive XRechnung und GiroCode. Alles bleibt verknüpft, Sie sehen jederzeit, woher eine Rechnung kommt.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #angebot #rechnungschreiben",
-    "alt_text": "Karussell in Schwarz und Gold über den Weg vom Angebot über den Auftrag zur Rechnung im Back Office ohne Abtippen."
+    "caption": "Angebot, Auftrag, Rechnung. Dreimal abtippen heißt dreimal die Chance auf einen Fehler.\n\nWer Dokumente von Hand kopiert, riskiert bei jeder Kopie einen Fehler: eine falsche Menge, ein alter Preis, ein vergessener Rabatt.\n\nIm Back Office ist es ein Vorgang. Das Angebot entsteht aus Ihrem Leistungskatalog, mit einem Klick wird es zum Auftrag und mit einem weiteren zur Rechnung, inklusive XRechnung und GiroCode. Alles bleibt verknüpft, Sie sehen jederzeit, woher eine Rechnung kommt.\n\nTesten Sie die Live-Demo ohne Anmeldung: Link in Bio. Oder schreiben Sie mir „DEMO“ per DM.\n.\n.\n.\n#backoffice #rechnungen #buchhaltung #kleinunternehmen #selbstständig #digitalisierung #büroorganisation #dienstleister #angebot #rechnungschreiben",
+    "alt_text": "Karussell in Schwarz und Gold über den Weg vom Angebot über den Auftrag zur Rechnung im Back Office ohne Abtippen.",
+    "hook_original": "Angebot, Auftrag, Rechnung. Und dreimal dieselben Positionen abtippen?",
+    "hook_b": "Angebot, Auftrag, Rechnung. Und dreimal dieselben Positionen abtippen?"
   }
 ]
