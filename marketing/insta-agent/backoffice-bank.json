@@ -1423,7 +1423,7 @@
         "typ": "titel",
         "eyebrow": "Back Office",
         "headline": "Montag, 8 Uhr.",
-        "akzent": "Wie steht der Betrieb?",
+        "akzent": "Drei Programme offen. Kein Überblick.",
         "text": "Was die Startseite Ihres Back Office zeigt, bevor der erste Kaffee kalt ist.",
         "punkte": [],
         "projekt": ""
@@ -1504,7 +1504,7 @@
         "typ": "titel",
         "eyebrow": "Back Office",
         "headline": "Der Kunde zahlt die Hälfte.",
-        "akzent": "Und dann?",
+        "akzent": "„Bezahlt“ oder „offen“? Beides falsch.",
         "text": "Warum Teilzahlungen in vielen Listen untergehen, und wie Sie den Rest nicht vergessen.",
         "punkte": [],
         "projekt": ""
@@ -1664,8 +1664,8 @@
       {
         "typ": "titel",
         "eyebrow": "Für Sicherheitsdienste",
-        "headline": "Minijobber zu viel eingeplant?",
-        "akzent": "Besser jetzt als bei der Lohnabrechnung.",
+        "headline": "Minijob-Grenze gerissen.",
+        "akzent": "Und keiner hat es gemerkt.",
         "text": "Wie die Stundenauswertung Soll, Ist und Grenzen je Mitarbeiter zeigt.",
         "punkte": [],
         "projekt": ""
@@ -1835,8 +1835,8 @@
       {
         "typ": "titel",
         "eyebrow": "Back Office",
-        "headline": "Umsatz ist schön.",
-        "akzent": "Was bleibt übrig?",
+        "headline": "Viel Umsatz.",
+        "akzent": "Und trotzdem bleibt nichts übrig?",
         "text": "Warum Ausgaben ins selbe System gehören wie Ihre Rechnungen.",
         "punkte": [],
         "projekt": ""
@@ -1916,8 +1916,8 @@
       {
         "typ": "titel",
         "eyebrow": "Back Office",
-        "headline": "Ihr Name. Ihre Farben.",
-        "akzent": "Ihre Domain.",
+        "headline": "Rechnungen von der Stange?",
+        "akzent": "Ihr Logo, Ihre Farben, Ihre Domain.",
         "text": "Warum Ihr Back Office aussieht wie Ihr Betrieb und nicht wie eine fremde Software.",
         "punkte": [],
         "projekt": ""
@@ -1998,8 +1998,8 @@
         "typ": "titel",
         "eyebrow": "Back Office",
         "headline": "400 Kunden in Excel.",
-        "akzent": "Alles neu eintippen?",
-        "text": "Nein. Wie Ihre vorhandenen Daten ins Back Office kommen.",
+        "akzent": "Keiner muss neu eingetippt werden.",
+        "text": "Wie Ihre vorhandenen Daten ins Back Office kommen.",
         "punkte": [],
         "projekt": ""
       },
@@ -2077,9 +2077,9 @@
       {
         "typ": "titel",
         "eyebrow": "Klartext",
-        "headline": "Monatsende heißt Papierkram?",
-        "akzent": "Muss nicht sein.",
-        "text": "Warum das letzte Wochenende im Monat nicht der Buchhaltung gehören sollte.",
+        "headline": "Das letzte Wochenende im Monat",
+        "akzent": "gehört nicht der Buchhaltung.",
+        "text": "Warum der Monatsabschluss kein Wochenendprojekt sein muss.",
         "punkte": [],
         "projekt": ""
       },
@@ -2239,8 +2239,8 @@
       {
         "typ": "titel",
         "eyebrow": "Für Sicherheitsdienste",
-        "headline": "Vom Auftrag bis zur Rechnung.",
-        "akzent": "In einem System.",
+        "headline": "Vier Programme und ein Ordner.",
+        "akzent": "Vom Auftrag bis zur Rechnung.",
         "text": "Wie der Weg eines Objektauftrags im Back Office aussieht.",
         "punkte": [],
         "projekt": ""
@@ -2330,8 +2330,8 @@
       {
         "typ": "titel",
         "eyebrow": "Rechenbeispiel",
-        "headline": "Fünf Jahre.",
-        "akzent": "Was kostet das wirklich?",
+        "headline": "2.640 € in fünf Jahren.",
+        "akzent": "Für beliebig viele Nutzer.",
         "text": "Einmalpreis plus Hosting gegen ein typisches Abo-Paket. Offen gerechnet.",
         "punkte": [],
         "projekt": ""
@@ -2703,7 +2703,7 @@
         "typ": "titel",
         "eyebrow": "Back Office",
         "headline": "Angebot, Auftrag, Rechnung.",
-        "akzent": "Dreimal dasselbe abtippen?",
+        "akzent": "Dreimal abtippen. Dreimal Fehlerrisiko.",
         "text": "Wie ein Vorgang im Back Office von Station zu Station wandert.",
         "punkte": [],
         "projekt": ""

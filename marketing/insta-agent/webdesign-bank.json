@@ -1353,8 +1353,8 @@
       {
         "typ": "titel",
         "eyebrow": "Mein Ansatz",
-        "headline": "Ein gutes Angebot",
-        "akzent": "ist die halbe Miete.",
+        "headline": "Ein gutes Angebot ist die halbe Miete.",
+        "akzent": "Die andere Hälfte bleibt liegen.",
         "text": "Die andere Hälfte: dass die richtigen Leute es online finden, verstehen und buchen. Die übernehme ich.",
         "punkte": [],
         "projekt": ""
@@ -2487,8 +2487,8 @@
       {
         "typ": "titel",
         "eyebrow": "Sichtbarkeit",
-        "headline": "Website und Google-Profil.",
-        "akzent": "Zwei Teile, ein Auftritt.",
+        "headline": "Website: 18 Uhr. Google: 20 Uhr.",
+        "akzent": "Und der Kunde ruft gar nicht an.",
         "text": "Warum beides zusammenpassen sollte, wenn Kunden Sie in der Nähe suchen.",
         "punkte": [],
         "projekt": ""
@@ -2568,9 +2568,9 @@
       {
         "typ": "titel",
         "eyebrow": "Webdesign",
-        "headline": "Impressum und Datenschutz.",
-        "akzent": "Lästig, aber Pflichtteil.",
-        "text": "Wie diese Seiten auf Ihrer Website klar aufbereitet werden, ohne dass sie stören.",
+        "headline": "Impressum lästig?",
+        "akzent": "Fehlt es, wird es abmahnfähig.",
+        "text": "Wie Impressum und Datenschutz auf Ihrer Website klar aufbereitet werden, ohne dass sie stören.",
         "punkte": [],
         "projekt": ""
       },
@@ -2811,8 +2811,8 @@
       {
         "typ": "titel",
         "eyebrow": "Webdesign · Jörg Noack",
-        "headline": "Ein Kopf,",
-        "akzent": "der alles zusammenhält.",
+        "headline": "Website, Texte, Social Media.",
+        "akzent": "Ein Ansprechpartner für alles.",
         "text": "Konzept, Website, Texte, Social Media und Back Office. Ein Ansprechpartner, der es auch umsetzt.",
         "punkte": [],
         "projekt": ""
@@ -2851,8 +2851,8 @@
       {
         "typ": "titel",
         "eyebrow": "Webdesign",
-        "headline": "„Über uns“ wird gelesen.",
-        "akzent": "Mehr als Sie denken.",
+        "headline": "„Wir sind ein dynamisches Team.“",
+        "akzent": "Sagt jede Firma. Und damit nichts.",
         "text": "Warum Besucher wissen wollen, mit wem sie es zu tun haben.",
         "punkte": [],
         "projekt": ""
