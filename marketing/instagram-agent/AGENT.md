@@ -79,7 +79,7 @@ geprüft auf Zeichengrenzen, KI-Floskeln, UWG und Layout. Protokoll weiterhin in
 (die alten IDs 001 … bleiben als Verlauf). Die noch nicht geposteten Einträge der alten `posts.json`
 werden nicht mehr verwendet.
 
-Hooks (ab 08.12.2026): Bei offenen Beiträgen wurde teils die erste Caption-Zeile geschärft (Original in `hook_original`). `hook_b` ist eine Alternativ-Zeile für spätere A/B-Tests und wird beim täglichen Posten NICHT verwendet; gepostet wird immer `caption` unverändert. Am 09.12.2026 wurden außerdem die Überschriften auf Folie 1 von B18, B19, B21, B23–B26, B28, B29, B34, W18, W33, W34, W37 und W38 geschärft und neu gerendert (Quelle: `*-bank.json` auf Branch `claude/upbeat-curie-td1txg`). Bild-Pfade bleiben gleich.
+Hooks (ab 08.12.2026): Bei offenen Beiträgen wurde teils die erste Caption-Zeile geschärft (Original in `hook_original`). `hook_b` ist eine Alternativ-Zeile für spätere A/B-Tests und wird beim täglichen Posten NICHT verwendet; gepostet wird immer `caption` unverändert. Am 09.12.2026 wurden außerdem die Überschriften auf Folie 1 von B18, B19, B21, B23–B26, B28, B29, B34, W18, W33, W34, W37 und W38 geschärft und neu gerendert (Quelle: `*-bank.json` auf Branch `claude/upbeat-curie-td1txg`). Bild-Pfade bleiben gleich. Ebenfalls am 09.12.2026: Alle offenen Beiträge (B17–B34, W17–W44, Folien und Storys) im verfeinerten Design „edition“ neu gerendert (gleiche Farben, dazu Editorial-Raster, Papierkörnung, Fortschrittsbalken, Geräte-Mockups). Texte unverändert.
 
 | Datei | Inhalt |
 |---|---|
