@@ -78,7 +78,7 @@ async function schriften() {
 }
 
 const esc = (s = "") =>
-  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  String(s).replace(/ (€|%)/g, "\u00a0$1").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // Je länger die Zeile, desto kleiner die Schrift – verhindert Überlauf schon im Ansatz.
 function groesse(text, typ) {
@@ -88,6 +88,12 @@ function groesse(text, typ) {
   if (n <= 30) return 92;
   if (n <= 45) return 78;
   return 66;
+}
+
+// Größte Schrift, bei der das längste Wort noch in eine Zeile passt (Archivo Black ist breit).
+function maxWort(text = "", breite = 0.74) {
+  const l = Math.max(1, ...String(text).replace(/ (€|%)/g, "\u00a0$1").split(/ +/).map((w) => w.length));
+  return Math.floor(880 / (l * breite));
 }
 
 function folieHtml(f, i, anzahl, marke, story = false, start = 0) {
@@ -109,8 +115,11 @@ function folieHtml(f, i, anzahl, marke, story = false, start = 0) {
       : "";
 
   return `
-  <section class="folie typ-${f.typ}${story ? " story" : ""} farbe-${(start + i) % (marke.design.paletten?.length || 1)}" style="--h:${hGr}px;--a:${aGr}px">
+  <section class="folie typ-${f.typ}${story ? " story" : ""} farbe-${(start + i) % (marke.design.paletten?.length || 1)}" style="--h:${hGr}px;--a:${aGr}px;--hmax:${maxWort(f.headline)}px;--amax:${maxWort(f.akzent, 0.62)}px">
     <div class="linie"></div>
+    <div class="korn"></div>
+    <div class="deko">${story || f.typ === "titel" || f.typ === "cta" ? "" : String(i + 1).padStart(2, "0")}</div>
+    <div class="kopf"><span class="marke-klein">${esc(marke.website ?? "")}</span>${anzahl > 1 && !story ? `<span class="fortschritt">${Array.from({ length: anzahl }, (_, k) => `<i class="${k <= i ? "an" : ""}"></i>`).join("")}</span><span class="zaehler">${String(i + 1).padStart(2, "0")}<small> / ${String(anzahl).padStart(2, "0")}</small></span>` : ""}</div>
     <div class="inhalt">
       ${f.eyebrow ? `<div class="eyebrow">${esc(f.eyebrow)}</div>` : ""}
       <h1 class="headline">${esc(f.headline)}</h1>
@@ -189,7 +198,9 @@ body{font-family:${text};background:#000}
 .story{height:${STORY_H}px;padding:250px 96px 400px 120px}
 .story .text{font-size:42px}
 .story .eyebrow{position:static}
-${d.stil === "kraeftig" ? kraeftigCss(d) : ""}
+.korn,.deko,.kopf{display:none}
+${d.stil === "kraeftig" || d.stil === "edition" ? kraeftigCss(d) : ""}
+${d.stil === "edition" ? editionCss(d) : ""}
 </style></head><body>
 ${abschnitte}
 </body></html>`;
@@ -229,6 +240,98 @@ body{font-family:${text}}
 .browserleiste i{background:var(--bg)}
 .browserleiste span{color:var(--bg);font-weight:600}
 .handy{border:10px solid var(--fg);box-shadow:12px 12px 0 var(--ak)}
+`;
+}
+
+// Design „edition“: baut auf „kräftig“ auf – Editorial-Raster, Papierkörnung, Haarlinien,
+// Fortschrittsbalken, große Hintergrundziffern und realistische Geräte-Mockups.
+const KORN = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`
+)}")`;
+function editionCss(d) {
+  const titel = `"${d.schrift_titel}", "Archivo", system-ui, sans-serif`;
+  const text = `"${d.schrift_text}", system-ui, sans-serif`;
+  const mix = (farbe, pct) => `color-mix(in srgb, ${farbe} ${pct}%, transparent)`;
+  return `
+.folie{padding:176px 88px 60px 88px;
+  background:radial-gradient(900px 700px at 100% 0%, var(--fl) 0%, transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(0,0,0,.10) 100%), var(--bg)}
+.folie::after{display:none}
+.korn{display:block;position:absolute;inset:0;background-image:${KORN};background-size:300px;opacity:.22;mix-blend-mode:multiply;pointer-events:none;z-index:3}
+/* große Ziffer im Hintergrund */
+.deko{display:block;position:absolute;right:-30px;bottom:40px;font-family:${titel};font-size:560px;line-height:.8;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:3px ${mix("var(--fg)", 14)};pointer-events:none;z-index:0}
+.typ-titel .deko,.typ-cta .deko{right:-250px;bottom:-250px;width:620px;height:620px;border-radius:50%;
+  border:34px solid var(--ak);-webkit-text-stroke:0}
+.typ-projekt .deko{display:none}
+.story .deko{right:-300px;bottom:150px;width:620px;height:620px;border-radius:50%;border:34px solid var(--ak);-webkit-text-stroke:0}
+.story.typ-projekt .deko{display:none}
+.story.typ-projekt.folie{padding-top:260px}
+/* Kopfzeile: Website links, Fortschritt rechts, Haarlinie darunter */
+.kopf{display:flex;position:absolute;left:88px;right:88px;top:64px;height:56px;align-items:center;gap:28px;z-index:2;
+  border-bottom:2px solid ${mix("var(--fg)", 22)};padding-bottom:22px;box-sizing:content-box}
+.marke-klein{font-family:${text};font-weight:700;font-size:21px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg);opacity:.85;margin-right:auto}
+.fortschritt{display:flex;gap:8px}
+.fortschritt i{width:46px;height:6px;border-radius:3px;background:${mix("var(--fg)", 22)}}
+.fortschritt i.an{background:var(--fg)}
+.zaehler{font-family:${titel};font-size:26px;color:var(--fg);letter-spacing:.02em;min-width:96px;text-align:right}
+.zaehler small{font-size:20px;opacity:.6}
+.seite{display:none}
+/* Eyebrow: Punkt + Text + Haarlinie statt Farbblock */
+.eyebrow{background:none;color:var(--fg);padding:0;gap:18px;font-size:23px;letter-spacing:.26em;font-weight:800;margin-bottom:40px;align-self:stretch;display:flex;align-items:center}
+.eyebrow::before{display:block;content:"";width:16px;height:16px;border-radius:50%;background:var(--ak);flex:none}
+.eyebrow::after{content:"";flex:1;height:2px;background:${mix("var(--fg)", 22)}}
+.typ-titel .eyebrow{position:static}
+.typ-titel .inhalt{justify-content:center}
+.headline{font-size:min(calc(var(--h)*1.1), var(--hmax));line-height:.96;letter-spacing:-.03em}
+.typ-titel .headline{font-size:min(calc(var(--h)*1.2), var(--hmax))}
+.akzent{font-size:min(calc(var(--a)*1.04), var(--amax));margin-top:22px;letter-spacing:-.01em}
+.text{font-size:38px;line-height:1.42;font-weight:500;margin-top:40px;max-width:860px;color:var(--gd)}
+.typ-titel .text{border-left:6px solid var(--ak);padding-left:28px;margin-top:48px}
+/* Liste: große Ziffern, Haarlinien */
+.punkte{gap:0;margin-top:44px}
+.punkte li{gap:34px;align-items:center;padding:26px 0;border-bottom:2px solid ${mix("var(--fg)", 25)};font-size:38px;font-weight:600;line-height:1.28}
+.punkte li:first-child{border-top:2px solid ${mix("var(--fg)", 25)}}
+.nr{font-size:54px;min-width:84px;color:var(--ak);letter-spacing:-.03em}
+/* Zahl */
+.typ-zahl .headline{font-size:min(calc(var(--h)*1.18), var(--hmax));letter-spacing:-.05em}
+.typ-zahl .akzent{border-top:2px solid ${mix("var(--fg)", 25)};padding-top:26px;margin-top:30px}
+/* Fuß */
+.fuss{gap:38px}
+.leiste{border-top:2px solid ${mix("var(--fg)", 22)};padding-top:28px}
+.badge{width:58px;height:58px;font-size:22px}
+.wischen{font-size:24px;gap:22px}
+.pfeil{width:72px;height:72px;font-size:32px}
+.cta-knopf{font-size:30px;padding:30px 58px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45)}
+.cta-knopf::after{content:"  →"}
+/* Mockups: Bühne + weiche, mehrlagige Schatten */
+.typ-projekt.folie{padding-top:160px}
+.mockup{flex:1 1 0;height:auto;min-height:330px;margin-top:40px}
+.browser{bottom:9%;display:flex;flex-direction:column;width:76%}
+.browser img{flex:1;height:auto;min-height:0}
+.handy{height:92%;width:auto;aspect-ratio:9/19}
+.mockup::before{content:"";position:absolute;left:-24px;right:-24px;top:48px;bottom:0;border-radius:28px;background:${mix("var(--fg)", 10)}}
+.browser{border:none;border-radius:16px;background:#fff;top:0;
+  box-shadow:0 2px 0 rgba(255,255,255,.4) inset,0 50px 90px -30px rgba(0,0,0,.55),0 18px 36px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.10)}
+.browserleiste{background:#ECEDEF;height:44px;border-bottom:1px solid #d9dadd}
+.browserleiste i{width:13px;height:13px;background:#ff5f57}
+.browserleiste i:nth-child(2){background:#febc2e}.browserleiste i:nth-child(3){background:#28c840}
+.browserleiste span{color:#555;background:#fff;border-radius:8px;padding:5px 18px;font-weight:500;font-size:17px}
+.handy{border:12px solid #0e0e10;border-radius:48px;box-shadow:0 0 0 2px #2b2b2f,0 50px 90px -26px rgba(0,0,0,.6),0 18px 36px -16px rgba(0,0,0,.4)}
+.handy::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0e0e10;z-index:2}
+/* Story */
+.story{padding:260px 88px 420px 88px}
+.story .kopf{top:150px}
+.story .headline{font-size:min(calc(var(--h)*1.3), var(--hmax))}
+.story .akzent{font-size:min(calc(var(--a)*1.2), var(--amax))}
+.story .text{font-size:46px}
+.story .deko{bottom:330px}
+.story.typ-titel .deko{bottom:260px}
+.story .mockup::before{display:none}
+.story.typ-projekt .mockup{flex:1 1 0;height:auto;margin-top:40px;margin-bottom:28px}
+.story .handy{width:auto;height:100%}
+.story .cta-knopf::after{content:none}
+.story .cta-knopf{font-size:34px}
 `;
 }
 
