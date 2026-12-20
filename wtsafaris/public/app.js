@@ -4,6 +4,15 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+// Texte je Seitensprache (<html lang>), Deutsch als Standard
+const T = {
+  de: { open: 'Menü öffnen', close: 'Menü schließen', voice: 'Stimme', name: 'Bitte gib deinen Namen an.', email: 'Bitte gib eine gültige E-Mail-Adresse an.', phone: 'Bitte prüfe deine Telefonnummer.', message: 'Erzähl uns in ein paar Sätzen von deiner Reiseidee (mind. 10 Zeichen).', consent: 'Bitte stimme der Verarbeitung deiner Angaben zu.', sent: 'Ich melde mich innerhalb von 24 Stunden persönlich bei dir. Bis dahin: Pack schon mal das Fernglas ein.', fail: 'Da ist etwas schiefgelaufen. Bitte versuch es erneut oder schreib per WhatsApp an +254 712 845397.', offline: 'Keine Verbindung. Bitte prüfe dein Internet und versuch es erneut.' },
+  en: { open: 'Open menu', close: 'Close menu', voice: 'Review', name: 'Please enter your name.', email: 'Please enter a valid email address.', phone: 'Please check your phone number.', message: 'Tell us about your trip idea in a few sentences (at least 10 characters).', consent: 'Please agree to the processing of your details.', sent: 'I will get back to you personally within 24 hours. Until then: start packing your binoculars.', fail: 'Something went wrong. Please try again or message us on WhatsApp at +254 712 845397.', offline: 'No connection. Please check your internet and try again.' },
+  it: { open: 'Apri menu', close: 'Chiudi menu', voice: 'Recensione', name: 'Inserisci il tuo nome.', email: 'Inserisci un indirizzo email valido.', phone: 'Controlla il tuo numero di telefono.', message: 'Raccontaci la tua idea di viaggio in poche frasi (almeno 10 caratteri).', consent: 'Acconsenti al trattamento dei tuoi dati.', sent: 'Ti rispondo personalmente entro 24 ore. Nel frattempo: prepara il binocolo.', fail: 'Qualcosa è andato storto. Riprova o scrivici su WhatsApp al +254 712 845397.', offline: 'Nessuna connessione. Controlla internet e riprova.' },
+};
+const LANG = document.documentElement.lang;
+const t = T[LANG] || T.de;
+
 $('#year').textContent = new Date().getFullYear();
 
 /* Fotos fehlen (z. B. vor dem ersten Build): Illustration zeigen bzw. Bildfläche leer lassen */
@@ -27,7 +36,7 @@ const menu = $('#menu');
 const outside = [$('main'), $('footer')];
 function setMenu(open) {
   burger.setAttribute('aria-expanded', open);
-  burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  burger.setAttribute('aria-label', open ? t.close : t.open);
   document.body.classList.toggle('menu-open', open);
   outside.forEach((el) => (el.inert = open));
   if (open) {
@@ -82,7 +91,7 @@ updateSteps();
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('role', 'tab');
-    b.setAttribute('aria-label', `Stimme ${i + 1}`);
+    b.setAttribute('aria-label', `${t.voice} ${i + 1}`);
     b.addEventListener('click', () => goTo(i));
     dotsWrap.append(b);
     return b;
@@ -150,11 +159,11 @@ $$('.accordion details').forEach((d, _, all) => d.addEventListener('toggle', () 
   const status = $('.form__status', form);
   const success = $('#form-success');
   const rules = {
-    name: (v) => (v.trim().length >= 2 ? '' : 'Bitte gib deinen Namen an.'),
-    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Bitte gib eine gültige E-Mail-Adresse an.'),
-    phone: (v) => (!v.trim() || /^[+()\d\s/-]{6,30}$/.test(v.trim()) ? '' : 'Bitte prüfe deine Telefonnummer.'),
-    message: (v) => (v.trim().length >= 10 ? '' : 'Erzähl uns in ein paar Sätzen von deiner Reiseidee (mind. 10 Zeichen).'),
-    consent: (_, el) => (el.checked ? '' : 'Bitte stimme der Verarbeitung deiner Angaben zu.'),
+    name: (v) => (v.trim().length >= 2 ? '' : t.name),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : t.email),
+    phone: (v) => (!v.trim() || /^[+()\d\s/-]{6,30}$/.test(v.trim()) ? '' : t.phone),
+    message: (v) => (v.trim().length >= 10 ? '' : t.message),
+    consent: (_, el) => (el.checked ? '' : t.consent),
   };
   function showError(name, msg) {
     const el = form.elements[name];
@@ -184,20 +193,20 @@ $$('.accordion details').forEach((d, _, all) => d.addEventListener('toggle', () 
       const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.ok) {
-        if (!json.mailed) $('p', success).textContent = 'Ich melde mich innerhalb von 24 Stunden persönlich bei dir. Bis dahin: Pack schon mal das Fernglas ein.';
+        if (!json.mailed) $('p', success).textContent = t.sent;
         form.hidden = true;
         success.hidden = false;
         success.focus();
         return;
       }
       if (json.errors) {
-        Object.entries(json.errors).forEach(([n, m]) => showError(n, m));
+        Object.entries(json.errors).forEach(([n, m]) => showError(n, LANG === 'de' ? m : t[n] || m));
         form.elements[Object.keys(json.errors)[0]]?.focus();
       } else {
-        status.textContent = json.error || 'Da ist etwas schiefgelaufen. Bitte versuch es erneut oder schreib per WhatsApp an +254 712 845397.';
+        status.textContent = (LANG === 'de' && json.error) || t.fail;
       }
     } catch {
-      status.textContent = 'Keine Verbindung. Bitte prüfe dein Internet und versuch es erneut.';
+      status.textContent = t.offline;
     } finally {
       form.classList.remove('is-loading');
     }
