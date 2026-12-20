@@ -194,7 +194,7 @@ $$('.accordion details').forEach((d, _, all) => d.addEventListener('toggle', () 
         Object.entries(json.errors).forEach(([n, m]) => showError(n, m));
         form.elements[Object.keys(json.errors)[0]]?.focus();
       } else {
-        status.textContent = json.error || 'Da ist etwas schiefgelaufen. Bitte versuch es erneut oder schreib an hallo@wtsafaris.de.';
+        status.textContent = json.error || 'Da ist etwas schiefgelaufen. Bitte versuch es erneut oder schreib per WhatsApp an +254 712 845397.';
       }
     } catch {
       status.textContent = 'Keine Verbindung. Bitte prüfe dein Internet und versuch es erneut.';

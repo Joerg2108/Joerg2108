@@ -249,7 +249,7 @@ body.menu-open { overflow: hidden; }
 .direct a { font: 400 clamp(22px, 2vw, 28px)/1.3 var(--serif); text-decoration: none; letter-spacing: -.01em; width: fit-content; }
 .direct a:hover { color: var(--accent); }
 .direct span { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
-.direct .direct__label { margin-top: 28px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.direct .direct__label { margin-top: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .direct .direct__name { margin-top: 0; font-size: 16px; color: var(--ink); }
 .direct .direct__mail { font: 400 16px/1.4 var(--sans); }
 .direct small { font: 400 14px/1 var(--sans); color: var(--ink-2); }
