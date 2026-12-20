@@ -42,7 +42,15 @@ Fehlt ein Foto (z. B. ohne Internet beim Build), zeigt die Seite automatisch die
 Fotografen: Evan Jones (Hero), Eric Heininger (Über mich), Jorge Tung (Migration), Wynand Uys (Okavango), Mulberry Digital (Sansibar).
 Eigene Fotos: Datei gleichen Namens ablegen oder die Liste in `scripts/fetch-images.js` anpassen.
 
-## Deployment (z. B. Render, Region Frankfurt)
+## Deployment auf Netlify (live: https://wtsafaris.netlify.app)
+
+- Projekt `wtsafaris`, Konfiguration in `netlify.toml`: Build lädt die Fotos, veröffentlicht `public/`.
+- Kontakt-API: `netlify/functions/contact.mjs` unter `/api/contact`, gleiche Validierung wie der Express-Server (`lib/contact.js`).
+- Anfragen landen in Netlify Blobs, Store `submissions`, Region `eu-central-1` (Frankfurt). Ansehen unter Data & Storage > Blobs.
+- Rate-Limit: 5 Anfragen pro Minute und IP (Netlify-Config der Function).
+- Für Mails im Netlify-Dashboard die SMTP-Variablen (Tabelle oben) mit Scope „Functions“ setzen und neu deployen.
+
+## Alternative: eigener Node-Server (z. B. Render, Region Frankfurt)
 
 Web Service mit Root `wtsafaris`, Build `npm ci --omit=dev`, Start `node server.js`, Health-Check `/healthz`.
 Für dauerhaft gespeicherte Anfragen eine Disk einhängen und `DATA_DIR` darauf zeigen lassen (im Free-Tarif gehen Daten bei jedem Deploy verloren).
