@@ -1,6 +1,8 @@
 // Kontakt-API auf Netlify: validieren, in Netlify Blobs (EU) speichern, Bestätigungsmail senden
 import { getStore } from '@netlify/blobs';
 import contact from '../../lib/contact.js';
+// Statischer Import, damit der Bundler nodemailer ins Function-Paket aufnimmt (require in lib/ allein reicht nicht)
+import 'nodemailer';
 
 const { validate, sendMails } = contact;
 // Region bei jedem Zugriff angeben, sonst landen/suchen die Daten in us-east-2
