@@ -1,7 +1,7 @@
 {
   "name": "wtsafaris",
   "version": "1.0.0",
-  "description": "Landingpage WT Safaris mit Kontakt-API",
+  "description": "Landingpage Wildnis Tours and Safaris mit Kontakt-API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

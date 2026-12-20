@@ -1,4 +1,4 @@
-// WT Safaris: statische Landingpage + Kontakt-API (Speichern + Bestätigungsmail)
+// Wildnis Tours and Safaris: statische Landingpage + Kontakt-API (Speichern + Bestätigungsmail)
 const path = require('node:path');
 const fs = require('node:fs');
 const express = require('express');
@@ -49,7 +49,7 @@ app.post('/api/contact', express.json({ limit: '16kb' }), async (req, res) => {
 
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, () => console.log(`WT Safaris läuft auf http://localhost:${port}${process.env.SMTP_HOST ? '' : ' (ohne SMTP: keine Mails)'}`));
+  app.listen(port, () => console.log(`Wildnis Tours and Safaris läuft auf http://localhost:${port}${process.env.SMTP_HOST ? '' : ' (ohne SMTP: keine Mails)'}`));
 }
 
 module.exports = { app, validate, SUBMISSIONS };

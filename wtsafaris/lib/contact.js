@@ -2,7 +2,7 @@
 const nodemailer = require('nodemailer');
 
 const OWNER_EMAIL = process.env.OWNER_EMAIL || '';
-const MAIL_FROM = process.env.MAIL_FROM || 'WT Safaris <hallo@wtsafaris.de>';
+const MAIL_FROM = process.env.MAIL_FROM || 'Wildnis Tours and Safaris <hallo@wtsafaris.de>';
 
 const mailer = process.env.SMTP_HOST
   ? nodemailer.createTransport({
@@ -47,7 +47,7 @@ async function sendMails(entry) {
       'danke für deine Nachricht! Ich melde mich innerhalb von 24 Stunden (werktags) persönlich bei dir, ' +
       'um einen Termin für dein kostenloses Erstgespräch zu finden.\n\n' +
       `Deine Nachricht:\n${entry.message}\n\n` +
-      'Bis bald,\nWiebke Thomsen\nWT Safaris · wtsafaris.de',
+      'Bis bald,\nWiebke Thomsen\nWildnis Tours and Safaris · wtsafaris.de',
   });
   if (OWNER_EMAIL) {
     await mailer.sendMail({

@@ -1,4 +1,4 @@
-// WT Safaris · Interaktionen (ohne Abhängigkeiten)
+// Wildnis Tours and Safaris · Interaktionen (ohne Abhängigkeiten)
 document.documentElement.classList.add('js');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);

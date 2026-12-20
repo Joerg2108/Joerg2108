@@ -1,4 +1,4 @@
-# WT Safaris · Landingpage
+# Wildnis Tours and Safaris · Landingpage
 
 Statische Landingpage (HTML/CSS/JS, ohne Framework) plus kleiner Node.js-Server für das Kontaktformular.
 
@@ -28,7 +28,7 @@ npm test
 | `PORT` | Port (Standard 3000) |
 | `DATA_DIR` | Speicherort der Anfragen (auf Render: Disk-Pfad, z. B. `/var/data`) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Mailserver; ohne `SMTP_HOST` werden keine Mails verschickt |
-| `MAIL_FROM` | Absender, z. B. `WT Safaris <hallo@wtsafaris.de>` |
+| `MAIL_FROM` | Absender, z. B. `Wildnis Tours and Safaris <hallo@wtsafaris.de>` |
 | `OWNER_EMAIL` | Empfänger der Benachrichtigung |
 | `TRUST_PROXY` | `1` hinter einem Proxy (Render, Nginx), damit das Rate-Limit echte IPs sieht |
 
