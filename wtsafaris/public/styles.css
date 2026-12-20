@@ -377,3 +377,17 @@ body.menu-open { overflow: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Cookie-Einstellungen */
+.cookie { position: fixed; inset: auto auto clamp(16px, 2.5vw, 32px) clamp(16px, 2.5vw, 32px); z-index: 50; width: min(440px, calc(100vw - 32px)); margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); box-shadow: 0 20px 50px rgba(26, 26, 26, .22); font-size: 14px; }
+.cookie h2 { margin: 0 0 8px; font: 400 22px/1.2 var(--serif); }
+.cookie p { margin: 0 0 12px; color: var(--ink-2); }
+.cookie a { color: var(--accent); }
+.cookie__more summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.cookie__opt { display: flex; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.cookie__opt input { margin-top: 3px; accent-color: var(--accent); }
+.cookie__opt strong { display: block; color: var(--ink); }
+.cookie__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cookie__actions .btn { flex: 1 1 auto; }
+.footer__btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.footer__btn:hover { text-decoration: underline; }

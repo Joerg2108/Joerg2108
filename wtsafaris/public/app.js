@@ -212,3 +212,22 @@ $$('.accordion details').forEach((d, _, all) => d.addEventListener('toggle', () 
     }
   });
 })();
+
+// Cookie-Einstellungen: Auswahl liegt in localStorage (technisch notwendig, keine Einwilligung nötig)
+(() => {
+  const dlg = $('#cookie');
+  if (!dlg) return;
+  const KEY = 'wt-consent';
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+  const sync = (c) => { dlg.querySelector('[name=stats]').checked = !!c?.stats; dlg.querySelector('[name=media]').checked = !!c?.media; };
+  dlg.addEventListener('close', () => {
+    const v = dlg.returnValue;
+    if (!v) return; // Escape: nichts speichern, Banner kommt beim nächsten Besuch wieder
+    const all = v === 'all', none = v === 'none';
+    const c = { v: 1, date: new Date().toISOString(), stats: all || (!none && dlg.querySelector('[name=stats]').checked), media: all || (!none && dlg.querySelector('[name=media]').checked) };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
+    sync(c);
+  });
+  $$('[data-cookie-open]').forEach((b) => b.addEventListener('click', () => { sync(read()); dlg.returnValue = ''; dlg.show(); }));
+  if (!read()) dlg.show();
+})();
