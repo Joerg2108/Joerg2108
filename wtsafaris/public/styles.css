@@ -156,6 +156,8 @@ body.menu-open { overflow: hidden; }
 .card__list li { padding: 6px 0 6px 26px; position: relative; }
 .card__list li::before { content: ''; position: absolute; left: 0; top: 15px; width: 12px; height: 1px; background: var(--accent); }
 .card__foot { margin: auto 0 0; font: italic 400 17px var(--serif); color: var(--accent); }
+.offer__more { max-width: 720px; margin: 56px auto 0; text-align: center; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
+.offer__more strong { color: var(--ink); font-weight: 600; }
 
 /* Process */
 .process__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(48px, 8vw, 120px); }

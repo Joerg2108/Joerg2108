@@ -10,8 +10,8 @@ const PHOTOS = [
   ['hero', 'photo-1728042107033-76b13feac547', '3:4', [700, 1100, 1600]], // Evan Jones
   ['about', 'photo-1557178985-891ca9b9b01c', '4:5', [600, 1000]], // Eric Heininger
   ['migration', 'photo-1564101160531-4838e8a5f4e7', '3:2', [600, 1000]], // Jorge Tung
-  ['okavango', 'photo-1531208853003-c1ec1b8a81d7', '3:2', [600, 1000]], // Wynand Uys
-  ['beach', 'photo-1575999502951-4ab25b5ca889', '3:2', [600, 1000]], // Mulberry Digital
+  ['elefant', 'photo-1559417050-039d66224d3d', '3:2', [600, 1000]],
+  ['serengeti', 'photo-1728042107033-76b13feac547', '3:2', [600, 1000]], // Evan Jones (Hero-Motiv quer)
 ];
 
 async function main() {

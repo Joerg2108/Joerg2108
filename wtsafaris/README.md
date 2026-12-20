@@ -39,7 +39,7 @@ Die Fotos stammen von Unsplash (Unsplash License: kommerziell frei, keine Namens
 Die Seite liefert sie danach selbst aus, Besucher bauen also keine Verbindung zu Unsplash auf.
 Fehlt ein Foto (z. B. ohne Internet beim Build), zeigt die Seite automatisch die SVG-Illustration bzw. eine ruhige Farbfläche.
 
-Fotografen: Evan Jones (Hero), Eric Heininger (Über mich), Jorge Tung (Migration), Wynand Uys (Okavango), Mulberry Digital (Sansibar).
+Fotografen: Evan Jones (Hero), Eric Heininger (Über mich), Jorge Tung (Migration), Elefant: Unsplash photo-1559417050-039d66224d3d.
 Eigene Fotos: Datei gleichen Namens ablegen oder die Liste in `scripts/fetch-images.js` anpassen.
 
 ## Deployment auf Netlify (live: https://wtsafaris.netlify.app)
