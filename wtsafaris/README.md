@@ -39,7 +39,7 @@ Die Fotos stammen von Unsplash (Unsplash License: kommerziell frei, keine Namens
 Die Seite liefert sie danach selbst aus, Besucher bauen also keine Verbindung zu Unsplash auf.
 Fehlt ein Foto (z. B. ohne Internet beim Build), zeigt die Seite automatisch die SVG-Illustration bzw. eine ruhige Farbfläche.
 
-Fotografen: Evan Jones (Hero), Joaquín Rivero (Über mich), Jorge Tung (Migration), Wynand Uys (Okavango), Mulberry Digital (Sansibar).
+Fotografen: Evan Jones (Hero), Eric Heininger (Über mich), Jorge Tung (Migration), Wynand Uys (Okavango), Mulberry Digital (Sansibar).
 Eigene Fotos: Datei gleichen Namens ablegen oder die Liste in `scripts/fetch-images.js` anpassen.
 
 ## Deployment (z. B. Render, Region Frankfurt)
@@ -49,7 +49,6 @@ Für dauerhaft gespeicherte Anfragen eine Disk einhängen und `DATA_DIR` darauf 
 
 ## Vor dem Livegang austauschen
 
-- `og.png` (Vorschaubild für Social Media) zeigt noch die Illustration. Nach dem ersten Build neu erzeugen, z. B. als Screenshot des Heros mit Foto.
 - Name, Zahlen, Bewertungen, Preise, Telefonnummer: alles Platzhalter, bitte mit echten Werten ersetzen (Bewertungen nur echte, sonst UWG-Problem).
 - `impressum.html` und `datenschutz.html` mit echten Angaben füllen, Insolvenzabsicherer eintragen.
 - Social-Links im Footer.
