@@ -283,7 +283,7 @@ body.menu-open { overflow: hidden; }
 .success p { color: rgba(250, 248, 245, .82); margin: 0; max-width: 30em; }
 
 /* Footer */
-.footer { background: var(--ink); color: rgba(250, 248, 245, .7); padding: 96px 0 40px; font-size: 15px; }
+.footer { background: var(--ink); color: rgba(250, 248, 245, .7); padding: 96px 0 112px; font-size: 15px; }
 .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 72px; }
 .logo--light { color: var(--bg); flex-direction: column; align-items: flex-start; gap: 16px; }
 .logo--light img { width: 112px; height: 112px; }
@@ -341,6 +341,14 @@ body.menu-open { overflow: hidden; }
   .accordion__body { padding-right: 0; }
   .footer__bottom { flex-direction: column; }
 }
+/* Schwebender WhatsApp-Button (unter dem Mobilmenü, z-index 40 < 45) */
+.wa { position: fixed; right: clamp(16px, 2.5vw, 32px); bottom: clamp(16px, 2.5vw, 32px); z-index: 40; display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font: 500 15px/1 var(--sans); box-shadow: 0 10px 30px rgba(26, 26, 26, .22); animation: wa-in .6s var(--ease) 1.2s both; transition: transform .3s var(--ease), box-shadow .3s; }
+.wa svg { width: 26px; height: 26px; flex: none; }
+.wa:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(26, 26, 26, .28); }
+.wa:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@keyframes wa-in { from { opacity: 0; transform: translateY(24px) scale(.9); } }
+@media (max-width: 520px) { .wa { width: 56px; padding: 0; justify-content: center; } .wa__label { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
