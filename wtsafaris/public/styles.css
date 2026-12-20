@@ -113,6 +113,8 @@ body.menu-open { overflow: hidden; }
 .trust__list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px 40px; padding-block: 30px; font-size: 14px; color: var(--ink-2); }
 .trust__list li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .trust__list strong { font: 400 26px/1 var(--serif); color: var(--ink); letter-spacing: -.02em; }
+.trust__link { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: inherit; text-decoration: none; }
+.trust__link:hover span:last-child { text-decoration: underline; }
 .stars { color: var(--accent); letter-spacing: 2px; font-size: 13px; }
 
 /* About */
