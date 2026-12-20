@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Elefant am Wasserloch im Okavango-Delta bei Sonnenaufgang">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9D3C6"/>
+      <stop offset=".5" stop-color="#E9DCC3"/>
+      <stop offset=".62" stop-color="#F3E6CF"/>
+    </linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FB2A6"/>
+      <stop offset="1" stop-color="#1E5945"/>
+    </linearGradient>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#s)"/>
+  <circle cx="250" cy="520" r="60" fill="#FBF1DE"/>
+  <path d="M0 600 C120 580 260 592 400 584 S680 570 800 590 V640 H0Z" fill="#7F907F"/>
+  <path d="M0 620 H800 V1000 H0Z" fill="url(#w)"/>
+  <g fill="#23302A">
+    <path d="M430 620 c-6 -40 -2 -80 14 -106 c18 -30 56 -44 100 -44 c40 0 78 12 100 36 c24 26 30 64 26 112 h-22 l-4 -50 l-14 50 h-24 l-2 -46 h-70 l-6 48 h-24 l-4 -52 c-12 18 -16 34 -18 52Z"/>
+    <path d="M444 520 c-16 4 -32 20 -36 40 c-4 24 2 48 -6 66 c-4 10 -14 12 -20 6 l4 -6 c4 2 6 0 8 -4 c4 -16 -2 -40 2 -64 c4 -26 22 -46 48 -52Z"/>
+    <path d="M470 500 c-10 14 -12 34 -2 50 c8 12 22 16 32 10 c-10 -20 -14 -40 -12 -62Z" opacity=".7"/>
+  </g>
+  <g fill="#23302A" opacity=".28" transform="translate(0 1240) scale(1 -1)">
+    <path d="M430 620 c-6 -40 -2 -80 14 -106 c18 -30 56 -44 100 -44 c40 0 78 12 100 36 c24 26 30 64 26 112 h-22 l-4 -50 l-14 50 h-24 l-2 -46 h-70 l-6 48 h-24 l-4 -52 c-12 18 -16 34 -18 52Z"/>
+  </g>
+  <g stroke="#FBF1DE" stroke-opacity=".35" stroke-width="2" stroke-linecap="round">
+    <path d="M120 700 h90 M300 740 h140 M520 790 h70 M160 840 h120 M480 880 h160"/>
+  </g>
+  <rect width="800" height="1000" filter="url(#g)"/>
+</svg>

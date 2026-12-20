@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Savanne in der Abenddämmerung mit Schirmakazien und einer Giraffe">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B3B36"/>
+      <stop offset=".38" stop-color="#8C6A4F"/>
+      <stop offset=".62" stop-color="#E0A86E"/>
+      <stop offset=".78" stop-color="#F2D2A2"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF3DC"/>
+      <stop offset=".55" stop-color="#FBE0B4" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#F2C98F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/></filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="560" cy="780" r="250" fill="url(#sun)"/>
+  <circle cx="560" cy="780" r="86" fill="#FFF1D6" opacity=".92"/>
+  <path d="M0 840 C160 800 300 820 420 806 S700 770 900 800 V1200 H0Z" fill="#B98559" opacity=".55"/>
+  <path d="M0 900 C180 870 360 892 520 874 S760 846 900 868 V1200 H0Z" fill="#7C5A40" opacity=".8"/>
+  <path d="M0 960 C200 940 420 958 600 944 S820 930 900 936 V1200 H0Z" fill="#3E3226"/>
+  <path d="M0 1030 C240 1010 520 1030 900 1004 V1200 H0Z" fill="#1F1B16"/>
+  <!-- Akazie links -->
+  <g fill="#1F1B16">
+    <path d="M178 1012 l6 -150 c-20 -40 -60 -60 -70 -70 l6 -4 c20 14 48 34 66 60 c10 -30 34 -56 60 -70 l4 5 c-26 18 -48 44 -54 78 l-4 150Z"/>
+    <path d="M20 800 C60 760 140 748 200 752 C270 740 360 752 400 790 C360 802 300 800 250 798 C200 806 90 812 20 800Z"/>
+  </g>
+  <!-- Akazie rechts, klein -->
+  <g fill="#2E261E">
+    <path d="M766 952 l3 -74 c-10 -18 -28 -28 -34 -34 l3 -2 c10 6 22 16 30 28 c6 -14 16 -26 28 -32 l2 2 c-12 8 -22 20 -26 36 l-2 76Z"/>
+    <path d="M690 842 C712 824 752 818 780 820 C812 814 852 820 870 838 C850 844 822 842 800 842 C776 846 724 848 690 842Z"/>
+  </g>
+  <!-- Giraffe -->
+  <g fill="#2A231C">
+    <path d="M430 1000 l4 -66 l-6 -8 l2 -40 c4 -14 18 -22 36 -22 h38 l34 -104 l-8 -6 l4 -12 l16 2 l10 -4 l6 8 l-10 6 l-36 120 c4 10 4 24 -2 36 l-2 30 l4 60 h-8 l-6 -58 l-8 -20 h-28 l-14 18 l-6 60 h-8 l2 -58 l-10 -8 l-6 64Z"/>
+  </g>
+  <rect width="900" height="1200" filter="url(#grain)"/>
+</svg>
