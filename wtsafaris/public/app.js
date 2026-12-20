@@ -6,6 +6,15 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 $('#year').textContent = new Date().getFullYear();
 
+/* Fotos fehlen (z. B. vor dem ersten Build): Illustration zeigen bzw. Bildfläche leer lassen */
+$$('main img').forEach((img) => {
+  const fail = () => {
+    if (img.dataset.fallback) { img.removeAttribute('srcset'); img.src = img.dataset.fallback; delete img.dataset.fallback; }
+    else img.parentElement.classList.add('is-missing');
+  };
+  if (img.complete && !img.naturalWidth) fail(); else img.addEventListener('error', fail, { once: true });
+});
+
 /* Navbar: Glas-Hintergrund beim Scrollen */
 const nav = $('.nav');
 const onScrollNav = () => nav.classList.toggle('is-scrolled', scrollY > 24);

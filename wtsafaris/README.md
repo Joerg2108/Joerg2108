@@ -32,6 +32,16 @@ npm test
 | `OWNER_EMAIL` | Empfänger der Benachrichtigung |
 | `TRUST_PROXY` | `1` hinter einem Proxy (Render, Nginx), damit das Rate-Limit echte IPs sieht |
 
+## Fotos
+
+Die Fotos stammen von Unsplash (Unsplash License: kommerziell frei, keine Namensnennung nötig).
+`npm install` / `npm ci` lädt sie über `scripts/fetch-images.js` (postinstall) als WebP in mehreren Größen nach `public/img/photos/` herunter.
+Die Seite liefert sie danach selbst aus, Besucher bauen also keine Verbindung zu Unsplash auf.
+Fehlt ein Foto (z. B. ohne Internet beim Build), zeigt die Seite automatisch die SVG-Illustration bzw. eine ruhige Farbfläche.
+
+Fotografen: Evan Jones (Hero), Joaquín Rivero (Über mich), Jorge Tung (Migration), Wynand Uys (Okavango), Mulberry Digital (Sansibar).
+Eigene Fotos: Datei gleichen Namens ablegen oder die Liste in `scripts/fetch-images.js` anpassen.
+
 ## Deployment (z. B. Render, Region Frankfurt)
 
 Web Service mit Root `wtsafaris`, Build `npm ci --omit=dev`, Start `node server.js`, Health-Check `/healthz`.
@@ -39,7 +49,7 @@ Für dauerhaft gespeicherte Anfragen eine Disk einhängen und `DATA_DIR` darauf 
 
 ## Vor dem Livegang austauschen
 
-- Bilder: `public/img/hero.svg` und `about.svg` sind Illustrationen als Platzhalter. Echte Fotos als WebP/AVIF (ca. 1600 px breit) ablegen und `src` anpassen; `og.png` neu erzeugen.
+- `og.png` (Vorschaubild für Social Media) zeigt noch die Illustration. Nach dem ersten Build neu erzeugen, z. B. als Screenshot des Heros mit Foto.
 - Name, Zahlen, Bewertungen, Preise, Telefonnummer: alles Platzhalter, bitte mit echten Werten ersetzen (Bewertungen nur echte, sonst UWG-Problem).
 - `impressum.html` und `datenschutz.html` mit echten Angaben füllen, Insolvenzabsicherer eintragen.
 - Social-Links im Footer.
