@@ -6,9 +6,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // Texte je Seitensprache (<html lang>), Deutsch als Standard
 const T = {
-  de: { open: 'Menü öffnen', close: 'Menü schließen', voice: 'Stimme', name: 'Bitte gib deinen Namen an.', email: 'Bitte gib eine gültige E-Mail-Adresse an.', phone: 'Bitte prüfe deine Telefonnummer.', message: 'Erzähl uns in ein paar Sätzen von deiner Reiseidee (mind. 10 Zeichen).', consent: 'Bitte stimme der Verarbeitung deiner Angaben zu.', sent: 'Ich melde mich innerhalb von 24 Stunden persönlich bei dir. Bis dahin: Pack schon mal das Fernglas ein.', fail: 'Da ist etwas schiefgelaufen. Bitte versuch es erneut oder schreib per WhatsApp an +254 712 845397.', offline: 'Keine Verbindung. Bitte prüfe dein Internet und versuch es erneut.' },
-  en: { open: 'Open menu', close: 'Close menu', voice: 'Review', name: 'Please enter your name.', email: 'Please enter a valid email address.', phone: 'Please check your phone number.', message: 'Tell us about your trip idea in a few sentences (at least 10 characters).', consent: 'Please agree to the processing of your details.', sent: 'I will get back to you personally within 24 hours. Until then: start packing your binoculars.', fail: 'Something went wrong. Please try again or message us on WhatsApp at +254 712 845397.', offline: 'No connection. Please check your internet and try again.' },
-  it: { open: 'Apri menu', close: 'Chiudi menu', voice: 'Recensione', name: 'Inserisci il tuo nome.', email: 'Inserisci un indirizzo email valido.', phone: 'Controlla il tuo numero di telefono.', message: 'Raccontaci la tua idea di viaggio in poche frasi (almeno 10 caratteri).', consent: 'Acconsenti al trattamento dei tuoi dati.', sent: 'Ti rispondo personalmente entro 24 ore. Nel frattempo: prepara il binocolo.', fail: 'Qualcosa è andato storto. Riprova o scrivici su WhatsApp al +254 712 845397.', offline: 'Nessuna connessione. Controlla internet e riprova.' },
+  de: { open: 'Menü öffnen', close: 'Menü schließen', name: 'Bitte gib deinen Namen an.', email: 'Bitte gib eine gültige E-Mail-Adresse an.', phone: 'Bitte prüfe deine Telefonnummer.', message: 'Erzähl uns in ein paar Sätzen von deiner Reiseidee (mind. 10 Zeichen).', consent: 'Bitte stimme der Verarbeitung deiner Angaben zu.', sent: 'Ich melde mich persönlich bei dir. Bis dahin: Pack schon mal das Fernglas ein.', fail: 'Da ist etwas schiefgelaufen. Bitte versuch es erneut oder schreib per WhatsApp an +254 712 845397.', offline: 'Keine Verbindung. Bitte prüfe dein Internet und versuch es erneut.' },
+  en: { open: 'Open menu', close: 'Close menu', name: 'Please enter your name.', email: 'Please enter a valid email address.', phone: 'Please check your phone number.', message: 'Tell us about your trip idea in a few sentences (at least 10 characters).', consent: 'Please agree to the processing of your details.', sent: 'I will get back to you personally. Until then: start packing your binoculars.', fail: 'Something went wrong. Please try again or message us on WhatsApp at +254 712 845397.', offline: 'No connection. Please check your internet and try again.' },
+  it: { open: 'Apri menu', close: 'Chiudi menu', name: 'Inserisci il tuo nome.', email: 'Inserisci un indirizzo email valido.', phone: 'Controlla il tuo numero di telefono.', message: 'Raccontaci la tua idea di viaggio in poche frasi (almeno 10 caratteri).', consent: 'Acconsenti al trattamento dei tuoi dati.', sent: 'Ti rispondo personalmente. Nel frattempo: prepara il binocolo.', fail: 'Qualcosa è andato storto. Riprova o scrivici su WhatsApp al +254 712 845397.', offline: 'Nessuna connessione. Controlla internet e riprova.' },
 };
 const LANG = document.documentElement.lang;
 const t = T[LANG] || T.de;
@@ -74,79 +74,6 @@ function updateSteps() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateSteps); } }, { passive: true });
 updateSteps();
-
-/* Testimonial-Karussell mit Autoplay */
-(() => {
-  const root = $('.carousel');
-  const track = $('.carousel__track', root);
-  const slides = $$('.quote', track);
-  const dotsWrap = $('.carousel__dots', root);
-  const DELAY = 6000;
-  root.style.setProperty('--autoplay', DELAY + 'ms');
-  let index = 0;
-  let timer = null;
-  let paused = reduced;
-
-  const dots = slides.map((_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-label', `${t.voice} ${i + 1}`);
-    b.addEventListener('click', () => goTo(i));
-    dotsWrap.append(b);
-    return b;
-  });
-
-  function render(i) {
-    index = i;
-    slides.forEach((s, n) => s.classList.toggle('is-current', n === i));
-    dots.forEach((d, n) => {
-      d.setAttribute('aria-selected', 'false');
-      d.tabIndex = n === i ? 0 : -1;
-    });
-    // Neustart der Fortschrittsanimation: erst im nächsten Frame aktiv setzen
-    requestAnimationFrame(() => dots[i].setAttribute('aria-selected', 'true'));
-    schedule();
-  }
-  function goTo(i) {
-    const n = (i + slides.length) % slides.length;
-    track.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
-    render(n);
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (!paused) timer = setTimeout(() => goTo(index + 1), DELAY);
-  }
-  function setPaused(p) {
-    paused = p || reduced;
-    root.classList.toggle('is-paused', paused);
-    schedule();
-  }
-
-  $$('[data-dir]').forEach((b) => b.addEventListener('click', () => goTo(index + Number(b.dataset.dir))));
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
-  });
-  // Manuelles Wischen: aktuelle Folie aus der Scrollposition ableiten
-  let scrollEnd;
-  track.addEventListener('scroll', () => {
-    clearTimeout(scrollEnd);
-    scrollEnd = setTimeout(() => {
-      const x = track.scrollLeft;
-      const nearest = slides.reduce((best, s, n) => Math.abs(s.offsetLeft - slides[0].offsetLeft - x) < Math.abs(slides[best].offsetLeft - slides[0].offsetLeft - x) ? n : best, 0);
-      if (nearest !== index) render(nearest);
-    }, 120);
-  }, { passive: true });
-  root.addEventListener('pointerenter', () => setPaused(true));
-  root.addEventListener('pointerleave', () => setPaused(false));
-  root.addEventListener('focusin', () => setPaused(true));
-  root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) setPaused(false); });
-  document.addEventListener('visibilitychange', () => setPaused(document.hidden));
-  // Erst laufen lassen, wenn sichtbar
-  new IntersectionObserver(([en]) => setPaused(!en.isIntersecting), { threshold: 0.3 }).observe(root);
-  render(0);
-})();
 
 /* FAQ: nur eine Antwort offen (Fallback für Browser ohne <details name>) */
 $$('.accordion details').forEach((d, _, all) => d.addEventListener('toggle', () => {
