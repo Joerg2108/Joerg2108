@@ -2,6 +2,7 @@
   "enabledPlugins": {
     "finance@knowledge-work-plugins": true,
     "legal@knowledge-work-plugins": true,
-    "claude-seo@agricidaniel-claude-seo": true
+    "claude-seo@agricidaniel-claude-seo": true,
+    "codex@openai-codex": true
   }
 }
