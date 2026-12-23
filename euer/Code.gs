@@ -22,6 +22,7 @@ const KATEGORIEN = {
   '53 Verpackung und Transport': 227,
   '54 Werbung': 224,
   '60 Übrige Betriebsausgaben': 183,
+  '63 Bewirtung von Geschäftspartnern (70 % zählen)': 175,
   '70 Bahn, Bus, Taxi, Flug (kein Tanken)': 146,
 };
 const WIEDERKEHREND = /^(39|43|47|49|50) /;
@@ -89,6 +90,7 @@ function berechne(belege, fahrten) {
   const warnungen = [];
   const summen = {};
   let einnahmen = 0;
+  let nichtAbziehbar = 0;
   const nummern = {};
   for (const b of belege) {
     if (b.art === 'Ignorieren' || fehlt(b)) continue;
@@ -107,7 +109,15 @@ function berechne(belege, fahrten) {
     if (/^(36|51) /.test(b.kategorie) && b.betrag > 800) {
       warnungen.push(wo + 'Über 800 €. Einzelne Geräte über 800 € netto musst du über mehrere Jahre abschreiben (Anlage AVEÜR).');
     }
-    summen[b.kategorie] = (summen[b.kategorie] || 0) + Math.round(cent * b.anteil / 100);
+    let abzug = Math.round(cent * b.anteil / 100);
+    if (b.kategorie.startsWith('63 ')) {
+      // § 4 Abs. 5 Nr. 2 EStG: 30 % sind nicht abziehbar und stehen im Vordruck in einem eigenen Feld.
+      const voll = abzug;
+      abzug = Math.round(voll * 0.7);
+      nichtAbziehbar += voll - abzug;
+      warnungen.push(wo + 'Bewirtung zählt nur mit Anlass, Teilnehmern, Ort, Datum und Unterschrift auf dem Beleg.');
+    }
+    summen[b.kategorie] = (summen[b.kategorie] || 0) + abzug;
   }
 
   let km = 0;
@@ -124,6 +134,7 @@ function berechne(belege, fahrten) {
   const zeilen = Object.keys(KATEGORIEN).filter((k) => summen[k])
     .map((k) => ({ zeile: Number(k.slice(0, 2)), kz: KATEGORIEN[k], name: k.slice(3), cent: summen[k] }));
   if (km) zeilen.push({ zeile: 71, kz: 147, name: 'Fahrten mit Privatauto, ' + km + ' km x 0,30 €', cent: km * KM_SATZ_CENT });
+  if (nichtAbziehbar) warnungen.push('Zeile 63, nicht abziehbarer Teil der Bewirtung (Kennzahl 165): ' + (nichtAbziehbar / 100).toFixed(2).replace('.', ',') + ' €. Ist in der Summe nicht enthalten.');
   const ausgaben = zeilen.reduce((s, z) => s + z.cent, 0);
   return { einnahmen, zeilen, ausgaben, gewinn: einnahmen - ausgaben, warnungen,
     offen: belege.filter((b) => fehlt(b)).length + fahrtenOffen };

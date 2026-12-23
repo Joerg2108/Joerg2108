@@ -20,6 +20,7 @@ Betrag, Art und Rechnungsnummer sind Vorschläge aus der Texterkennung. Gezählt
    - **Betrag brutto**: der volle Betrag mit Mehrwertsteuer.
    - **Betrieblich %**: 100 bei rein betrieblich, sonst dein Anteil. Rein privat: Art `Ignorieren`.
    - **Geprüft**: `ja`, wenn alles stimmt.
+   - Geschäftsessen: Kategorie `63`. Die App zählt davon 70 %, der Rest steht unter **Bitte prüfen**. Anlass und Teilnehmer müssen auf dem Beleg stehen.
    - Fehlt eine Rechnung in Drive, trag sie einfach in die nächste freie Zeile ein.
 3. Im Blatt **Fahrten** jede betriebliche Fahrt mit dem Privatauto eintragen (0,30 € je Kilometer). Tanken und Reparaturen zählen dann nicht extra.
 4. **EÜR > 3. EÜR berechnen**. Die Spalte **Fehlt noch** zeigt offene Angaben, das Blatt **EÜR** zeigt Zeilen, Kennzahlen und Hinweise.
@@ -29,7 +30,7 @@ Die Zahlen trägst du selbst in ELSTER ein. Die App schickt nichts ans Finanzamt
 
 ## Was die App nicht kann
 
-- Abschreibung für Geräte über 800 € netto, Bewirtung, Geschenke, Verpflegungspauschalen, Homeoffice, Löhne, eigenes Betriebsauto
+- Abschreibung für Geräte über 800 € netto, Geschenke, Verpflegungspauschalen, Homeoffice, Löhne, eigenes Betriebsauto
 - Entnahmen und Einlagen (Zeilen 106 und 107)
 - andere Jahre als 2025 und Regelbesteuerung mit Umsatzsteuer
 

@@ -60,3 +60,9 @@ test('EÜR rechnet brutto, mit Anteil, nach Zahltag', () => {
   const w = e.warnungen.join('\n');
   for (const t of ['Zeile 3: Rechnungsnummer R1', 'Zeile 4: Nicht gezählt', 'Zeile 6: Über 800', 'Zeile 7: Regelmäßige', 'Zeile 7: Nicht gezählt']) assert.ok(w.includes(t), t);
 });
+
+test('Bewirtung zählt zu 70 %, der Rest steht nur im Hinweis', () => {
+  const e = g.berechne([beleg({ kategorie: '63 Bewirtung von Geschäftspartnern (70 % zählen)', betrag: 80.35 })], []);
+  assert.strictEqual(e.ausgaben, 5625);
+  assert.match(e.warnungen.join('\n'), /Kennzahl 165\): 24,10 €/);
+});
