@@ -261,9 +261,9 @@ export const publications: typeof DE.publications = {
 export const news: typeof DE.news = [
   {
     ...de.news[0],
-    badge: "即将上市",
+    badge: "现已发售",
     title: "新品：2027 年日历《埃及》",
-    text: "Michael Fischer-Art 的全新年历《埃及 2027》来了：金字塔、狮身人面像、骆驼和典型的多彩 Fischer-Art 人物，十二个月尽在一张大幅画面上。2026 年 12 月 7 日起在网上商店发售，正好作为圣诞礼物。",
+    text: "Michael Fischer-Art 的全新年历《埃及 2027》来了：金字塔、狮身人面像、骆驼和典型的多彩 Fischer-Art 人物，十二个月尽在一张大幅画面上。现已在网上商店发售。",
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Michael Fischer-Art《埃及 2027》年历：金字塔、狮身人面像、方尖碑、骆驼和众多彩色人物，下方为 2027 年全部十二个月，四周饰以象形文字。" },
     link: { href: "https://www.fischer-art-shop.de/shop/", label: "前往网上商店" },
   },
@@ -284,10 +284,10 @@ export const news: typeof DE.news = [
 export const shop: typeof DE.shop = {
   intro: "日历、艺术印刷品、出版物和限量版可在 Fischer-Art 网上商店购买；原作和委托创作请直接向工作室咨询。",
   next: {
-    badge: "即将上市",
+    badge: "现已发售",
     title: "2027 年日历《埃及》",
     text: "金字塔、狮身人面像、骆驼和典型的多彩 Fischer-Art 人物：全新年历，十二个月尽在一张大幅画面上。",
-    release: "2026 年 12 月 7 日起在网上商店发售",
+    release: "现已在网上商店发售",
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Michael Fischer-Art《埃及 2027》年历：金字塔、狮身人面像、方尖碑、骆驼和众多彩色人物，下方为 2027 年全部十二个月，四周饰以象形文字。" },
   },
   order: "2021 和 2023 年日历为往期版本，已不再出售。全新 2027 年日历及其他限量版可在网上商店购买；原作和委托创作请直接向工作室咨询。",
@@ -338,7 +338,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "如何订购日历？",
-    a: "全新 2027 年日历《埃及》自 2026 年 12 月 7 日起在网上商店 www.fischer-art-shop.de 发售。本网站展示的 2021 和 2023 年日历为往期版本。",
+    a: "全新 2027 年日历《埃及》现已在网上商店 www.fischer-art-shop.de 发售。本网站展示的 2021 和 2023 年日历为往期版本。",
   },
   {
     q: "工作室在哪里？",

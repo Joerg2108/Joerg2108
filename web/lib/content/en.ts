@@ -225,9 +225,9 @@ export const publications: typeof DE.publications = {
 export const news: typeof DE.news = [
   {
     ...de.news[0],
-    badge: "Coming soon",
+    badge: "Available now",
     title: "New: 2027 calendar “Egypt”",
-    text: "Michael Fischer-Art's new year planner is here: “Egypt 2027” – with pyramids, sphinx, camel and the typical colourful Fischer-Art figures, all twelve months on one large-format sheet. Available in the online shop from 7 December 2026 – just in time for Christmas.",
+    text: "Michael Fischer-Art's new year planner is here: “Egypt 2027” – with pyramids, sphinx, camel and the typical colourful Fischer-Art figures, all twelve months on one large-format sheet. Available now in the online shop.",
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Year planner “Egypt 2027” by Michael Fischer-Art: pyramids, sphinx, obelisk, camel and many colourful figures beneath the word Ägypten, with all twelve months of 2027 below, framed by hieroglyphs." },
     link: { href: "https://www.fischer-art-shop.de/shop/", label: "Visit the online shop" },
   },
@@ -248,10 +248,10 @@ export const news: typeof DE.news = [
 export const shop: typeof DE.shop = {
   intro: "Calendars, art prints, publications and editions are available in the Fischer-Art online shop – originals and commissions on request directly from the studio.",
   next: {
-    badge: "Coming soon",
+    badge: "Available now",
     title: "2027 calendar “Egypt”",
     text: "Pyramids, sphinx, camel and the typical colourful Fischer-Art figures: the new year planner with all twelve months on one large-format sheet.",
-    release: "In the online shop from 7 December 2026",
+    release: "Available now in the online shop",
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Year planner “Egypt 2027” by Michael Fischer-Art: pyramids, sphinx, obelisk, camel and many colourful figures beneath the word Ägypten, with all twelve months of 2027 below, framed by hieroglyphs." },
   },
   order: "The 2021 and 2023 calendars are past editions and are no longer sold. The new 2027 calendar and further editions are available in the online shop – originals and commissions on request directly from the studio.",
@@ -302,7 +302,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "How do I order a calendar?",
-    a: "The new 2027 calendar “Egypt” is available in the online shop at www.fischer-art-shop.de from 7 December 2026. The 2021 and 2023 calendars shown on this website are past editions.",
+    a: "The new 2027 calendar “Egypt” is available in the online shop at www.fischer-art-shop.de. The 2021 and 2023 calendars shown on this website are past editions.",
   },
   {
     q: "Where is the studio?",
