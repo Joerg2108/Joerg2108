@@ -22,7 +22,8 @@
   <div class="fa-ship" role="status">
     <p class="fa-ship__text">
       {%- if remaining > 0 -%}
-        {{ settings.fa_free_shipping_text | replace: '[betrag]', remaining | money }}
+        {%- assign remaining_money = remaining | money -%}
+        {{ settings.fa_free_shipping_text | replace: '[betrag]', remaining_money }}
       {%- else -%}
         {{ settings.fa_free_shipping_done }}
       {%- endif -%}

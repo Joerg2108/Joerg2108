@@ -15,7 +15,8 @@
       <li class="fa-upsell__item">
         <a href="{{ p.url }}" class="fa-upsell__media">
           {%- if p.featured_image -%}
-            {{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 80, height: 80, alt: p.featured_image.alt | default: p.title | escape }}
+            {%- assign img_alt = p.featured_image.alt | default: p.title -%}
+            {{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 80, height: 80, alt: img_alt }}
           {%- endif -%}
         </a>
         <div class="fa-upsell__info">
