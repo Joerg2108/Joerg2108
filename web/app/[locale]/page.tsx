@@ -336,9 +336,9 @@ export default async function Home({ params }: LocaleParams) {
                 <h3 className="mt-4 font-display text-4xl italic leading-tight sm:text-5xl">{shop.next.title}</h3>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{shop.next.text}</p>
                 <p className="text-metal mt-6 font-display text-2xl">
-                  {nextProduct?.available ? formatPrice(nextProduct, localeNames[locale].dateLocale) : shop.next.release}
+                  {nextProduct?.available ? formatPrice(nextProduct, localeNames[locale].dateLocale) : shop.next.price}
                 </p>
-                {nextProduct?.available ? <p className="mt-1 text-xs text-muted">{t.priceNote}</p> : null}
+                <p className="mt-1 text-xs text-muted">{nextProduct?.available ? t.priceNote : shop.next.priceNote}</p>
                 <div className="mt-8">
                   {nextProduct ? (
                     <ButtonLink href={nextProduct.url} external>
