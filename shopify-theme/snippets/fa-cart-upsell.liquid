@@ -1,0 +1,37 @@
+{%- comment -%}
+  „Passt dazu“ im Warenkorb: bis zu 2 Produkte aus der gewählten Kollektion,
+  die noch nicht im Warenkorb liegen. Hinzufügen per AJAX (assets/fa-conversion.js).
+{%- endcomment -%}
+{%- assign upsell = settings.fa_upsell_collection -%}
+{%- if upsell != blank and cart.item_count > 0 -%}
+  {%- assign in_cart = cart.items | map: 'product_id' -%}
+  {%- capture cards -%}
+    {%- assign shown = 0 -%}
+    {%- for p in upsell.products limit: 12 -%}
+      {%- if shown >= 2 -%}{%- break -%}{%- endif -%}
+      {%- if in_cart contains p.id or p.available == false -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      <li class="fa-upsell__item">
+        <a href="{{ p.url }}" class="fa-upsell__media">
+          {%- if p.featured_image -%}
+            {{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 80, height: 80, alt: p.featured_image.alt | default: p.title | escape }}
+          {%- endif -%}
+        </a>
+        <div class="fa-upsell__info">
+          <a href="{{ p.url }}" class="fa-upsell__title">{{ p.title | escape }}</a>
+          <span class="fa-upsell__price">{{ v.price | money }}</span>
+        </div>
+        <button type="button" class="fa-upsell__add button button--secondary" data-fa-add="{{ v.id }}">
+          {{ settings.fa_upsell_button }}
+        </button>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if cards != blank -%}
+    <div class="fa-upsell">
+      <p class="fa-upsell__heading">{{ settings.fa_upsell_heading }}</p>
+      <ul class="fa-upsell__list" role="list">{{ cards }}</ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

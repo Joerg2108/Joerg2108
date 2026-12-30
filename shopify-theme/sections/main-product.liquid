@@ -683,6 +683,39 @@
                       <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
                     {%- endif -%}
                   </product-recommendations>
+                {%- when 'fa_countdown' -%}
+                  {%- comment -%} Nur echte Aktionen: festes Enddatum, kein Neustart. Nach Ablauf verschwindet der Block. {%- endcomment -%}
+                  {%- assign fa_end = block.settings.end | date: '%s' | plus: 0 -%}
+                  {%- assign fa_now = 'now' | date: '%s' | plus: 0 -%}
+                  {%- if block.settings.end != blank and fa_end > fa_now -%}
+                    <div class="fa-countdown" data-fa-countdown="{{ fa_end }}" {{ block.shopify_attributes }}>
+                      <p class="fa-countdown__label">{{ block.settings.text }}</p>
+                      <p class="fa-countdown__time" aria-live="off">
+                        <span data-d>–</span> Tg <span data-h>–</span> Std <span data-m>–</span> Min <span data-s>–</span> Sek
+                      </p>
+                    </div>
+                  {%- endif -%}
+                {%- when 'fa_delivery' -%}
+                  {%- if product.selected_or_first_available_variant.requires_shipping -%}
+                    <p
+                      class="fa-delivery"
+                      data-fa-delivery
+                      data-min="{{ block.settings.min_days }}"
+                      data-max="{{ block.settings.max_days }}"
+                      data-cutoff="{{ block.settings.cutoff_hour }}"
+                      data-text="{{ block.settings.text | escape }}"
+                      {{ block.shopify_attributes }}
+                    ></p>
+                  {%- endif -%}
+                {%- when 'fa_payment_icons' -%}
+                  <div class="fa-payments" {{ block.shopify_attributes }}>
+                    {%- if block.settings.text != blank -%}<p class="fa-payments__text">{{ block.settings.text }}</p>{%- endif -%}
+                    <ul class="fa-payments__list" role="list">
+                      {%- for type in shop.enabled_payment_types -%}
+                        <li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
               {%- endcase -%}
@@ -2147,6 +2180,36 @@
           "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
+      ]
+    },
+    {
+      "type": "fa_countdown",
+      "name": "FA: Countdown (echte Aktion)",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Nur für echte, befristete Aktionen. Das Enddatum muss stimmen – der Zähler startet nie neu und verschwindet nach Ablauf (§ 5 UWG)." },
+        { "type": "text", "id": "end", "label": "Ende (Datum und Uhrzeit)", "info": "Format: 2027-01-31 23:59 (Shop-Zeitzone)" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Aktion endet in" }
+      ]
+    },
+    {
+      "type": "fa_delivery",
+      "name": "FA: Lieferzeit",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Zeigt das voraussichtliche Lieferfenster (nur Werktage Mo–Fr). Werte an deine echten Versandzeiten anpassen." },
+        { "type": "number", "id": "min_days", "label": "Werktage mindestens", "default": 2 },
+        { "type": "number", "id": "max_days", "label": "Werktage höchstens", "default": 5 },
+        { "type": "range", "id": "cutoff_hour", "label": "Bestellschluss für Versand am selben Tag", "min": 0, "max": 23, "step": 1, "unit": "h", "default": 12, "info": "0 = immer ab dem nächsten Werktag rechnen" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Lieferung voraussichtlich [von] – [bis]", "info": "[von] und [bis] werden durch Daten ersetzt." }
+      ]
+    },
+    {
+      "type": "fa_payment_icons",
+      "name": "FA: Zahlungsarten",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Sicher bezahlen mit" }
       ]
     }
   ],

@@ -1,0 +1,32 @@
+{%- comment -%}
+  Fixierte Kaufleiste: erscheint, sobald der Warenkorb-Button der Produktseite aus dem Bild scrollt.
+  Der Button löst den echten Warenkorb-Button aus – Variante und Menge bleiben die gewählten.
+{%- endcomment -%}
+{%- if product and product.available -%}
+  <div class="fa-sticky" data-fa-sticky hidden>
+    <div class="fa-sticky__inner page-width">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 120 | image_tag: class: 'fa-sticky__img', width: 48, height: 48, loading: 'lazy', alt: '' }}
+      {%- endif -%}
+      <div class="fa-sticky__info">
+        <span class="fa-sticky__title">{{ product.title | escape }}</span>
+        <span class="fa-sticky__price" data-fa-sticky-price>{{ product.selected_or_first_available_variant.price | money }}</span>
+      </div>
+      <button type="button" class="button button--primary fa-sticky__btn" data-fa-sticky-btn>
+        {{ section.settings.button_label }}
+      </button>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FA: Kaufleiste (fixiert)",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "In den Warenkorb" }
+  ],
+  "presets": [{ "name": "FA: Kaufleiste (fixiert)" }]
+}
+{% endschema %}

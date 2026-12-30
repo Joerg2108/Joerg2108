@@ -1,7 +1,7 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Fischer-Art",
+    "theme_name": "Fischer-Art Verkauf",
     "theme_version": "16.2.0",
     "theme_author": "Fischer-Art (basiert auf Dawn von Shopify)",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
@@ -1449,6 +1449,60 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      }
+    ]
+  },
+  {
+    "name": "Fischer-Art: Verkauf",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Kostenloser Versand"
+      },
+      {
+        "type": "paragraph",
+        "content": "Zeigt im Warenkorb, wie viel bis zum kostenlosen Versand fehlt. Nur einschalten, wenn diese Schwelle auch in Einstellungen → Versand und Zustellung hinterlegt ist."
+      },
+      {
+        "type": "number",
+        "id": "fa_free_shipping_threshold",
+        "label": "Schwelle in € (0 = aus)",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "fa_free_shipping_text",
+        "label": "Text, solange etwas fehlt",
+        "default": "Noch [betrag] bis zum kostenlosen Versand",
+        "info": "[betrag] wird durch den fehlenden Betrag ersetzt."
+      },
+      {
+        "type": "text",
+        "id": "fa_free_shipping_done",
+        "label": "Text, wenn erreicht",
+        "default": "Dein Versand ist kostenlos."
+      },
+      {
+        "type": "header",
+        "content": "„Passt dazu“ im Warenkorb"
+      },
+      {
+        "type": "collection",
+        "id": "fa_upsell_collection",
+        "label": "Kollektion",
+        "info": "Zeigt bis zu 2 verfügbare Produkte daraus, die noch nicht im Warenkorb liegen. Leer = aus."
+      },
+      {
+        "type": "text",
+        "id": "fa_upsell_heading",
+        "label": "Überschrift",
+        "default": "Passt dazu"
+      },
+      {
+        "type": "text",
+        "id": "fa_upsell_button",
+        "label": "Button",
+        "default": "Hinzufügen"
       }
     ]
   },

@@ -76,6 +76,7 @@
           </span>
         </button>
       </div>
+      {%- render 'fa-free-shipping' -%}
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
         view-event-trigger="manual"
@@ -508,6 +509,7 @@
           </details>
         {%- endif -%}
 
+        {%- render 'fa-cart-upsell' -%}
         <!-- Start blocks -->
         <!-- Subtotals -->
 

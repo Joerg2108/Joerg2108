@@ -41,16 +41,59 @@
           "settings": {
             "share_label": "Share"
           }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 3,
+            "show_inventory_quantity": true
+          }
+        },
+        "payment_icons": {
+          "type": "fa_payment_icons",
+          "settings": {
+            "text": "Sicher bezahlen mit"
+          }
+        },
+        "trust": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "vertical",
+            "icon_1": "heart",
+            "heading_1": "Direkt vom Künstler",
+            "icon_2": "return",
+            "heading_2": "14 Tage Widerrufsrecht",
+            "icon_3": "lock",
+            "heading_3": "Sichere Bezahlung"
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Passt dazu",
+            "make_collapsible_row": false,
+            "icon": "price_tag",
+            "product_list_limit": 6,
+            "products_per_page": 2,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
         }
       },
       "block_order": [
         "vendor",
         "title",
         "price",
+        "inventory",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "payment_icons",
+        "trust",
         "description",
+        "complementary",
         "share"
       ],
       "settings": {
@@ -93,11 +136,18 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "fa_sticky": {
+      "type": "fa-sticky-atc",
+      "settings": {
+        "button_label": "In den Warenkorb"
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
-    "related-products"
+    "related-products",
+    "fa_sticky"
   ]
 }
