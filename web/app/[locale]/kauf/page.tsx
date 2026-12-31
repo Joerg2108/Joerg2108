@@ -39,7 +39,7 @@ export default async function KaufPage({ params }: LocaleParams) {
           <p>
             Hier finden Sie die Verbraucherinformationen, die Widerrufsbelehrung und das Muster-Widerrufsformular für Käufe bei
             Fischer-Art per E-Mail, WhatsApp, Telefon oder über das Anfrageformular (z. B. Sneaker oder Originale).
-            {getContent("de").site.shopLive ? " Für Bestellungen im Online-Shop unter fischer-art-shop.de gelten die dort angegebenen Bedingungen." : null}
+            {getContent("de").site.shopLive ? " Für Bestellungen im Online-Shop unter fischerart.shop gelten die dort angegebenen Bedingungen." : null}
           </p>
 
           <S title="1. Verkäufer">

@@ -162,8 +162,8 @@ export default async function DatenschutzPage({ params }: LocaleParams) {
         <S title="9. Online-Shop">
           <p>
             Unser Online-Shop unter{" "}
-            <a className="underline" href="https://www.fischer-art-shop.de/shop/" target="_blank" rel="noopener noreferrer">
-              www.fischer-art-shop.de
+            <a className="underline" href="https://fischerart.shop" target="_blank" rel="noopener noreferrer">
+              fischerart.shop
             </a>{" "}
             ist eine eigene Website. Wir verlinken ihn nur; beim Aufruf dieser Seite werden keine Daten an den Shop übertragen. Für
             Bestellungen im Shop gelten die Datenschutzerklärung und die Bedingungen, die dort veröffentlicht sind.

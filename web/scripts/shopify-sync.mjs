@@ -45,7 +45,10 @@ const query = cfg.collection
 async function saveImage(handle, url, width, height, alt) {
   if (!url) return null
   const file = `${handle.replace(/[^a-z0-9-]/gi, "-")}.${(url.split("?")[0].split(".").pop() || "jpg").toLowerCase()}`
-  const img = await fetch(url.startsWith("//") ? `https:${url}` : url)
+  const src = new URL(url.startsWith("//") ? `https:${url}` : url)
+  // Originale können sehr groß sein – Shopify-CDN liefert auf Wunsch eine verkleinerte Fassung
+  if (src.hostname === "cdn.shopify.com" && !src.searchParams.has("width")) src.searchParams.set("width", "1200")
+  const img = await fetch(src)
   if (!img.ok) return null
   fs.mkdirSync(IMG_DIR, { recursive: true })
   fs.writeFileSync(path.join(IMG_DIR, file), Buffer.from(await img.arrayBuffer()))
@@ -82,11 +85,14 @@ async function viaStorefrontApi() {
 // Weg 2: öffentliche Produktliste /products.json – ohne Token, funktioniert, sobald der Shop nicht mehr passwortgeschützt ist
 async function viaPublicJson() {
   const base = cfg.collection ? `https://${cfg.domain}/collections/${cfg.collection}` : `https://${cfg.domain}`
-  const res = await fetch(`${base}/products.json?limit=${cfg.maxProducts || 12}`, { redirect: "manual" })
+  // Alle holen (max. 250), damit das angekündigte Produkt (nextHandle) sicher dabei ist; gekürzt wird unten
+  const res = await fetch(`${base}/products.json?limit=250`, { redirect: "manual" })
   if ((res.status >= 300 && res.status < 400) || res.status === 401)
     throw new Error("Shop ist noch passwortgeschützt – Produkte erscheinen, sobald der Shop live ist")
   if (!res.ok) throw new Error(`products.json HTTP ${res.status}`)
-  const { products = [] } = await res.json()
+  const { products: all = [] } = await res.json()
+  const max = cfg.maxProducts || 12
+  const products = [...all.filter((p) => p.handle === cfg.nextHandle), ...all.filter((p) => p.handle !== cfg.nextHandle)].slice(0, max)
   const strip = (h) => (h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
   const out = []
   for (const p of products) {

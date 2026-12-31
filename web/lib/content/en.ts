@@ -229,7 +229,7 @@ export const news: typeof DE.news = [
     title: "New: 2027 calendar “Egypt”",
     text: "Michael Fischer-Art's new year planner is here: “Egypt 2027” – with pyramids, sphinx, camel and the typical colourful Fischer-Art figures, all twelve months on one large-format sheet. Available now in the online shop.",
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Year planner “Egypt 2027” by Michael Fischer-Art: pyramids, sphinx, obelisk, camel and many colourful figures beneath the word Ägypten, with all twelve months of 2027 below, framed by hieroglyphs." },
-    link: { href: "https://www.fischer-art-shop.de/shop/", label: "Visit the online shop" },
+    link: { href: "https://fischerart.shop", label: "Visit the online shop" },
   },
   {
     ...de.news[1],
@@ -303,7 +303,7 @@ export const faq: typeof DE.faq = [
   },
   {
     q: "How do I order a calendar?",
-    a: "The new 2027 calendar “Egypt” is available in the online shop at www.fischer-art-shop.de. The 2021 and 2023 calendars shown on this website are past editions.",
+    a: "The new 2027 calendar “Egypt” is available in the online shop at fischerart.shop. The 2021 and 2023 calendars shown on this website are past editions.",
   },
   {
     q: "Where is the studio?",
