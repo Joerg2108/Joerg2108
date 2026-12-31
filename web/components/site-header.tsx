@@ -119,7 +119,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   </span>
                 </button>
               </li>
-              {["/kunst-am-bau", "/#leistungen", "/aktuelles"].map((h) => (
+              {["/kunst-am-bau", "/#leistungen", "/aktuelles", "/#shop"].map((h) => (
                 <li key={h} onMouseEnter={() => open(null)}>
                   <Link href={lp(locale, h)} className={navLink}>
                     {label(h)}

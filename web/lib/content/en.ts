@@ -25,6 +25,7 @@ export const nav: typeof DE.nav = [
   { href: "/kunst-am-bau", label: "Art in Architecture" },
   { href: "/publikationen", label: "Publications" },
   { href: "/aktuelles", label: "News" },
+  { href: "/#shop", label: "Shop" },
   { href: "/#kontakt", label: "Contact" },
 ]
 
@@ -253,6 +254,13 @@ export const shop: typeof DE.shop = {
     text: "Pyramids, sphinx, camel and the typical colourful Fischer-Art figures: the new year planner with all twelve months on one large-format sheet.",
     price: "€20.00",
     priceNote: "incl. VAT, plus €9.99 shipping",
+    lead: "A little rocket flies over the pyramids, a colourful bird hovers above a pharaoh's head and a camel stands in the middle of the bustle – a calendar that reveals a new detail every time you look.",
+    features: [
+      ["Twelve months, one sheet", "All month panels are grouped around the large year 2027."],
+      ["Hieroglyph border", "A sand-coloured border with hieroglyph motifs frames the colourful scene."],
+      ["From the children's studio", "An art calendar from the Kinderatelier Michael Fischer-Art."],
+      ["The perfect gift", "For your own wall or for anyone who loves Egypt and imaginative illustration."],
+    ] as [string, string][],
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Year planner “Egypt 2027” by Michael Fischer-Art: pyramids, sphinx, obelisk, camel and many colourful figures beneath the word Ägypten, with all twelve months of 2027 below, framed by hieroglyphs." },
   },
   order: "The 2021 and 2023 calendars are past editions and are no longer sold. The new 2027 calendar and further editions are available in the online shop – originals and commissions on request directly from the studio.",

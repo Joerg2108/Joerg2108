@@ -40,6 +40,7 @@ export const nav = [
   { href: "/kunst-am-bau", label: "Kunst am Bau" },
   { href: "/publikationen", label: "Publikationen" },
   { href: "/aktuelles", label: "Aktuelles" },
+  { href: "/#shop", label: "Shop" },
   { href: "/#kontakt", label: "Kontakt" },
 ]
 
@@ -282,6 +283,13 @@ export const shop = {
     text: "Pyramiden, Sphinx, Kamel und die typischen bunten Fischer-Art-Figuren: der neue Jahresplaner mit allen zwölf Monaten auf einem großformatigen Blatt.",
     price: "20,00 €",
     priceNote: "inkl. MwSt., zzgl. 9,99 € Versand",
+    lead: "Über den Pyramiden fliegt eine kleine Rakete, ein bunter Vogel schwebt über einem Pharaonenkopf, mitten im Getümmel steht ein Kamel – ein Kalender, auf dem man das ganze Jahr immer wieder ein neues Detail entdeckt.",
+    features: [
+      ["Zwölf Monate, ein Blatt", "Alle Monatsfelder gruppieren sich um die große Jahreszahl 2027."],
+      ["Rahmen mit Hieroglyphen", "Ein sandfarbener Rand mit Hieroglyphenmotiven fasst die farbenfrohe Szene ein."],
+      ["Aus dem Kinderatelier", "Ein Kunstkalender aus dem Kinderatelier Michael Fischer-Art."],
+      ["Das Geschenk", "Für die eigene Wand oder für alle, die Ägypten und fantasievolle Illustrationen lieben."],
+    ] as [string, string][],
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Jahresplaner „Ägypten 2027“ von Michael Fischer-Art: Pyramiden, Sphinx, Obelisk, Kamel und viele bunte Figuren unter einem Ägypten-Schriftzug, darunter alle zwölf Monate 2027, eingerahmt von Hieroglyphen." },
   },
   order: "Die Kalender 2021 und 2023 sind frühere Editionen und werden nicht mehr verkauft. Den neuen Kalender 2027 und weitere Editionen gibt es im Online-Shop – Originale und Auftragsarbeiten auf Anfrage direkt im Atelier.",

@@ -83,6 +83,11 @@ export default async function ImpressumPage({ params }: LocaleParams) {
               Es werden keine mit KI erzeugten Kunstwerke gezeigt.
             </li>
             <li>
+              Ausnahme: Die „Fantasie-Kurzfilme“ auf der Startseite (YouTube Shorts) sind mit KI erzeugte Fantasie-Szenen und dort
+              als solche gekennzeichnet. Die gezeigten Begegnungen, etwa mit Salvador Dalí oder Pablo Picasso, haben so nicht
+              stattgefunden.
+            </li>
+            <li>
               Die Website wurde mit Unterstützung von KI-Werkzeugen programmiert. Texte wurden teilweise mit KI-Unterstützung
               formuliert und redaktionell vom Atelier geprüft; die Verantwortung für alle Inhalte liegt beim Atelier.
             </li>

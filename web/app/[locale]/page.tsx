@@ -19,6 +19,8 @@ import { Faq } from "@/components/faq"
 import { AmbientClip } from "@/components/ambient-clip"
 import { YouTubeConsent } from "@/components/youtube-consent"
 import { SneakerSection } from "@/components/sneaker-section"
+import { CalendarSection } from "@/components/calendar-section"
+import { ShortsSection } from "@/components/shorts-section"
 import { Counter, Magnetic, SplitWords, Tilt } from "@/components/motion"
 
 export async function generateMetadata({ params }: LocaleParams) {
@@ -137,6 +139,12 @@ export default async function Home({ params }: LocaleParams) {
 
       {/* ───── Kunst trifft Sneaker ───── */}
       <SneakerSection locale={locale} />
+
+      {/* ───── Kalender 2027 ───── */}
+      <CalendarSection locale={locale} />
+
+      {/* ───── Fantasie-Kurzfilme (YouTube Shorts) ───── */}
+      <ShortsSection locale={locale} />
 
       {/* ───── Laufband der Disziplinen ───── */}
       <div aria-hidden="true" className="relative overflow-hidden border-y border-line py-6">
@@ -318,43 +326,6 @@ export default async function Home({ params }: LocaleParams) {
               <ButtonLink href={inquiryHref(locale, "kauf")}>{t.request}</ButtonLink>
             )}
           </div>
-          {shop.next ? (
-            <article data-reveal className="glass mb-10 grid items-center gap-8 overflow-hidden rounded-[var(--nc-radius-l)] p-6 sm:p-10 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-              <a href={shop.next.image.src} target="_blank" rel="noopener" className="relative mx-auto block w-full max-w-sm">
-                <span aria-hidden="true" className="absolute -inset-5 rounded-[2rem] bg-[image:var(--nc-gradient-aurora)] opacity-25 blur-2xl" />
-                <Image
-                  src={shop.next.image.src}
-                  alt={shop.next.image.alt}
-                  width={shop.next.image.width}
-                  height={shop.next.image.height}
-                  sizes="(min-width: 768px) 24rem, 88vw"
-                  className="relative h-auto w-full rounded-[var(--nc-radius-m)] border border-line shadow-[var(--nc-shadow-float)]"
-                />
-              </a>
-              <div>
-                <span className="inline-block rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-text">{shop.next.badge}</span>
-                <h3 className="mt-4 font-display text-4xl italic leading-tight sm:text-5xl">{shop.next.title}</h3>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{shop.next.text}</p>
-                <p className="text-metal mt-6 font-display text-2xl">
-                  {nextProduct?.available ? formatPrice(nextProduct, localeNames[locale].dateLocale) : shop.next.price}
-                </p>
-                <p className="mt-1 text-xs text-muted">{nextProduct?.available ? t.priceNote : shop.next.priceNote}</p>
-                <div className="mt-8">
-                  {nextProduct ? (
-                    <ButtonLink href={nextProduct.url} external>
-                      {t.buyInShop}
-                    </ButtonLink>
-                  ) : site.shopLive ? (
-                    <ButtonLink href={site.shopUrl} external>
-                      {t.toShop}
-                    </ButtonLink>
-                  ) : (
-                    <ButtonLink href={inquiryHref(locale, "kauf", shop.next.title)}>{t.request}</ButtonLink>
-                  )}
-                </div>
-              </div>
-            </article>
-          ) : null}
           {shopifyProducts.filter((p) => p.handle !== nextProduct?.handle).length ? (
             <ul className="mb-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {shopifyProducts

@@ -26,6 +26,7 @@ export const nav: typeof DE.nav = [
   { href: "/kunst-am-bau", label: "建筑艺术" },
   { href: "/publikationen", label: "出版物" },
   { href: "/aktuelles", label: "最新动态" },
+  { href: "/#shop", label: "商店" },
   { href: "/#kontakt", label: "联系" },
 ]
 
@@ -289,6 +290,13 @@ export const shop: typeof DE.shop = {
     text: "金字塔、狮身人面像、骆驼和典型的多彩 Fischer-Art 人物：全新年历，十二个月尽在一张大幅画面上。",
     price: "20.00 欧元",
     priceNote: "含增值税，另加 9.99 欧元运费",
+    lead: "一枚小火箭飞过金字塔，一只彩色的鸟盘旋在法老头像上方，热闹中站着一头骆驼——这本日历每次看都能发现新的细节。",
+    features: [
+      ["十二个月，一张画", "所有月份围绕着醒目的年份 2027 排列。"],
+      ["象形文字边框", "沙色边框饰有象形文字图案，环绕着色彩缤纷的画面。"],
+      ["来自儿童工作室", "Michael Fischer-Art 儿童工作室（Kinderatelier）出品的艺术日历。"],
+      ["理想的礼物", "挂在自家墙上，或送给热爱埃及与奇想插画的人。"],
+    ] as [string, string][],
     image: { src: "/images/shop/kalender-2027-aegypten.webp", width: 1600, height: 2286, alt: "Michael Fischer-Art《埃及 2027》年历：金字塔、狮身人面像、方尖碑、骆驼和众多彩色人物，下方为 2027 年全部十二个月，四周饰以象形文字。" },
   },
   order: "2021 和 2023 年日历为往期版本，已不再出售。全新 2027 年日历及其他限量版可在网上商店购买；原作和委托创作请直接向工作室咨询。",

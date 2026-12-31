@@ -18,6 +18,24 @@
     }
   },
   {
+    "handle": "basketballer",
+    "title": "Basketballer",
+    "description": "Der Basketballer gehört zur Cup Sole Collection . Sie überträgt Konstruktion und Funktion historischer ZEHA Hallen-, Trainings- und Sportschuhe in Ledersneaker für den Alltag. Besonders weiches, pflanzlich gegerbtes Leder trifft dabei auf eine flexible Strobel-Konstruktion und ei",
+    "url": "https://fischerart.shop/products/basketballer",
+    "available": true,
+    "price": {
+      "amount": "599.00",
+      "currencyCode": "EUR"
+    },
+    "priceFrom": false,
+    "image": {
+      "src": "/images/shop/shopify/basketballer.jpg",
+      "width": 1154,
+      "height": 1080,
+      "alt": "Basketballer"
+    }
+  },
+  {
     "handle": "valentino-9-handgefertigtes-und-handsigniertes-original-22-22-cm-ohne-rahmen",
     "title": "Valentino 9",
     "description": "Michael Fischer-Art – „Valentino“ Mit dem handgefertigten Werk „Valentino“ präsentiert Michael Fischer-Art ein ausdrucksstarkes Porträt in seiner unverkennbaren Bildsprache. Die markante Figur mit Fliege, freundlich-verschmitztem Lächeln und großen, wachen Augen wirkt zugleich el",
@@ -141,24 +159,6 @@
       "width": 1125,
       "height": 1078,
       "alt": "Jennifer Aniston"
-    }
-  },
-  {
-    "handle": "michael-fischer-art-j-edgar-hoover-handsigniertes-original-22-22-cm-inklusive-rahmen",
-    "title": "J. Edgar Hoover",
-    "description": "Michael Fischer-Art „J. Edgar Hoover“ – handsigniertes Original, 22 × 22 cm, inklusive Rahmen Das Werk zeigt J. Edgar Hoover in einer markanten, farbintensiven Interpretation. Der kräftige blaue Hintergrund hebt das Porträt mit seinem roten und gelben Kleidungsbereich deutlich he",
-    "url": "https://fischerart.shop/products/michael-fischer-art-j-edgar-hoover-handsigniertes-original-22-22-cm-inklusive-rahmen",
-    "available": true,
-    "price": {
-      "amount": "499.00",
-      "currencyCode": "EUR"
-    },
-    "priceFrom": false,
-    "image": {
-      "src": "/images/shop/shopify/michael-fischer-art-j-edgar-hoover-handsigniertes-original-22-22-cm-inklusive-rahmen.jpg",
-      "width": 1146,
-      "height": 1146,
-      "alt": "J. Edgar Hoover"
     }
   }
 ]
