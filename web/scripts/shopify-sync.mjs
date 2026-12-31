@@ -92,7 +92,16 @@ async function viaPublicJson() {
   if (!res.ok) throw new Error(`products.json HTTP ${res.status}`)
   const { products: all = [] } = await res.json()
   const max = cfg.maxProducts || 12
-  const products = [...all.filter((p) => p.handle === cfg.nextHandle), ...all.filter((p) => p.handle !== cfg.nextHandle)].slice(0, max)
+  // Gemischte Auswahl: pro Serie nur ein Werk („Valentino 2“ … „Valentino 10“ zählen als eine Serie)
+  const series = new Set()
+  const mixed = all.filter((p) => {
+    if (p.handle === cfg.nextHandle) return false
+    const key = p.title.replace(/\s+(\d+|[IVX]+)$/, "").trim().toLowerCase()
+    if (series.has(key)) return false
+    series.add(key)
+    return true
+  })
+  const products = [...all.filter((p) => p.handle === cfg.nextHandle), ...mixed].slice(0, max)
   const strip = (h) => (h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
   const out = []
   for (const p of products) {
