@@ -122,6 +122,28 @@ async function viaPublicJson() {
   return out
 }
 
+// Sneaker: erstes Produkt der Kollektion „schuhe“ (Link, Preis, Größen) – sonst null, die Website verlinkt dann die Kollektion
+async function syncSneaker() {
+  const res = await fetch(`https://${cfg.domain}/collections/${cfg.sneakerCollection || "schuhe"}/products.json?limit=1`, { redirect: "manual" })
+  if (!res.ok) throw new Error(`Sneaker-Kollektion HTTP ${res.status}`)
+  const p = (await res.json()).products?.[0]
+  const out = p
+    ? {
+        url: `https://${cfg.domain}/products/${p.handle}`,
+        price: { amount: Math.min(...p.variants.map((v) => Number(v.price))).toFixed(2), currencyCode: cfg.currency || "EUR" },
+        available: p.variants.some((v) => v.available),
+        sizes: p.variants.filter((v) => v.title !== "Default Title").map((v) => ({ title: v.title, available: v.available })),
+      }
+    : null
+  fs.writeFileSync("lib/shopify-sneaker.json", JSON.stringify(out, null, 2) + "\n")
+  console.log(`Shopify: Sneaker ${out ? "gefunden: " + out.url : "noch nicht im Shop – Link auf die Kollektion"}`)
+}
+try {
+  await syncSneaker()
+} catch (e) {
+  console.warn(`Shopify (Sneaker): ${e.message} – letzter Stand bleibt erhalten`)
+}
+
 let products = null
 for (const [name, fn] of [["Storefront API", viaStorefrontApi], ["products.json", viaPublicJson]]) {
   try {

@@ -13,8 +13,11 @@ export const sneaker: Record<
     price: string
     priceNote: string
     claim: string
-    ask: string
-    askSubject: string
+    buy: string
+    shipping: string
+    sizes: string
+    badges: string[]
+    trust: string[]
     whatsapp: string
     whatsappText: string
     flyerAlt: string
@@ -35,9 +38,12 @@ export const sneaker: Record<
     price: "599 €",
     priceNote: "inkl. 19 % MwSt.",
     claim: "Ausdruck. Individualität. Original.",
-    ask: "Sneaker anfragen",
-    askSubject: "Anfrage: Michael Fischer-Art Sneaker",
-    whatsapp: "Per WhatsApp anfragen",
+    buy: "Jetzt im Shop kaufen",
+    shipping: "zzgl. 6,99 € Versand",
+    sizes: "Verfügbare Größen",
+    badges: ["Limitierte Edition", "Handgezeichnet", "Jedes Paar ein Unikat"],
+    trust: ["Direkt vom Künstler", "Sichere Zahlung über Shopify", "14 Tage Widerrufsrecht", "Versand 6,99 €"],
+    whatsapp: "Fragen? Per WhatsApp",
     whatsappText: "Hallo, ich interessiere mich für die Michael Fischer-Art Sneaker (limitierte Edition).",
     flyerAlt:
       "Flyer „Michael Fischer-Art – Kunst trifft Sneaker“: weißer High-Top-Sneaker mit handgezeichneten bunten Figuren, limitierte Edition, 599 € inkl. 19 % MwSt.",
@@ -57,9 +63,12 @@ export const sneaker: Record<
     price: "€599",
     priceNote: "incl. 19% VAT",
     claim: "Expression. Individuality. Original.",
-    ask: "Enquire about the sneakers",
-    askSubject: "Enquiry: Michael Fischer-Art sneakers",
-    whatsapp: "Enquire via WhatsApp",
+    buy: "Buy now in the shop",
+    shipping: "plus €6.99 shipping",
+    sizes: "Available sizes",
+    badges: ["Limited edition", "Hand-drawn", "Every pair one of a kind"],
+    trust: ["Direct from the artist", "Secure checkout via Shopify", "14-day right of withdrawal", "Shipping €6.99"],
+    whatsapp: "Questions? WhatsApp",
     whatsappText: "Hello, I am interested in the Michael Fischer-Art sneakers (limited edition).",
     flyerAlt:
       "Flyer “Michael Fischer-Art – art meets sneaker”: white high-top sneaker with hand-drawn colourful figures, limited edition, €599 incl. 19% VAT.",
@@ -79,9 +88,12 @@ export const sneaker: Record<
     price: "599 欧元",
     priceNote: "含 19% 增值税",
     claim: "表达。个性。原创。",
-    ask: "咨询球鞋",
-    askSubject: "咨询：Michael Fischer-Art 球鞋",
-    whatsapp: "通过 WhatsApp 咨询",
+    buy: "立即在商店购买",
+    shipping: "另加 6.99 欧元运费",
+    sizes: "可选尺码",
+    badges: ["限量版", "手绘", "每双独一无二"],
+    trust: ["艺术家直供", "通过 Shopify 安全支付", "14 天撤销权", "运费 6.99 欧元"],
+    whatsapp: "有疑问？WhatsApp",
     whatsappText: "您好，我对 Michael Fischer-Art 限量版球鞋感兴趣。",
     flyerAlt: "传单“Michael Fischer-Art——艺术遇见球鞋”：白色高帮球鞋，手绘彩色图案，限量版，599 欧元（含 19% 增值税）。",
     flyerOpen: "查看大图",
