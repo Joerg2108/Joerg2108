@@ -15,7 +15,13 @@ export type ShopifyProduct = {
 }
 
 export const shopifyProducts = products as ShopifyProduct[]
-export const shopifyConfig = config as { domain: string; nextHandle: string }
+export const shopifyConfig = config as { domain: string; nextHandle: string; featuredHandles?: string[] }
+
+/** Produkt per Handle (z. B. für hervorgehobene Kalender) */
+export const productByHandle = (handle: string) => shopifyProducts.find((p) => p.handle === handle)
+
+/** Handles, die eigene Abschnitte haben und nicht im Produktraster erscheinen */
+export const featuredHandles = [shopifyConfig.nextHandle, ...(shopifyConfig.featuredHandles ?? [])].filter(Boolean)
 
 /** Produkt zum angekündigten Kalender (nextHandle in shopify.config.json) */
 export const nextProduct = shopifyConfig.nextHandle ? shopifyProducts.find((p) => p.handle === shopifyConfig.nextHandle) : undefined

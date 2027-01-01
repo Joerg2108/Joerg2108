@@ -95,13 +95,16 @@ async function viaPublicJson() {
   // Gemischte Auswahl: pro Serie nur ein Werk („Valentino 2“ … „Valentino 10“ zählen als eine Serie)
   const series = new Set()
   const mixed = all.filter((p) => {
-    if (p.handle === cfg.nextHandle) return false
-    const key = p.title.replace(/\s+(\d+|[IVX]+)$/, "").trim().toLowerCase()
+    if (p.handle === cfg.nextHandle || (cfg.featuredHandles || []).includes(p.handle)) return false
+    // Originalzeichnungen aus dem Kalender zählen als eine Serie (haben eigenen Abschnitt)
+    const key = /originalzeichnung/i.test(p.title) ? "originalzeichnung" : p.title.replace(/\s+(\d+|[IVX]+)$/, "").trim().toLowerCase()
     if (series.has(key)) return false
     series.add(key)
     return true
   })
-  const products = [...all.filter((p) => p.handle === cfg.nextHandle), ...mixed].slice(0, max)
+  // Hervorgehobene Produkte (nextHandle, featuredHandles) immer dabei, danach die gemischte Auswahl
+  const featured = [cfg.nextHandle, ...(cfg.featuredHandles || [])].filter(Boolean)
+  const products = [...featured.map((h) => all.find((p) => p.handle === h)).filter(Boolean), ...mixed].slice(0, max + featured.length - 1)
   const strip = (h) => (h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
   const out = []
   for (const p of products) {

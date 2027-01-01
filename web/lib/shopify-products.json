@@ -18,6 +18,42 @@
     }
   },
   {
+    "handle": "kalender-2027-frieden-mitgefuhl-michael-fischer-art-limitierte-auflage-200-stuck",
+    "title": "Kalender 2027 „FRIEDEN – MITGEFÜHL“ – Michael Fischer-Art | Limitierte Auflage 200 Stück",
+    "description": "🕊️ KALENDER 2027 „FRIEDEN – MITGEFÜHL“ – MICHAEL FISCHER-ART 🕊️ Frieden und Mitgefühl für jeden Monat: Der Wandkalender 2027 des Leipziger Künstlers Michael Fischer-Art mit 12 farbenfrohen Originalmotiven jedes ein eigenes kleines Kunstwerk mit seinen berühmten einäugigen Figur",
+    "url": "https://fischerart.shop/products/kalender-2027-frieden-mitgefuhl-michael-fischer-art-limitierte-auflage-200-stuck",
+    "available": true,
+    "price": {
+      "amount": "20.00",
+      "currencyCode": "EUR"
+    },
+    "priceFrom": false,
+    "image": {
+      "src": "/images/shop/shopify/kalender-2027-frieden-mitgefuhl-michael-fischer-art-limitierte-auflage-200-stuck.heic",
+      "width": 2750,
+      "height": 1930,
+      "alt": "Kalender 2027 „FRIEDEN – MITGEFÜHL“ – Michael Fischer-Art | Limitierte Auflage 200 Stück"
+    }
+  },
+  {
+    "handle": "dezember-originalzeichnung-weihnachten-michael-fischer-art-unikat-aus-dem-kalender-2027-ungerahmt-in-sonder-edition-weinkiste",
+    "title": "Dezember Originalzeichnung „WEIHNACHTEN“ – Michael Fischer-Art | Unikat aus dem Kalender 2027, ungerahmt, in Sonder-Edition Weinkiste",
+    "description": "🎅 ORIGINALZEICHNUNG „WEIHNACHTEN“ – MICHAEL FISCHER-ART 🎅 Ein echtes Unikat des Leipziger Künstlers Michael Fischer-Art: die Originalzeichnung zum Kalender 2027 – von Hand gezeichnet und koloriert. Was für eine Bescherung: Sein einäugiger Weihnachtsmann mit Zipfelmütze und weiß",
+    "url": "https://fischerart.shop/products/dezember-originalzeichnung-weihnachten-michael-fischer-art-unikat-aus-dem-kalender-2027-ungerahmt-in-sonder-edition-weinkiste",
+    "available": true,
+    "price": {
+      "amount": "366.00",
+      "currencyCode": "EUR"
+    },
+    "priceFrom": false,
+    "image": {
+      "src": "/images/shop/shopify/dezember-originalzeichnung-weihnachten-michael-fischer-art-unikat-aus-dem-kalender-2027-ungerahmt-in-sonder-edition-weinkiste.heic",
+      "width": 3034,
+      "height": 2147,
+      "alt": "Dezember Originalzeichnung „WEIHNACHTEN“ – Michael Fischer-Art | Unikat aus dem Kalender 2027, ungerahmt, in Sonder-Edition Weinkiste"
+    }
+  },
+  {
     "handle": "basketballer",
     "title": "Basketballer",
     "description": "Der Basketballer gehört zur Cup Sole Collection . Sie überträgt Konstruktion und Funktion historischer ZEHA Hallen-, Trainings- und Sportschuhe in Ledersneaker für den Alltag. Besonders weiches, pflanzlich gegerbtes Leder trifft dabei auf eine flexible Strobel-Konstruktion und ei",
@@ -141,24 +177,6 @@
       "width": 1177,
       "height": 1187,
       "alt": "Johann Gottfried Herder"
-    }
-  },
-  {
-    "handle": "michael-fischer-art-jennifer-aniston-handsigniertes-original-22-22-cm-inklusive-rahmen",
-    "title": "Jennifer Aniston",
-    "description": "Michael Fischer-Art „Jennifer Aniston“ – handsigniertes Original, 22 × 22 cm, inklusive Rahmen Michael Fischer-Art porträtiert die Schauspielerin Jennifer Aniston in einer hellen und ausdrucksstarken Farbkomposition. Das lange blonde Haar rahmt das warmgelbe Gesicht, während die ",
-    "url": "https://fischerart.shop/products/michael-fischer-art-jennifer-aniston-handsigniertes-original-22-22-cm-inklusive-rahmen",
-    "available": true,
-    "price": {
-      "amount": "499.00",
-      "currencyCode": "EUR"
-    },
-    "priceFrom": false,
-    "image": {
-      "src": "/images/shop/shopify/michael-fischer-art-jennifer-aniston-handsigniertes-original-22-22-cm-inklusive-rahmen.jpg",
-      "width": 1125,
-      "height": 1078,
-      "alt": "Jennifer Aniston"
     }
   }
 ]

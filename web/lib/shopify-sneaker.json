@@ -1,1 +1,54 @@
-null
+{
+  "url": "https://fischerart.shop/products/basketballer",
+  "price": {
+    "amount": "599.00",
+    "currencyCode": "EUR"
+  },
+  "available": true,
+  "sizes": [
+    {
+      "title": "36",
+      "available": true
+    },
+    {
+      "title": "37",
+      "available": true
+    },
+    {
+      "title": "38",
+      "available": true
+    },
+    {
+      "title": "39",
+      "available": true
+    },
+    {
+      "title": "40",
+      "available": true
+    },
+    {
+      "title": "41",
+      "available": true
+    },
+    {
+      "title": "42",
+      "available": true
+    },
+    {
+      "title": "43",
+      "available": true
+    },
+    {
+      "title": "44",
+      "available": true
+    },
+    {
+      "title": "45",
+      "available": true
+    },
+    {
+      "title": "46",
+      "available": true
+    }
+  ]
+}

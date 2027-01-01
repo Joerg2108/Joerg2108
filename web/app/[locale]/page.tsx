@@ -11,7 +11,7 @@ import { preload } from "react-dom"
 import { isPast } from "@/lib/events"
 import { inquiryHref } from "@/lib/inquiry"
 import { serviceSlugs, services as serviceData } from "@/lib/services"
-import { formatPrice, nextProduct, shopifyProducts } from "@/lib/shopify"
+import { featuredHandles, formatPrice, shopifyProducts } from "@/lib/shopify"
 import { CinemaVideo } from "@/components/cinema-video"
 import { HeroScene } from "@/components/hero-scene"
 import { HorizontalWorks } from "@/components/horizontal-works"
@@ -326,10 +326,10 @@ export default async function Home({ params }: LocaleParams) {
               <ButtonLink href={inquiryHref(locale, "kauf")}>{t.request}</ButtonLink>
             )}
           </div>
-          {shopifyProducts.filter((p) => p.handle !== nextProduct?.handle).length ? (
+          {shopifyProducts.filter((p) => !featuredHandles.includes(p.handle)).length ? (
             <ul className="mb-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {shopifyProducts
-                .filter((p) => p.handle !== nextProduct?.handle)
+                .filter((p) => !featuredHandles.includes(p.handle))
                 .map((p, i) => (
                   <li key={p.handle} data-reveal style={{ ["--i" as string]: i % 4 }}>
                     <article className="glass flex h-full flex-col overflow-hidden rounded-[var(--nc-radius-l)]">
